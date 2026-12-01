@@ -128,9 +128,9 @@ export const RevealOverlay: React.FC<RevealOverlayProps> = ({
             transition={{ delay: 0.7, duration: 0.5 }}
             className="flex flex-wrap justify-center gap-2"
           >
-            {samplePlaces.slice(0, 3).map((label) => (
+            {samplePlaces.slice(0, 3).map((label, idx) => (
               <span
-                key={label}
+                key={`${label}-${idx}`}
                 className="rounded-full border border-[#C7B5D9]/35 bg-[#30213F]/80 px-3 py-1 text-xs text-[#E8DDF2]"
               >
                 {label}

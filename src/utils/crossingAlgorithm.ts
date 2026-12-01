@@ -432,13 +432,14 @@ export function detectCrossings(options: DetectCrossingsOptions): CrossingResult
 
       const overlapStartLabel = formatMsToLabel(overlapStartMs, combinedPrecision);
       const overlapEndLabel = formatMsToLabel(overlapEndMs, combinedPrecision);
+      const roundedDistanceKm = Math.round(distanceKm * 100) / 100;
 
       const { headline, narrative, reasonA, reasonB } = buildCrossingNarrative(
         locA,
         locB,
         personAName,
         personBName,
-        distanceKm,
+        roundedDistanceKm,
         overlapStartLabel,
         overlapEndLabel,
         overlapMonths,
@@ -452,7 +453,7 @@ export function detectCrossings(options: DetectCrossingsOptions): CrossingResult
         location_b_id: locB.id,
         location_a: locA,
         location_b: locB,
-        distance_km: Math.round(distanceKm * 100) / 100,
+        distance_km: roundedDistanceKm,
         overlap_start: overlapStartLabel,
         overlap_end: overlapEndLabel,
         overlap_months: overlapMonths,
