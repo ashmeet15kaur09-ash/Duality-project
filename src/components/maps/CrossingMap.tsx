@@ -409,7 +409,7 @@ export const CrossingMap: React.FC<CrossingMapProps> = ({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.4 }}
-              className="pointer-events-none absolute left-14 top-3 z-[400] max-w-[205px] sm:max-w-[260px] rounded-2xl border border-[#C86B7E]/45 bg-[#21172F]/90 px-3 py-2 text-xs text-[#FFF9FC] shadow-midnight backdrop-blur-md"
+              className="pointer-events-none absolute left-14 top-3 z-[400] max-w-[calc(100%-11rem)] sm:max-w-[260px] rounded-2xl border border-[#C86B7E]/45 bg-[#21172F]/90 px-3 py-2 text-xs text-[#FFF9FC] shadow-midnight backdrop-blur-md"
             >
               <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#E8BFCB]">
                 {selectedCrossing.location_a.city} · {selectedCrossing.overlap_start}
