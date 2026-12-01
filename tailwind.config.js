@@ -4,29 +4,33 @@ export default {
   theme: {
     extend: {
       colors: {
-        crimson: {
-          DEFAULT: '#E63950',
-          deep: '#C91F3D',
-          light: '#F26B7D',
+        ivory: '#F5F0E6',
+        parchment: '#EDE4D5',
+        sage: '#DCE4D8',
+        forest: {
+          DEFAULT: '#263D32',
+          deep: '#1D3027',
+          soft: '#355244',
         },
-        rose: {
-          soft: '#FCE8ED',
-          blush: '#FDF4F6',
+        gold: {
+          DEFAULT: '#B68B53',
+          soft: '#CBA675',
         },
-        'warm-white': '#FFFDFD',
-        charcoal: {
-          DEFAULT: '#191923',
-          soft: '#252534',
+        terracotta: {
+          DEFAULT: '#C66B58',
+          deep: '#B05947',
         },
-        'muted-gray': '#777783',
+        sand: '#D9CBB7',
+        charcoal: '#30302D',
+        'warm-gray': '#6E6A60',
       },
       fontFamily: {
         sans: ['"DM Sans"', 'system-ui', '-apple-system', 'sans-serif'],
         serif: ['"Playfair Display"', 'Georgia', 'serif'],
       },
       boxShadow: {
-        editorial: '0 20px 50px -15px rgba(25, 25, 35, 0.08)',
-        crimson: '0 14px 36px -10px rgba(201, 31, 61, 0.28)',
+        editorial: '0 14px 36px -14px rgba(48, 48, 45, 0.08)',
+        forest: '0 12px 28px -10px rgba(38, 61, 50, 0.25)',
       },
       animation: {
         'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',

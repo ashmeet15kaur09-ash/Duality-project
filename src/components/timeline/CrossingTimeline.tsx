@@ -77,14 +77,14 @@ export const CrossingTimeline: React.FC<CrossingTimelineProps> = ({
   const selectedCrossing = crossings.find((c) => c.id === selectedCrossingId);
 
   return (
-    <div className="rounded-3xl border border-[#191923]/10 bg-[#FFFDFD] p-5 sm:p-7 shadow-editorial space-y-6">
+    <div className="rounded-3xl border border-[#D9CBB7] bg-[#F5F0E6] p-5 sm:p-7 shadow-editorial space-y-6">
       {/* Header & Filters */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C91F3D]">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#B68B53]">
             Converging Timelines
           </p>
-          <h3 className="mt-1 font-serif text-2xl font-semibold text-[#191923]">
+          <h3 className="mt-1 font-serif text-2xl font-semibold text-[#263D32]">
             Where your years overlapped
           </h3>
         </div>
@@ -98,8 +98,8 @@ export const CrossingTimeline: React.FC<CrossingTimelineProps> = ({
                 onClick={() => setConfidenceFilter(label)}
                 className={`rounded-full px-3 py-1 text-xs font-medium transition ${
                   confidenceFilter === label
-                    ? 'bg-[#C91F3D] text-white'
-                    : 'bg-[#FCE8ED]/55 text-[#777783] hover:text-[#191923]'
+                    ? 'bg-[#263D32] text-[#F5F0E6]'
+                    : 'border border-[#D9CBB7] bg-[#EDE4D5]/70 text-[#6E6A60] hover:text-[#263D32]'
                 }`}
               >
                 {label}
@@ -114,8 +114,8 @@ export const CrossingTimeline: React.FC<CrossingTimelineProps> = ({
         <div className="min-w-[660px] space-y-6">
           {/* Person A Track */}
           <div>
-            <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#191923]">
-              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#191923] text-[10px] text-white">
+            <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#263D32]">
+              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#263D32] text-[10px] text-[#F5F0E6]">
                 A
               </span>
               {personAName}
@@ -133,24 +133,24 @@ export const CrossingTimeline: React.FC<CrossingTimelineProps> = ({
                     onClick={() => matchingCrossing && onSelectCrossing(matchingCrossing.id)}
                     className={`rounded-2xl border p-3.5 text-left transition ${
                       isLinked
-                        ? 'border-[#C91F3D] bg-[#FCE8ED]/70 shadow-sm'
+                        ? 'border-[#C66B58] bg-[#EDE4D5] shadow-sm'
                         : matchingCrossing
-                        ? 'border-[#E63950]/25 bg-[#FFFDFD] hover:border-[#C91F3D]'
-                        : 'border-[#191923]/10 bg-[#FFFDFD] opacity-75'
+                        ? 'border-[#D9CBB7] bg-[#EDE4D5]/65 hover:border-[#263D32]'
+                        : 'border-[#D9CBB7] bg-[#F5F0E6] opacity-70'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[11px] font-semibold text-[#C91F3D]">
+                      <span className="text-[11px] font-semibold text-[#30302D]">
                         {formatDateRange(loc.start_date, loc.end_date, loc.is_ongoing)}
                       </span>
-                      <span className="rounded-full bg-[#191923]/6 px-2 py-0.5 text-[10px] text-[#777783]">
+                      <span className="rounded-full bg-[#DCE4D8] px-2 py-0.5 text-[10px] font-medium text-[#263D32]">
                         {loc.location_type}
                       </span>
                     </div>
-                    <p className="mt-1.5 truncate font-serif text-sm font-semibold text-[#191923]">
+                    <p className="mt-1.5 truncate font-serif text-sm font-semibold text-[#263D32]">
                       {loc.place_name}
                     </p>
-                    <p className="truncate text-xs text-[#777783]">
+                    <p className="truncate text-xs text-[#6E6A60]">
                       {loc.city}, {loc.country}
                     </p>
                   </button>
@@ -159,11 +159,11 @@ export const CrossingTimeline: React.FC<CrossingTimelineProps> = ({
             </div>
           </div>
 
-          {/* Center Red Thread Convergence Bar */}
+          {/* Center Forest-Green & Terracotta Convergence Bar */}
           <div className="relative py-4">
-            <div className="absolute left-0 right-0 top-1/2 h-[2px] -translate-y-1/2 bg-gradient-to-r from-[#FCE8ED] via-[#E63950] to-[#FCE8ED]" />
+            <div className="absolute left-0 right-0 top-1/2 h-[2px] -translate-y-1/2 bg-gradient-to-r from-[#D9CBB7] via-[#263D32] to-[#D9CBB7]" />
 
-            {/* Year Pips */}
+            {/* Year Pips (Antique Gold event markers) */}
             <div className="relative flex items-center justify-between gap-2 px-2">
               {years.map((yr) => {
                 const hasCrossingInYear = filteredCrossings.some((c) => {
@@ -181,21 +181,24 @@ export const CrossingTimeline: React.FC<CrossingTimelineProps> = ({
                     key={yr}
                     type="button"
                     onClick={() => onSelectYear(isSelectedYear ? null : yr)}
-                    className={`relative z-10 flex flex-col items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium transition ${
+                    className={`relative z-10 flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium transition ${
                       isSelectedYear
-                        ? 'bg-[#C91F3D] text-white shadow-crimson'
+                        ? 'bg-[#263D32] text-[#F5F0E6] shadow-forest'
                         : hasCrossingInYear
-                        ? 'border border-[#C91F3D] bg-[#FCE8ED] text-[#C91F3D]'
-                        : 'border border-[#191923]/12 bg-[#FFFDFD] text-[#777783]'
+                        ? 'border border-[#B68B53] bg-[#EDE4D5] text-[#30302D]'
+                        : 'border border-[#D9CBB7] bg-[#F5F0E6] text-[#6E6A60]'
                     }`}
                   >
+                    {hasCrossingInYear && !isSelectedYear && (
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#B68B53]" />
+                    )}
                     <span>{yr}</span>
                   </button>
                 );
               })}
             </div>
 
-            {/* Crossing Convergence Nodes */}
+            {/* Crossing Convergence Nodes (Muted Terracotta) */}
             {filteredCrossings.length > 0 && (
               <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
                 {filteredCrossings.map((c) => {
@@ -209,18 +212,22 @@ export const CrossingTimeline: React.FC<CrossingTimelineProps> = ({
                       onClick={() => onSelectCrossing(c.id)}
                       className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium transition ${
                         isSel
-                          ? 'border-[#C91F3D] bg-gradient-to-r from-[#C91F3D] to-[#E63950] text-white shadow-crimson'
-                          : 'border-[#E63950]/30 bg-[#FCE8ED]/75 text-[#C91F3D] hover:bg-[#FCE8ED]'
+                          ? 'border-[#C66B58] bg-[#C66B58] text-[#F5F0E6] shadow-sm'
+                          : 'border-[#C66B58]/40 bg-[#EDE4D5] text-[#30302D] hover:border-[#C66B58] hover:bg-[#C66B58]/15'
                       }`}
                     >
-                      <Sparkles className="h-3.5 w-3.5" />
+                      <Sparkles
+                        className={`h-3.5 w-3.5 ${
+                          isSel ? 'text-[#F5F0E6]' : 'text-[#C66B58]'
+                        }`}
+                      />
                       <span>
                         {c.location_a.city} · {c.overlap_start}
                         {c.overlap_end && c.overlap_end !== c.overlap_start
                           ? `–${c.overlap_end}`
                           : ''}
                       </span>
-                      <span className="opacity-80">({formatDistance(c.distance_km)})</span>
+                      <span className="opacity-75">({formatDistance(c.distance_km)})</span>
                     </motion.button>
                   );
                 })}
@@ -230,8 +237,8 @@ export const CrossingTimeline: React.FC<CrossingTimelineProps> = ({
 
           {/* Person B Track */}
           <div>
-            <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#C91F3D]">
-              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#E63950] text-[10px] text-white">
+            <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#7A592D]">
+              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#B68B53] text-[10px] text-[#F5F0E6]">
                 B
               </span>
               {personBName}
@@ -249,24 +256,24 @@ export const CrossingTimeline: React.FC<CrossingTimelineProps> = ({
                     onClick={() => matchingCrossing && onSelectCrossing(matchingCrossing.id)}
                     className={`rounded-2xl border p-3.5 text-left transition ${
                       isLinked
-                        ? 'border-[#C91F3D] bg-[#FCE8ED]/70 shadow-sm'
+                        ? 'border-[#C66B58] bg-[#EDE4D5] shadow-sm'
                         : matchingCrossing
-                        ? 'border-[#E63950]/25 bg-[#FFFDFD] hover:border-[#C91F3D]'
-                        : 'border-[#191923]/10 bg-[#FFFDFD] opacity-75'
+                        ? 'border-[#D9CBB7] bg-[#EDE4D5]/65 hover:border-[#263D32]'
+                        : 'border-[#D9CBB7] bg-[#F5F0E6] opacity-70'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[11px] font-semibold text-[#E63950]">
+                      <span className="text-[11px] font-semibold text-[#30302D]">
                         {formatDateRange(loc.start_date, loc.end_date, loc.is_ongoing)}
                       </span>
-                      <span className="rounded-full bg-[#FCE8ED] px-2 py-0.5 text-[10px] text-[#C91F3D]">
+                      <span className="rounded-full bg-[#B68B53]/15 px-2 py-0.5 text-[10px] font-medium text-[#7A592D]">
                         {loc.location_type}
                       </span>
                     </div>
-                    <p className="mt-1.5 truncate font-serif text-sm font-semibold text-[#191923]">
+                    <p className="mt-1.5 truncate font-serif text-sm font-semibold text-[#263D32]">
                       {loc.place_name}
                     </p>
-                    <p className="truncate text-xs text-[#777783]">
+                    <p className="truncate text-xs text-[#6E6A60]">
                       {loc.city}, {loc.country}
                     </p>
                   </button>
@@ -279,26 +286,26 @@ export const CrossingTimeline: React.FC<CrossingTimelineProps> = ({
 
       {/* Selected Crossing Summary Bar */}
       {selectedCrossing && (
-        <div className="flex flex-col gap-2 rounded-2xl border border-[#E63950]/20 bg-[#FCE8ED]/45 p-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-2 rounded-2xl border border-[#D9CBB7] bg-[#DCE4D8]/45 p-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <div className="flex items-center gap-2">
-              <Badge variant="crimson">{selectedCrossing.crossing_type}</Badge>
-              <span className="text-xs font-medium text-[#777783]">
+              <Badge variant="terracotta">{selectedCrossing.crossing_type}</Badge>
+              <span className="text-xs font-medium text-[#30302D]">
                 {formatOverlapDuration(selectedCrossing.overlap_months)} overlap ·{' '}
                 {formatDistance(selectedCrossing.distance_km)} apart
               </span>
             </div>
-            <p className="mt-1.5 font-serif text-base font-semibold text-[#191923]">
+            <p className="mt-1.5 font-serif text-base font-semibold text-[#263D32]">
               {selectedCrossing.location_a.place_name} ↔{' '}
               {selectedCrossing.location_b.place_name}
             </p>
-            <p className="text-xs text-[#777783]">{selectedCrossing.narrative}</p>
+            <p className="text-xs text-[#6E6A60]">{selectedCrossing.narrative}</p>
           </div>
           <div className="text-left sm:text-right">
-            <span className="text-[11px] uppercase tracking-wider text-[#777783]">
+            <span className="text-[11px] uppercase tracking-wider text-[#6E6A60]">
               Confidence
             </span>
-            <p className="font-serif text-2xl font-semibold text-[#C91F3D]">
+            <p className="font-serif text-2xl font-semibold text-[#263D32]">
               {selectedCrossing.confidence_score}%
             </p>
           </div>

@@ -28,7 +28,7 @@ export function App() {
       <ScrollToTop />
       <ToastProvider>
         <AuthProvider>
-          <div className="flex min-h-screen flex-col bg-[#FFFDFD] text-[#191923]">
+          <div className="flex min-h-screen flex-col bg-[#F5F0E6] text-[#30302D]">
             <Navbar />
             <main className="flex-1">
               <Routes>

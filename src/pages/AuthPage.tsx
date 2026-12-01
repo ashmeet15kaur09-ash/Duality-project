@@ -97,30 +97,30 @@ export const AuthPage: React.FC = () => {
           animate={{ opacity: 1, x: 0 }}
           className="lg:col-span-5 space-y-5"
         >
-          <Badge variant="rose">
+          <Badge variant="sage">
             {isSupabaseConfigured ? 'Supabase Auth Active' : 'Local Dev Fallback + Demo'}
           </Badge>
-          <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-[#191923]">
-            Begin tracing your <span className="italic text-[#C91F3D]">red thread</span>.
+          <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-[#263D32]">
+            Begin tracing your <span className="italic text-[#C66B58]">hidden thread</span>.
           </h1>
-          <p className="text-sm leading-relaxed text-[#777783]">
+          <p className="text-sm leading-relaxed text-[#6E6A60]">
             Your life locations remain private by default. Choose whether your timeline is
             strictly private, shared only when you connect, or discoverable by username.
           </p>
 
-          <Card className="border-[#E63950]/20 bg-gradient-to-br from-[#FCE8ED]/60 to-[#FFFDFD] p-5">
+          <Card className="border-[#D9CBB7] bg-[#DCE4D8]/45 p-5">
             <div className="flex items-start gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#C91F3D] text-white">
-                <Compass className="h-5 w-5" />
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#263D32] text-[#F5F0E6]">
+                <Compass className="h-5 w-5 text-[#B68B53]" />
               </div>
               <div>
-                <h2 className="font-serif text-lg font-semibold text-[#191923]">
+                <h2 className="font-serif text-lg font-semibold text-[#263D32]">
                   Judge / Instant Demo Mode
                 </h2>
-                <p className="mt-1 text-xs leading-relaxed text-[#777783]">
+                <p className="mt-1 text-xs leading-relaxed text-[#6E6A60]">
                   Want to test the interactive map, timeline, and crossing algorithm
                   without creating an account? Launch Demo Mode with sample profiles{' '}
-                  <strong>Aarav &amp; Meera</strong>.
+                  <strong className="text-[#30302D]">Aarav &amp; Meera</strong>.
                 </p>
                 <Button
                   type="button"
@@ -129,15 +129,15 @@ export const AuthPage: React.FC = () => {
                   className="mt-3"
                   onClick={handleDemo}
                 >
-                  <Sparkles className="h-3.5 w-3.5" />
+                  <Sparkles className="h-3.5 w-3.5 text-[#C66B58]" />
                   Launch Demo Mode
                 </Button>
               </div>
             </div>
           </Card>
 
-          <div className="flex items-center gap-2 text-xs text-[#777783]">
-            <ShieldCheck className="h-4 w-4 text-[#C91F3D]" />
+          <div className="flex items-center gap-2 text-xs text-[#6E6A60]">
+            <ShieldCheck className="h-4 w-4 text-[#B68B53]" />
             {isSupabaseConfigured
               ? 'Connected to Supabase PostgreSQL with Row Level Security.'
               : 'Supabase env vars not set — running cleanly in local browser storage mode.'}
@@ -150,8 +150,8 @@ export const AuthPage: React.FC = () => {
           animate={{ opacity: 1, y: 0 }}
           className="lg:col-span-7"
         >
-          <Card className="p-6 sm:p-9">
-            <div className="flex rounded-2xl bg-[#FCE8ED]/55 p-1">
+          <Card className="bg-[#EDE4D5]/75 p-6 sm:p-9">
+            <div className="flex rounded-2xl border border-[#D9CBB7] bg-[#F5F0E6] p-1">
               <button
                 type="button"
                 onClick={() => {
@@ -160,8 +160,8 @@ export const AuthPage: React.FC = () => {
                 }}
                 className={`flex-1 rounded-xl py-2.5 text-sm font-medium transition ${
                   mode === 'login'
-                    ? 'bg-[#FFFDFD] text-[#191923] shadow-sm'
-                    : 'text-[#777783] hover:text-[#191923]'
+                    ? 'bg-[#263D32] text-[#F5F0E6] shadow-sm'
+                    : 'text-[#6E6A60] hover:text-[#263D32]'
                 }`}
               >
                 Sign In
@@ -174,8 +174,8 @@ export const AuthPage: React.FC = () => {
                 }}
                 className={`flex-1 rounded-xl py-2.5 text-sm font-medium transition ${
                   mode === 'signup'
-                    ? 'bg-[#FFFDFD] text-[#191923] shadow-sm'
-                    : 'text-[#777783] hover:text-[#191923]'
+                    ? 'bg-[#263D32] text-[#F5F0E6] shadow-sm'
+                    : 'text-[#6E6A60] hover:text-[#263D32]'
                 }`}
               >
                 Create Account
@@ -186,22 +186,22 @@ export const AuthPage: React.FC = () => {
               {mode === 'signup' && (
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
-                    <label className="mb-1 block text-xs font-medium text-[#191923]">
+                    <label className="mb-1 block text-xs font-medium text-[#30302D]">
                       Full Name
                     </label>
                     <div className="relative">
-                      <User className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#777783]" />
+                      <User className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6E6A60]" />
                       <input
                         type="text"
                         value={fullName}
                         onChange={(e) => setFullName(e.target.value)}
                         placeholder="Ananya Verma"
-                        className="h-11 w-full rounded-xl border border-[#191923]/15 pl-9 pr-3 text-sm focus:border-[#C91F3D] focus:outline-none"
+                        className="h-11 w-full rounded-xl border border-[#D9CBB7] bg-[#F5F0E6] pl-9 pr-3 text-sm text-[#30302D] focus:border-[#263D32] focus:outline-none"
                       />
                     </div>
                   </div>
                   <div>
-                    <label className="mb-1 block text-xs font-medium text-[#191923]">
+                    <label className="mb-1 block text-xs font-medium text-[#30302D]">
                       Username
                     </label>
                     <input
@@ -209,46 +209,46 @@ export const AuthPage: React.FC = () => {
                       value={username}
                       onChange={(e) => setUsername(e.target.value)}
                       placeholder="ananya_v"
-                      className="h-11 w-full rounded-xl border border-[#191923]/15 px-3 text-sm focus:border-[#C91F3D] focus:outline-none"
+                      className="h-11 w-full rounded-xl border border-[#D9CBB7] bg-[#F5F0E6] px-3 text-sm text-[#30302D] focus:border-[#263D32] focus:outline-none"
                     />
                   </div>
                 </div>
               )}
 
               <div>
-                <label className="mb-1 block text-xs font-medium text-[#191923]">
+                <label className="mb-1 block text-xs font-medium text-[#30302D]">
                   Email Address
                 </label>
                 <div className="relative">
-                  <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#777783]" />
+                  <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6E6A60]" />
                   <input
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@example.com"
-                    className="h-11 w-full rounded-xl border border-[#191923]/15 pl-9 pr-3 text-sm focus:border-[#C91F3D] focus:outline-none"
+                    className="h-11 w-full rounded-xl border border-[#D9CBB7] bg-[#F5F0E6] pl-9 pr-3 text-sm text-[#30302D] focus:border-[#263D32] focus:outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-medium text-[#191923]">
+                <label className="mb-1 block text-xs font-medium text-[#30302D]">
                   Password
                 </label>
                 <div className="relative">
-                  <Lock className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#777783]" />
+                  <Lock className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6E6A60]" />
                   <input
                     type="password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="At least 6 characters"
-                    className="h-11 w-full rounded-xl border border-[#191923]/15 pl-9 pr-3 text-sm focus:border-[#C91F3D] focus:outline-none"
+                    className="h-11 w-full rounded-xl border border-[#D9CBB7] bg-[#F5F0E6] pl-9 pr-3 text-sm text-[#30302D] focus:border-[#263D32] focus:outline-none"
                   />
                 </div>
               </div>
 
               {error && (
-                <div className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-700">
+                <div className="rounded-xl border border-[#C66B58]/40 bg-[#C66B58]/15 px-3.5 py-2.5 text-xs font-medium text-[#8C3D2E]">
                   {error}
                 </div>
               )}
@@ -258,15 +258,15 @@ export const AuthPage: React.FC = () => {
               </Button>
             </form>
 
-            <div className="my-5 flex items-center gap-3 text-xs text-[#777783]">
-              <div className="h-px flex-1 bg-[#191923]/10" />
+            <div className="my-5 flex items-center gap-3 text-xs text-[#6E6A60]">
+              <div className="h-px flex-1 bg-[#D9CBB7]" />
               <span>or</span>
-              <div className="h-px flex-1 bg-[#191923]/10" />
+              <div className="h-px flex-1 bg-[#D9CBB7]" />
             </div>
 
             <Button
               type="button"
-              variant="outline"
+              variant="secondary"
               className="w-full"
               onClick={handleGoogle}
             >

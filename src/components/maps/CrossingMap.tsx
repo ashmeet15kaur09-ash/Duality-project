@@ -14,11 +14,11 @@ import { formatDateRange, formatDistance, formatOverlapDuration } from '@/lib/ut
 import { parseLocationInterval } from '@/utils/crossingAlgorithm';
 
 function personMarkerIcon(person: 'A' | 'B', isHighlighted: boolean) {
-  const bg = person === 'A' ? '#191923' : '#E63950';
-  const ring = isHighlighted ? '0 0 0 5px rgba(201, 31, 61, 0.28),' : '';
+  const bg = person === 'A' ? '#263D32' : '#B68B53';
+  const ring = isHighlighted ? '0 0 0 5px rgba(198, 107, 88, 0.35),' : '';
   return L.divIcon({
     className: 'custom-person-pin',
-    html: `<div style="display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9999px;background:${bg};color:#FFFDFD;font-size:12px;font-weight:700;border:2.5px solid #FFFDFD;box-shadow:${ring}0 6px 16px rgba(25,25,35,0.3);transition:transform 0.2s;">${person}</div>`,
+    html: `<div style="display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9999px;background:${bg};color:#F5F0E6;font-size:12px;font-weight:700;border:2.5px solid #F5F0E6;box-shadow:${ring}0 6px 14px rgba(48,48,45,0.28);transition:transform 0.2s;">${person}</div>`,
     iconSize: [30, 30],
     iconAnchor: [15, 15],
     popupAnchor: [0, -16],
@@ -30,8 +30,8 @@ function crossingNodeIcon(isSelected: boolean) {
   return L.divIcon({
     className: 'custom-crossing-pin',
     html: `<div style="position:relative;display:flex;align-items:center;justify-content:center;width:${size}px;height:${size}px;">
-      <span style="position:absolute;inset:-4px;border-radius:9999px;background:rgba(230,57,80,0.28);animation:ping 2s cubic-bezier(0,0,0.2,1) infinite;"></span>
-      <span style="position:relative;display:flex;align-items:center;justify-content:center;width:${size}px;height:${size}px;border-radius:9999px;background:linear-gradient(135deg,#C91F3D,#E63950);color:#FFFDFD;font-size:12px;font-weight:700;border:2.5px solid #FFFDFD;box-shadow:0 8px 22px rgba(201,31,61,0.45);">✦</span>
+      <span style="position:absolute;inset:-4px;border-radius:9999px;background:rgba(198,107,88,0.28);animation:ping 2.2s cubic-bezier(0,0,0.2,1) infinite;"></span>
+      <span style="position:relative;display:flex;align-items:center;justify-content:center;width:${size}px;height:${size}px;border-radius:9999px;background:#C66B58;color:#F5F0E6;font-size:12px;font-weight:700;border:2.5px solid #F5F0E6;box-shadow:0 6px 18px rgba(198,107,88,0.45);">✦</span>
     </div>`,
     iconSize: [size, size],
     iconAnchor: [size / 2, size / 2],
@@ -141,10 +141,10 @@ export const CrossingMap: React.FC<CrossingMapProps> = ({
     <div className="space-y-3">
       {/* Year Scrubber Control */}
       {availableYears.length > 0 && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#191923]/10 bg-[#FFFDFD] px-4 py-3">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#D9CBB7] bg-[#EDE4D5]/75 px-4 py-3">
           <div className="flex items-center gap-2">
-            <span className="h-2 w-2 rounded-full bg-[#C91F3D]" />
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#191923]">
+            <span className="h-2 w-2 rounded-full bg-[#B68B53]" />
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#263D32]">
               Map Timeline Filter
             </span>
           </div>
@@ -154,8 +154,8 @@ export const CrossingMap: React.FC<CrossingMapProps> = ({
               onClick={() => onChangeYear(null)}
               className={`rounded-full px-3 py-1 text-xs font-medium transition ${
                 activeYear === null
-                  ? 'bg-[#191923] text-[#FFFDFD]'
-                  : 'bg-[#FCE8ED]/60 text-[#777783] hover:text-[#191923]'
+                  ? 'bg-[#263D32] text-[#F5F0E6]'
+                  : 'bg-[#F5F0E6] text-[#6E6A60] border border-[#D9CBB7] hover:text-[#263D32]'
               }`}
             >
               All Years
@@ -167,8 +167,8 @@ export const CrossingMap: React.FC<CrossingMapProps> = ({
                 onClick={() => onChangeYear(yr)}
                 className={`rounded-full px-3 py-1 text-xs font-medium transition ${
                   activeYear === yr
-                    ? 'bg-[#C91F3D] text-[#FFFDFD] shadow-sm'
-                    : 'bg-[#FCE8ED]/45 text-[#777783] hover:bg-[#FCE8ED] hover:text-[#C91F3D]'
+                    ? 'bg-[#263D32] text-[#F5F0E6] shadow-sm'
+                    : 'bg-[#F5F0E6] text-[#6E6A60] border border-[#D9CBB7] hover:bg-[#DCE4D8] hover:text-[#263D32]'
                 }`}
               >
                 {yr}
@@ -179,7 +179,7 @@ export const CrossingMap: React.FC<CrossingMapProps> = ({
       )}
 
       {/* Map Canvas */}
-      <div className="relative h-[430px] sm:h-[500px] w-full overflow-hidden rounded-3xl border border-[#191923]/10 shadow-editorial">
+      <div className="map-journal-tiles relative h-[430px] sm:h-[500px] w-full overflow-hidden rounded-3xl border border-[#D9CBB7] shadow-editorial">
         <MapContainer
           center={center}
           zoom={5}
@@ -196,7 +196,7 @@ export const CrossingMap: React.FC<CrossingMapProps> = ({
             selectedCrossing={selectedCrossing}
           />
 
-          {/* Red Thread Polyline connections for each crossing */}
+          {/* Muted Terracotta Thread connections */}
           {visibleCrossings.map((c) => {
             const isSel = c.id === selectedCrossingId;
             return (
@@ -207,9 +207,9 @@ export const CrossingMap: React.FC<CrossingMapProps> = ({
                     [c.location_b.latitude, c.location_b.longitude],
                   ]}
                   pathOptions={{
-                    color: isSel ? '#C91F3D' : '#E63950',
+                    color: '#C66B58',
                     weight: isSel ? 4 : 2.5,
-                    opacity: isSel ? 0.95 : 0.65,
+                    opacity: isSel ? 0.95 : 0.72,
                     dashArray: '8 10',
                     className: 'animated-thread-path',
                   }}
@@ -219,9 +219,9 @@ export const CrossingMap: React.FC<CrossingMapProps> = ({
                     center={[c.midpoint.latitude, c.midpoint.longitude]}
                     radius={Math.max(250, c.distance_km * 650)}
                     pathOptions={{
-                      color: '#C91F3D',
-                      fillColor: '#E63950',
-                      fillOpacity: 0.1,
+                      color: '#C66B58',
+                      fillColor: '#B68B53',
+                      fillOpacity: 0.12,
                       weight: 1.5,
                     }}
                   />
@@ -230,7 +230,7 @@ export const CrossingMap: React.FC<CrossingMapProps> = ({
             );
           })}
 
-          {/* Person A markers */}
+          {/* Person A markers (Forest Green) */}
           {visibleA.map((loc) => {
             const isHighlighted =
               selectedCrossing?.location_a_id === loc.id;
@@ -242,20 +242,20 @@ export const CrossingMap: React.FC<CrossingMapProps> = ({
               >
                 <Popup>
                   <div className="min-w-[190px] p-1">
-                    <span className="inline-block rounded-full bg-[#191923] px-2 py-0.5 text-[10px] font-semibold text-white">
+                    <span className="inline-block rounded-full bg-[#263D32] px-2 py-0.5 text-[10px] font-semibold text-[#F5F0E6]">
                       {personAName} · {loc.location_type}
                     </span>
-                    <p className="mt-1.5 font-serif text-sm font-semibold text-[#191923]">
+                    <p className="mt-1.5 font-serif text-sm font-semibold text-[#263D32]">
                       {loc.place_name}
                     </p>
-                    <p className="text-xs text-[#777783]">
+                    <p className="text-xs text-[#6E6A60]">
                       {loc.city}, {loc.country}
                     </p>
-                    <p className="mt-1 text-[11px] font-medium text-[#191923]">
+                    <p className="mt-1 text-[11px] font-medium text-[#30302D]">
                       {formatDateRange(loc.start_date, loc.end_date, loc.is_ongoing)}
                     </p>
                     {loc.description && (
-                      <p className="mt-1 text-[11px] italic text-[#777783]">
+                      <p className="mt-1 text-[11px] italic text-[#6E6A60]">
                         {loc.description}
                       </p>
                     )}
@@ -265,7 +265,7 @@ export const CrossingMap: React.FC<CrossingMapProps> = ({
             );
           })}
 
-          {/* Person B markers */}
+          {/* Person B markers (Antique Gold) */}
           {visibleB.map((loc) => {
             const isHighlighted =
               selectedCrossing?.location_b_id === loc.id;
@@ -277,20 +277,20 @@ export const CrossingMap: React.FC<CrossingMapProps> = ({
               >
                 <Popup>
                   <div className="min-w-[190px] p-1">
-                    <span className="inline-block rounded-full bg-[#E63950] px-2 py-0.5 text-[10px] font-semibold text-white">
+                    <span className="inline-block rounded-full bg-[#B68B53] px-2 py-0.5 text-[10px] font-semibold text-[#F5F0E6]">
                       {personBName} · {loc.location_type}
                     </span>
-                    <p className="mt-1.5 font-serif text-sm font-semibold text-[#191923]">
+                    <p className="mt-1.5 font-serif text-sm font-semibold text-[#263D32]">
                       {loc.place_name}
                     </p>
-                    <p className="text-xs text-[#777783]">
+                    <p className="text-xs text-[#6E6A60]">
                       {loc.city}, {loc.country}
                     </p>
-                    <p className="mt-1 text-[11px] font-medium text-[#191923]">
+                    <p className="mt-1 text-[11px] font-medium text-[#30302D]">
                       {formatDateRange(loc.start_date, loc.end_date, loc.is_ongoing)}
                     </p>
                     {loc.description && (
-                      <p className="mt-1 text-[11px] italic text-[#777783]">
+                      <p className="mt-1 text-[11px] italic text-[#6E6A60]">
                         {loc.description}
                       </p>
                     )}
@@ -300,7 +300,7 @@ export const CrossingMap: React.FC<CrossingMapProps> = ({
             );
           })}
 
-          {/* Crossing Midpoint Markers */}
+          {/* Crossing Midpoint Markers (Terracotta) */}
           {visibleCrossings.map((c) => (
             <Marker
               key={`cross-${c.id}`}
@@ -312,23 +312,23 @@ export const CrossingMap: React.FC<CrossingMapProps> = ({
             >
               <Popup>
                 <div className="min-w-[215px] p-1">
-                  <span className="inline-block rounded-full bg-[#FCE8ED] px-2 py-0.5 text-[10px] font-semibold text-[#C91F3D]">
+                  <span className="inline-block rounded-full bg-[#C66B58]/15 px-2 py-0.5 text-[10px] font-semibold text-[#9A4736]">
                     {c.crossing_type} · {c.confidence_score}%
                   </span>
-                  <p className="mt-1.5 font-serif text-sm font-semibold text-[#191923]">
+                  <p className="mt-1.5 font-serif text-sm font-semibold text-[#263D32]">
                     {c.location_a.city}
                   </p>
-                  <p className="text-xs text-[#777783] mt-0.5">{c.headline}</p>
-                  <div className="mt-2 grid grid-cols-2 gap-1.5 rounded-lg bg-[#FCE8ED]/45 p-2 text-[11px]">
+                  <p className="text-xs text-[#6E6A60] mt-0.5">{c.headline}</p>
+                  <div className="mt-2 grid grid-cols-2 gap-1.5 rounded-lg bg-[#EDE4D5] p-2 text-[11px]">
                     <div>
-                      <span className="text-[#777783]">Distance</span>
-                      <p className="font-semibold text-[#191923]">
+                      <span className="text-[#6E6A60]">Distance</span>
+                      <p className="font-semibold text-[#30302D]">
                         {formatDistance(c.distance_km)}
                       </p>
                     </div>
                     <div>
-                      <span className="text-[#777783]">Overlap</span>
-                      <p className="font-semibold text-[#191923]">
+                      <span className="text-[#6E6A60]">Overlap</span>
+                      <p className="font-semibold text-[#30302D]">
                         {formatOverlapDuration(c.overlap_months)}
                       </p>
                     </div>
@@ -340,22 +340,22 @@ export const CrossingMap: React.FC<CrossingMapProps> = ({
         </MapContainer>
 
         {/* Map Legend Overlay */}
-        <div className="pointer-events-auto absolute bottom-3 left-3 z-[400] rounded-2xl border border-[#191923]/10 bg-[#FFFDFD]/92 px-3.5 py-2.5 text-xs shadow-lg backdrop-blur-md">
+        <div className="pointer-events-auto absolute bottom-3 left-3 z-[400] rounded-2xl border border-[#D9CBB7] bg-[#F5F0E6]/95 px-3.5 py-2.5 text-xs shadow-md backdrop-blur-md">
           <div className="flex flex-wrap items-center gap-3.5">
-            <span className="inline-flex items-center gap-1.5 font-medium text-[#191923]">
-              <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[#191923] text-[9px] font-bold text-white">
+            <span className="inline-flex items-center gap-1.5 font-medium text-[#30302D]">
+              <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[#263D32] text-[9px] font-bold text-[#F5F0E6]">
                 A
               </span>
               {personAName}
             </span>
-            <span className="inline-flex items-center gap-1.5 font-medium text-[#191923]">
-              <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[#E63950] text-[9px] font-bold text-white">
+            <span className="inline-flex items-center gap-1.5 font-medium text-[#30302D]">
+              <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[#B68B53] text-[9px] font-bold text-[#F5F0E6]">
                 B
               </span>
               {personBName}
             </span>
-            <span className="inline-flex items-center gap-1.5 font-medium text-[#C91F3D]">
-              <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[#C91F3D] text-[9px] text-white">
+            <span className="inline-flex items-center gap-1.5 font-medium text-[#9A4736]">
+              <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[#C66B58] text-[9px] text-[#F5F0E6]">
                 ✦
               </span>
               Possible Crossing
@@ -367,7 +367,7 @@ export const CrossingMap: React.FC<CrossingMapProps> = ({
           <button
             type="button"
             onClick={() => onSelectCrossing(null)}
-            className="absolute right-3 top-3 z-[400] rounded-full border border-[#191923]/12 bg-[#FFFDFD]/95 px-3 py-1.5 text-xs font-medium text-[#191923] shadow-md hover:bg-[#FCE8ED] hover:text-[#C91F3D] transition"
+            className="absolute right-3 top-3 z-[400] rounded-full border border-[#D9CBB7] bg-[#F5F0E6]/95 px-3 py-1.5 text-xs font-medium text-[#263D32] shadow-sm hover:bg-[#DCE4D8] transition"
           >
             Reset Zoom
           </button>

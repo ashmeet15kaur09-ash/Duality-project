@@ -58,30 +58,30 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
               initial={{ opacity: 0, y: 18, scale: 0.96 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 12, scale: 0.96 }}
-              className="pointer-events-auto flex items-start gap-3 rounded-2xl border border-[#E63950]/15 bg-[#FFFDFD]/95 p-4 shadow-editorial backdrop-blur-md"
+              className="pointer-events-auto flex items-start gap-3 rounded-2xl border border-[#D9CBB7] bg-[#F5F0E6]/95 p-4 shadow-editorial backdrop-blur-md"
             >
               <div className="mt-0.5 shrink-0">
                 {item.variant === 'success' && (
-                  <CheckCircle2 className="h-5 w-5 text-[#C91F3D]" />
+                  <CheckCircle2 className="h-5 w-5 text-[#263D32]" />
                 )}
                 {item.variant === 'error' && (
-                  <AlertCircle className="h-5 w-5 text-red-600" />
+                  <AlertCircle className="h-5 w-5 text-[#C66B58]" />
                 )}
                 {item.variant === 'info' && (
-                  <Info className="h-5 w-5 text-[#191923]" />
+                  <Info className="h-5 w-5 text-[#B68B53]" />
                 )}
               </div>
               <div className="min-w-0 flex-1">
-                <p className="text-sm font-semibold text-[#191923]">{item.title}</p>
+                <p className="text-sm font-semibold text-[#30302D]">{item.title}</p>
                 {item.description && (
-                  <p className="mt-0.5 text-xs text-[#777783] leading-relaxed">
+                  <p className="mt-0.5 text-xs text-[#6E6A60] leading-relaxed">
                     {item.description}
                   </p>
                 )}
               </div>
               <button
                 onClick={() => dismiss(item.id)}
-                className="rounded-lg p-1 text-[#777783] hover:bg-[#FCE8ED] hover:text-[#C91F3D] transition"
+                className="rounded-lg p-1 text-[#6E6A60] hover:bg-[#EDE4D5] hover:text-[#263D32] transition"
                 aria-label="Dismiss notification"
               >
                 <X className="h-4 w-4" />

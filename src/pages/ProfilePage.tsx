@@ -90,36 +90,36 @@ export const ProfilePage: React.FC = () => {
     <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 space-y-6">
       <div>
         <div className="flex items-center gap-2">
-          <Badge variant={isDemoMode ? 'crimson' : 'rose'}>
+          <Badge variant={isDemoMode ? 'forest' : 'sage'}>
             {isDemoMode ? 'Demo Profile' : 'Account Settings'}
           </Badge>
         </div>
-        <h1 className="mt-2 font-serif text-3xl font-semibold text-[#191923]">
+        <h1 className="mt-2 font-serif text-3xl font-semibold text-[#263D32]">
           Profile &amp; Location Privacy
         </h1>
-        <p className="mt-1 text-sm text-[#777783]">
+        <p className="mt-1 text-sm text-[#6E6A60]">
           Control who can discover crossings with your timeline and manage your unique
           connection link.
         </p>
       </div>
 
       {/* Invite & Connection Link Card */}
-      <Card className="border-[#E63950]/20 bg-gradient-to-r from-[#FCE8ED]/60 to-[#FFFDFD] p-6">
-        <h2 className="font-serif text-lg font-semibold text-[#191923]">
+      <Card className="border-[#D9CBB7] bg-[#DCE4D8]/45 p-6">
+        <h2 className="font-serif text-lg font-semibold text-[#263D32]">
           Your Red Thread Invite Code
         </h2>
-        <p className="mt-1 text-xs text-[#777783]">
+        <p className="mt-1 text-xs text-[#6E6A60]">
           Share your invite code or direct connection link with someone special.
         </p>
         <div className="mt-4 flex flex-col gap-3 sm:flex-row">
-          <div className="flex flex-1 items-center justify-between rounded-xl border border-[#191923]/12 bg-white px-4 py-2.5">
-            <span className="font-mono text-sm font-semibold text-[#C91F3D]">
+          <div className="flex flex-1 items-center justify-between rounded-xl border border-[#D9CBB7] bg-[#F5F0E6] px-4 py-2.5">
+            <span className="font-mono text-sm font-semibold text-[#263D32]">
               {user.invite_code}
             </span>
             <button
               type="button"
               onClick={() => handleCopy(user.invite_code, 'Invite code')}
-              className="inline-flex items-center gap-1 text-xs font-medium text-[#191923] hover:text-[#C91F3D]"
+              className="inline-flex items-center gap-1 text-xs font-medium text-[#30302D] hover:text-[#263D32]"
             >
               {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
               Copy Code
@@ -138,35 +138,35 @@ export const ProfilePage: React.FC = () => {
 
       <form onSubmit={handleSubmit} className="space-y-6">
         <Card className="p-6 space-y-4">
-          <h2 className="font-serif text-xl font-semibold text-[#191923]">
+          <h2 className="font-serif text-xl font-semibold text-[#263D32]">
             Identity
           </h2>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label className="mb-1 block text-xs font-medium text-[#191923]">
+              <label className="mb-1 block text-xs font-medium text-[#30302D]">
                 Full Name
               </label>
               <input
                 type="text"
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
-                className="h-10 w-full rounded-xl border border-[#191923]/15 px-3 text-sm focus:border-[#C91F3D] focus:outline-none"
+                className="h-10 w-full rounded-xl border border-[#D9CBB7] bg-[#F5F0E6] px-3 text-sm text-[#30302D] focus:border-[#263D32] focus:outline-none"
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium text-[#191923]">
+              <label className="mb-1 block text-xs font-medium text-[#30302D]">
                 Username
               </label>
               <input
                 type="text"
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
-                className="h-10 w-full rounded-xl border border-[#191923]/15 px-3 text-sm focus:border-[#C91F3D] focus:outline-none"
+                className="h-10 w-full rounded-xl border border-[#D9CBB7] bg-[#F5F0E6] px-3 text-sm text-[#30302D] focus:border-[#263D32] focus:outline-none"
               />
             </div>
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium text-[#191923]">
+            <label className="mb-1 block text-xs font-medium text-[#30302D]">
               Short Story / Bio
             </label>
             <textarea
@@ -174,17 +174,17 @@ export const ProfilePage: React.FC = () => {
               value={bio}
               onChange={(e) => setBio(e.target.value)}
               placeholder="A brief note about your journey..."
-              className="w-full rounded-xl border border-[#191923]/15 p-3 text-sm focus:border-[#C91F3D] focus:outline-none"
+              className="w-full rounded-xl border border-[#D9CBB7] bg-[#F5F0E6] p-3 text-sm text-[#30302D] focus:border-[#263D32] focus:outline-none"
             />
           </div>
         </Card>
 
         <Card className="p-6 space-y-4">
           <div>
-            <h2 className="font-serif text-xl font-semibold text-[#191923]">
+            <h2 className="font-serif text-xl font-semibold text-[#263D32]">
               Location Privacy Control
             </h2>
-            <p className="mt-1 text-xs text-[#777783]">
+            <p className="mt-1 text-xs text-[#6E6A60]">
               Location history is sensitive. Your places are never public unless you
               explicitly choose so.
             </p>
@@ -201,22 +201,22 @@ export const ProfilePage: React.FC = () => {
                   onClick={() => setPrivacy(opt.value)}
                   className={`flex items-start gap-3.5 rounded-2xl border p-4 text-left transition ${
                     active
-                      ? 'border-[#C91F3D] bg-[#FCE8ED]/55'
-                      : 'border-[#191923]/12 bg-white hover:border-[#C91F3D]/35'
+                      ? 'border-[#263D32] bg-[#DCE4D8]/55'
+                      : 'border-[#D9CBB7] bg-[#F5F0E6] hover:border-[#263D32]/40'
                   }`}
                 >
                   <div
                     className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${
                       active
-                        ? 'bg-[#C91F3D] text-white'
-                        : 'bg-[#191923]/6 text-[#777783]'
+                        ? 'bg-[#263D32] text-[#F5F0E6]'
+                        : 'bg-[#EDE4D5] text-[#6E6A60]'
                     }`}
                   >
                     <Icon className="h-4 w-4" />
                   </div>
                   <div>
-                    <p className="text-sm font-semibold text-[#191923]">{opt.title}</p>
-                    <p className="mt-0.5 text-xs leading-relaxed text-[#777783]">
+                    <p className="text-sm font-semibold text-[#263D32]">{opt.title}</p>
+                    <p className="mt-0.5 text-xs leading-relaxed text-[#6E6A60]">
                       {opt.description}
                     </p>
                   </div>

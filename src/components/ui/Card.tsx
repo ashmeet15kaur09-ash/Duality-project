@@ -8,7 +8,7 @@ export const Card: React.FC<React.HTMLAttributes<HTMLDivElement>> = ({
 }) => (
   <div
     className={cn(
-      'rounded-2xl border border-[#191923]/8 bg-[#FFFDFD] shadow-editorial transition-all duration-300',
+      'rounded-2xl border border-[#D9CBB7] bg-[#EDE4D5]/60 shadow-editorial transition-all duration-300',
       className
     )}
     {...props}
@@ -18,21 +18,22 @@ export const Card: React.FC<React.HTMLAttributes<HTMLDivElement>> = ({
 );
 
 interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
-  variant?: 'crimson' | 'rose' | 'charcoal' | 'outline' | 'amber';
+  variant?: 'forest' | 'sage' | 'terracotta' | 'gold' | 'outline';
 }
 
 export const Badge: React.FC<BadgeProps> = ({
   children,
   className,
-  variant = 'rose',
+  variant = 'sage',
   ...props
 }) => {
   const styles: Record<NonNullable<BadgeProps['variant']>, string> = {
-    crimson: 'bg-[#C91F3D] text-[#FFFDFD]',
-    rose: 'bg-[#FCE8ED] text-[#C91F3D] border border-[#E63950]/15',
-    charcoal: 'bg-[#191923] text-[#FFFDFD]',
-    outline: 'border border-[#191923]/15 text-[#777783] bg-[#FFFDFD]',
-    amber: 'bg-amber-50 text-amber-800 border border-amber-200',
+    forest: 'bg-[#263D32] text-[#F5F0E6]',
+    sage: 'bg-[#DCE4D8] text-[#263D32] border border-[#263D32]/15',
+    terracotta:
+      'bg-[#C66B58]/15 text-[#9A4736] border border-[#C66B58]/35',
+    gold: 'bg-[#B68B53]/15 text-[#7A592D] border border-[#B68B53]/35',
+    outline: 'border border-[#D9CBB7] text-[#6E6A60] bg-[#F5F0E6]',
   };
 
   return (
@@ -52,7 +53,7 @@ export const Badge: React.FC<BadgeProps> = ({
 export const Skeleton: React.FC<{ className?: string }> = ({ className }) => (
   <div
     className={cn(
-      'animate-pulse rounded-xl bg-gradient-to-r from-[#FCE8ED]/60 via-[#f6dde3] to-[#FCE8ED]/60',
+      'animate-pulse rounded-xl bg-gradient-to-r from-[#EDE4D5] via-[#E3D7C3] to-[#EDE4D5]',
       className
     )}
   />

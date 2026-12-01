@@ -137,26 +137,26 @@ export const MyLifePathsPage: React.FC = () => {
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C91F3D]">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#B68B53]">
             Your Personal Atlas
           </p>
-          <h1 className="mt-1 font-serif text-3xl font-semibold text-[#191923] sm:text-4xl">
+          <h1 className="mt-1 font-serif text-3xl font-semibold text-[#263D32] sm:text-4xl">
             My Life Paths
           </h1>
-          <p className="mt-1 text-sm text-[#777783]">
+          <p className="mt-1 text-sm text-[#6E6A60]">
             Every home, campus, workplace, and journey that shaped where you have been.
           </p>
         </div>
 
         <div className="flex items-center gap-2.5">
-          <div className="flex rounded-xl border border-[#191923]/12 bg-white p-1">
+          <div className="flex rounded-xl border border-[#D9CBB7] bg-[#EDE4D5] p-1">
             <button
               type="button"
               onClick={() => setViewMode('split')}
               className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition ${
                 viewMode === 'split'
-                  ? 'bg-[#FCE8ED] text-[#C91F3D]'
-                  : 'text-[#777783] hover:text-[#191923]'
+                  ? 'bg-[#263D32] text-[#F5F0E6]'
+                  : 'text-[#6E6A60] hover:text-[#263D32]'
               }`}
             >
               <MapIcon className="h-3.5 w-3.5" />
@@ -167,8 +167,8 @@ export const MyLifePathsPage: React.FC = () => {
               onClick={() => setViewMode('chronological')}
               className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition ${
                 viewMode === 'chronological'
-                  ? 'bg-[#FCE8ED] text-[#C91F3D]'
-                  : 'text-[#777783] hover:text-[#191923]'
+                  ? 'bg-[#263D32] text-[#F5F0E6]'
+                  : 'text-[#6E6A60] hover:text-[#263D32]'
               }`}
             >
               <List className="h-3.5 w-3.5" />
@@ -189,15 +189,15 @@ export const MyLifePathsPage: React.FC = () => {
       </div>
 
       {/* Search & Category Filter */}
-      <div className="flex flex-col gap-3 rounded-2xl border border-[#191923]/10 bg-[#FFFDFD] p-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 rounded-2xl border border-[#D9CBB7] bg-[#EDE4D5]/75 p-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="relative flex-1 max-w-md">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#777783]" />
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6E6A60]" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Filter by place, city, country, or note..."
-            className="h-10 w-full rounded-xl border border-[#191923]/12 pl-9 pr-3 text-sm focus:border-[#C91F3D] focus:outline-none"
+            className="h-10 w-full rounded-xl border border-[#D9CBB7] bg-[#F5F0E6] pl-9 pr-3 text-sm text-[#30302D] focus:border-[#263D32] focus:outline-none"
           />
         </div>
 
@@ -209,8 +209,8 @@ export const MyLifePathsPage: React.FC = () => {
               onClick={() => setCategoryFilter(cat)}
               className={`rounded-full px-3 py-1.5 text-xs font-medium transition ${
                 categoryFilter === cat
-                  ? 'bg-[#C91F3D] text-white'
-                  : 'bg-[#FCE8ED]/55 text-[#777783] hover:text-[#191923]'
+                  ? 'bg-[#263D32] text-[#F5F0E6]'
+                  : 'border border-[#D9CBB7] bg-[#F5F0E6] text-[#6E6A60] hover:text-[#263D32]'
               }`}
             >
               {cat}
@@ -226,13 +226,13 @@ export const MyLifePathsPage: React.FC = () => {
         </div>
       ) : filteredLocations.length === 0 ? (
         <Card className="p-12 text-center">
-          <MapPin className="mx-auto h-10 w-10 text-[#C91F3D]" />
-          <h2 className="mt-4 font-serif text-2xl font-semibold text-[#191923]">
+          <MapPin className="mx-auto h-10 w-10 text-[#B68B53]" />
+          <h2 className="mt-4 font-serif text-2xl font-semibold text-[#263D32]">
             {locations.length === 0
               ? 'Your atlas is waiting for its first pin'
               : 'No matching locations'}
           </h2>
-          <p className="mx-auto mt-2 max-w-md text-sm text-[#777783]">
+          <p className="mx-auto mt-2 max-w-md text-sm text-[#6E6A60]">
             {locations.length === 0
               ? 'Add places you have lived, studied, worked, or traveled through.'
               : 'Try clearing your search or category filter.'}
@@ -257,27 +257,27 @@ export const MyLifePathsPage: React.FC = () => {
                 onClick={() => setSelectedLocId(loc.id)}
                 className={`cursor-pointer p-5 transition ${
                   selectedLocId === loc.id
-                    ? 'border-[#C91F3D] bg-[#FCE8ED]/35'
-                    : 'hover:border-[#E63950]/30'
+                    ? 'border-[#263D32] bg-[#DCE4D8]/45'
+                    : 'hover:border-[#263D32]/40'
                 }`}
               >
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <Badge variant="rose">{loc.location_type}</Badge>
-                      <span className="inline-flex items-center gap-1 text-xs font-medium text-[#777783]">
-                        <Calendar className="h-3.5 w-3.5" />
+                      <Badge variant="sage">{loc.location_type}</Badge>
+                      <span className="inline-flex items-center gap-1 text-xs font-medium text-[#30302D]">
+                        <Calendar className="h-3.5 w-3.5 text-[#B68B53]" />
                         {formatDateRange(loc.start_date, loc.end_date, loc.is_ongoing)}
                       </span>
                     </div>
-                    <h3 className="mt-2 font-serif text-lg font-semibold text-[#191923]">
+                    <h3 className="mt-2 font-serif text-lg font-semibold text-[#263D32]">
                       {loc.place_name}
                     </h3>
-                    <p className="text-xs text-[#777783]">
+                    <p className="text-xs text-[#6E6A60]">
                       {loc.city}, {loc.country}
                     </p>
                     {loc.description && (
-                      <p className="mt-2 text-xs leading-relaxed text-[#191923]/80">
+                      <p className="mt-2 text-xs leading-relaxed text-[#30302D]/85">
                         {loc.description}
                       </p>
                     )}
@@ -291,7 +291,7 @@ export const MyLifePathsPage: React.FC = () => {
                         setEditingLocation(loc);
                         setModalOpen(true);
                       }}
-                      className="rounded-lg p-2 text-[#777783] hover:bg-[#FCE8ED] hover:text-[#C91F3D] transition"
+                      className="rounded-lg p-2 text-[#6E6A60] hover:bg-[#DCE4D8] hover:text-[#263D32] transition"
                       aria-label="Edit location"
                     >
                       <Edit3 className="h-4 w-4" />
@@ -302,7 +302,7 @@ export const MyLifePathsPage: React.FC = () => {
                         e.stopPropagation();
                         handleDelete(loc);
                       }}
-                      className="rounded-lg p-2 text-[#777783] hover:bg-red-50 hover:text-red-600 transition"
+                      className="rounded-lg p-2 text-[#6E6A60] hover:bg-[#C66B58]/15 hover:text-[#9A4736] transition"
                       aria-label="Delete location"
                     >
                       <Trash2 className="h-4 w-4" />
@@ -325,25 +325,25 @@ export const MyLifePathsPage: React.FC = () => {
       ) : (
         /* Chronological Timeline View */
         <Card className="p-6 sm:p-8">
-          <div className="relative pl-6 space-y-7 before:absolute before:left-[9px] before:top-2 before:bottom-2 before:w-[2px] before:bg-gradient-to-b before:from-[#C91F3D] before:via-[#E63950] before:to-[#FCE8ED]">
+          <div className="relative pl-6 space-y-7 before:absolute before:left-[9px] before:top-2 before:bottom-2 before:w-[2px] before:bg-gradient-to-b before:from-[#263D32] before:via-[#B68B53] before:to-[#D9CBB7]">
             {filteredLocations.map((loc) => (
               <div key={loc.id} className="relative">
-                <span className="absolute -left-6 top-1.5 h-4 w-4 rounded-full border-2 border-[#FFFDFD] bg-[#C91F3D] shadow-sm" />
+                <span className="absolute -left-6 top-1.5 h-4 w-4 rounded-full border-2 border-[#F5F0E6] bg-[#B68B53] shadow-sm" />
                 <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
                   <div>
-                    <span className="text-xs font-semibold uppercase tracking-wider text-[#C91F3D]">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-[#B68B53]">
                       {formatDateRange(loc.start_date, loc.end_date, loc.is_ongoing)} ·{' '}
-                      {loc.location_type}
+                      <span className="text-[#263D32]">{loc.location_type}</span>
                     </span>
-                    <h3 className="mt-1 font-serif text-xl font-semibold text-[#191923]">
+                    <h3 className="mt-1 font-serif text-xl font-semibold text-[#263D32]">
                       {loc.place_name}
                     </h3>
-                    <p className="text-sm text-[#777783]">
+                    <p className="text-sm text-[#6E6A60]">
                       {loc.city}, {loc.country} ({loc.latitude.toFixed(3)},{' '}
                       {loc.longitude.toFixed(3)})
                     </p>
                     {loc.description && (
-                      <p className="mt-2 text-sm text-[#191923]/80">{loc.description}</p>
+                      <p className="mt-2 text-sm text-[#30302D]/85">{loc.description}</p>
                     )}
                   </div>
                   <div className="flex items-center gap-2">
@@ -361,7 +361,7 @@ export const MyLifePathsPage: React.FC = () => {
                       variant="ghost"
                       size="sm"
                       onClick={() => handleDelete(loc)}
-                      className="text-red-600 hover:bg-red-50 hover:text-red-700"
+                      className="text-[#9A4736] hover:bg-[#C66B58]/15"
                     >
                       Delete
                     </Button>

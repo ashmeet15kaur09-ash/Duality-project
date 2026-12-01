@@ -4,10 +4,10 @@ import { MapContainer, Marker, Popup, Polyline, TileLayer, useMap } from 'react-
 import { LifeLocation } from '@/types';
 import { formatDateRange } from '@/lib/utils';
 
-function createPinIcon(label: string, color = '#C91F3D') {
+function createPinIcon(label: string, color = '#263D32') {
   return L.divIcon({
     className: 'custom-life-pin',
-    html: `<div style="display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9999px;background:${color};color:#FFFDFD;font-size:11px;font-weight:700;border:2.5px solid #FFFDFD;box-shadow:0 6px 16px rgba(25,25,35,0.28);">${label}</div>`,
+    html: `<div style="display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9999px;background:${color};color:#F5F0E6;font-size:11px;font-weight:700;border:2.5px solid #F5F0E6;box-shadow:0 6px 14px rgba(48,48,45,0.28);">${label}</div>`,
     iconSize: [30, 30],
     iconAnchor: [15, 15],
     popupAnchor: [0, -16],
@@ -46,7 +46,7 @@ export const LifePathsMap: React.FC<LifePathsMapProps> = ({
 
   return (
     <div
-      className={`relative w-full overflow-hidden rounded-2xl border border-[#191923]/10 ${heightClass}`}
+      className={`map-journal-tiles relative w-full overflow-hidden rounded-2xl border border-[#D9CBB7] ${heightClass}`}
     >
       <MapContainer
         center={center}
@@ -64,9 +64,9 @@ export const LifePathsMap: React.FC<LifePathsMapProps> = ({
           <Polyline
             positions={points}
             pathOptions={{
-              color: '#C91F3D',
+              color: '#263D32',
               weight: 2,
-              opacity: 0.45,
+              opacity: 0.55,
               dashArray: '6 8',
             }}
           />
@@ -78,7 +78,7 @@ export const LifePathsMap: React.FC<LifePathsMapProps> = ({
             position={[loc.latitude, loc.longitude]}
             icon={createPinIcon(
               String(index + 1),
-              loc.id === selectedId ? '#191923' : '#C91F3D'
+              loc.id === selectedId ? '#C66B58' : '#263D32'
             )}
             eventHandlers={{
               click: () => onSelect?.(loc),
@@ -86,16 +86,16 @@ export const LifePathsMap: React.FC<LifePathsMapProps> = ({
           >
             <Popup>
               <div className="min-w-[180px] p-1">
-                <span className="inline-block rounded-full bg-[#FCE8ED] px-2 py-0.5 text-[10px] font-semibold text-[#C91F3D]">
+                <span className="inline-block rounded-full bg-[#DCE4D8] px-2 py-0.5 text-[10px] font-semibold text-[#263D32]">
                   {loc.location_type}
                 </span>
-                <p className="mt-1 font-serif text-sm font-semibold text-[#191923]">
+                <p className="mt-1 font-serif text-sm font-semibold text-[#263D32]">
                   {loc.place_name}
                 </p>
-                <p className="text-xs text-[#777783]">
+                <p className="text-xs text-[#6E6A60]">
                   {loc.city}, {loc.country}
                 </p>
-                <p className="mt-1 text-[11px] font-medium text-[#191923]">
+                <p className="mt-1 text-[11px] font-medium text-[#30302D]">
                   {formatDateRange(loc.start_date, loc.end_date, loc.is_ongoing)}
                 </p>
               </div>

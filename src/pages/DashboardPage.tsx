@@ -95,34 +95,34 @@ export const DashboardPage: React.FC = () => {
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-8">
       {/* Header Banner */}
-      <div className="flex flex-col gap-5 rounded-3xl border border-[#E63950]/15 bg-gradient-to-br from-[#FFFDFD] via-[#FCE8ED]/45 to-[#FFFDFD] p-6 sm:p-8 shadow-editorial md:flex-row md:items-center md:justify-between">
+      <div className="flex flex-col gap-5 rounded-3xl border border-[#D9CBB7] bg-[#EDE4D5] p-6 sm:p-8 shadow-editorial md:flex-row md:items-center md:justify-between">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <Badge variant={isDemoMode ? 'crimson' : 'rose'}>
-              {isDemoMode ? 'Demo Sandbox · Sample Data' : `@${user?.username}`}
+            <Badge variant={isDemoMode ? 'forest' : 'sage'}>
+              {isDemoMode ? 'Demo Journal · Sample Data' : `@${user?.username}`}
             </Badge>
             {user?.invite_code && (
               <button
                 type="button"
                 onClick={handleCopyInvite}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#191923]/12 bg-white px-3 py-1 text-xs font-medium text-[#191923] hover:border-[#C91F3D] transition"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#D9CBB7] bg-[#F5F0E6] px-3 py-1 text-xs font-medium text-[#30302D] hover:border-[#263D32] transition"
               >
-                <Copy className="h-3 w-3 text-[#C91F3D]" />
+                <Copy className="h-3 w-3 text-[#B68B53]" />
                 Invite: {user.invite_code}
               </button>
             )}
           </div>
-          <h1 className="mt-3 font-serif text-3xl font-semibold text-[#191923] sm:text-4xl">
+          <h1 className="mt-3 font-serif text-3xl font-semibold text-[#263D32] sm:text-4xl">
             Welcome back, {user?.full_name.split(' ')[0]}
           </h1>
-          <p className="mt-1.5 text-sm text-[#777783]">
-            Your timeline holds the places you&apos;ve been. Connect with someone to see
-            where the red thread pulls tight.
+          <p className="mt-1.5 text-sm text-[#6E6A60]">
+            Your journal holds the places you&apos;ve been. Connect with someone to see
+            where your timelines quietly aligned.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <Button variant="outline" onClick={() => setAddModalOpen(true)}>
+          <Button variant="secondary" onClick={() => setAddModalOpen(true)}>
             <Plus className="h-4 w-4" />
             Add Location
           </Button>
@@ -147,19 +147,19 @@ export const DashboardPage: React.FC = () => {
           <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}>
             <Card className="p-6">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold uppercase tracking-wider text-[#777783]">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#6E6A60]">
                   Life Locations
                 </span>
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FCE8ED] text-[#C91F3D]">
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#DCE4D8] text-[#263D32]">
                   <MapPin className="h-4 w-4" />
                 </div>
               </div>
-              <p className="mt-3 font-serif text-4xl font-semibold text-[#191923]">
+              <p className="mt-3 font-serif text-4xl font-semibold text-[#263D32]">
                 {locations.length}
               </p>
               <Link
                 to="/paths"
-                className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-[#C91F3D] hover:underline"
+                className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-[#263D32] hover:text-[#C66B58] transition"
               >
                 Manage your places <ArrowRight className="h-3 w-3" />
               </Link>
@@ -173,19 +173,19 @@ export const DashboardPage: React.FC = () => {
           >
             <Card className="p-6">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold uppercase tracking-wider text-[#777783]">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#6E6A60]">
                   Connections Explored
                 </span>
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#191923]/8 text-[#191923]">
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F5F0E6] border border-[#D9CBB7] text-[#B68B53]">
                   <Users className="h-4 w-4" />
                 </div>
               </div>
-              <p className="mt-3 font-serif text-4xl font-semibold text-[#191923]">
+              <p className="mt-3 font-serif text-4xl font-semibold text-[#263D32]">
                 {connections.length}
               </p>
               <Link
                 to="/connect"
-                className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-[#C91F3D] hover:underline"
+                className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-[#263D32] hover:text-[#C66B58] transition"
               >
                 Start a new comparison <ArrowRight className="h-3 w-3" />
               </Link>
@@ -197,19 +197,19 @@ export const DashboardPage: React.FC = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.16 }}
           >
-            <Card className="border-[#E63950]/20 bg-gradient-to-br from-[#FCE8ED]/50 to-[#FFFDFD] p-6">
+            <Card className="border-[#D9CBB7] bg-[#DCE4D8]/50 p-6">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold uppercase tracking-wider text-[#C91F3D]">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#263D32]">
                   Possible Crossings
                 </span>
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#C91F3D] text-white">
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#C66B58] text-[#F5F0E6]">
                   <Sparkles className="h-4 w-4" />
                 </div>
               </div>
-              <p className="mt-3 font-serif text-4xl font-semibold text-[#C91F3D]">
+              <p className="mt-3 font-serif text-4xl font-semibold text-[#263D32]">
                 {totalCrossings}
               </p>
-              <span className="mt-2 block text-xs text-[#777783]">
+              <span className="mt-2 block text-xs text-[#6E6A60]">
                 Across all saved connections
               </span>
             </Card>
@@ -221,7 +221,7 @@ export const DashboardPage: React.FC = () => {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <div className="lg:col-span-7 space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="font-serif text-2xl font-semibold text-[#191923]">
+            <h2 className="font-serif text-2xl font-semibold text-[#263D32]">
               Recent Connections
             </h2>
             <Link to="/connect">
@@ -233,11 +233,11 @@ export const DashboardPage: React.FC = () => {
 
           {!loading && connections.length === 0 ? (
             <Card className="p-8 text-center">
-              <Sparkles className="mx-auto h-8 w-8 text-[#C91F3D]" />
-              <h3 className="mt-3 font-serif text-xl font-semibold text-[#191923]">
+              <Sparkles className="mx-auto h-8 w-8 text-[#C66B58]" />
+              <h3 className="mt-3 font-serif text-xl font-semibold text-[#263D32]">
                 No connections explored yet
               </h3>
-              <p className="mt-1.5 text-sm text-[#777783]">
+              <p className="mt-1.5 text-sm text-[#6E6A60]">
                 Compare your timeline with another user or enter someone&apos;s places in
                 guest mode.
               </p>
@@ -250,22 +250,24 @@ export const DashboardPage: React.FC = () => {
               {connections.map((conn) => (
                 <Card
                   key={conn.id}
-                  className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between hover:border-[#C91F3D]/30"
+                  className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between hover:border-[#263D32]/35"
                 >
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <Badge variant={conn.results.length > 0 ? 'crimson' : 'outline'}>
+                      <Badge
+                        variant={conn.results.length > 0 ? 'terracotta' : 'outline'}
+                      >
                         {conn.results.length} crossing
                         {conn.results.length === 1 ? '' : 's'}
                       </Badge>
-                      <span className="text-xs text-[#777783]">
+                      <span className="text-xs text-[#6E6A60]">
                         Within {conn.max_distance_km} km
                       </span>
                     </div>
-                    <h3 className="mt-2 font-serif text-lg font-semibold text-[#191923] truncate">
+                    <h3 className="mt-2 font-serif text-lg font-semibold text-[#263D32] truncate">
                       {conn.title}
                     </h3>
-                    <p className="text-xs text-[#777783]">
+                    <p className="text-xs text-[#6E6A60]">
                       {conn.person_a_name} &amp; {conn.person_b_name}
                     </p>
                   </div>
@@ -281,7 +283,7 @@ export const DashboardPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => handleDeleteConnection(conn.id)}
-                      className="rounded-xl p-2 text-[#777783] hover:bg-red-50 hover:text-red-600 transition"
+                      className="rounded-xl p-2 text-[#6E6A60] hover:bg-[#C66B58]/15 hover:text-[#9A4736] transition"
                       aria-label="Delete connection"
                     >
                       <Trash2 className="h-4 w-4" />
@@ -296,7 +298,7 @@ export const DashboardPage: React.FC = () => {
         {/* Timeline Snapshot / Activity */}
         <div className="lg:col-span-5 space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="font-serif text-2xl font-semibold text-[#191923]">
+            <h2 className="font-serif text-2xl font-semibold text-[#263D32]">
               Recent Life Activity
             </h2>
             <Link to="/paths">
@@ -308,28 +310,28 @@ export const DashboardPage: React.FC = () => {
 
           <Card className="p-5 space-y-4">
             {locations.length === 0 ? (
-              <div className="py-6 text-center text-sm text-[#777783]">
+              <div className="py-6 text-center text-sm text-[#6E6A60]">
                 Add your first city, school, or travel memory to start building your
                 timeline.
               </div>
             ) : (
-              <div className="relative pl-5 space-y-5 before:absolute before:left-[7px] before:top-2 before:bottom-2 before:w-[1.5px] before:bg-[#FCE8ED]">
+              <div className="relative pl-5 space-y-5 before:absolute before:left-[7px] before:top-2 before:bottom-2 before:w-[1.5px] before:bg-[#D9CBB7]">
                 {locations.slice(0, 5).map((loc) => (
                   <div key={loc.id} className="relative">
-                    <span className="absolute -left-5 top-1.5 h-3 w-3 rounded-full border-2 border-[#FFFDFD] bg-[#C91F3D]" />
+                    <span className="absolute -left-5 top-1.5 h-3 w-3 rounded-full border-2 border-[#F5F0E6] bg-[#B68B53]" />
                     <div className="flex items-center justify-between gap-2">
-                      <p className="font-medium text-sm text-[#191923]">
+                      <p className="font-medium text-sm text-[#263D32]">
                         {loc.place_name}
                       </p>
-                      <span className="text-[11px] font-medium text-[#C91F3D]">
+                      <span className="text-[11px] font-medium text-[#C66B58]">
                         {loc.location_type}
                       </span>
                     </div>
-                    <p className="text-xs text-[#777783]">
+                    <p className="text-xs text-[#6E6A60]">
                       {loc.city}, {loc.country}
                     </p>
-                    <p className="mt-0.5 inline-flex items-center gap-1 text-[11px] text-[#777783]">
-                      <Clock className="h-3 w-3" />
+                    <p className="mt-0.5 inline-flex items-center gap-1 text-[11px] text-[#30302D]">
+                      <Clock className="h-3 w-3 text-[#B68B53]" />
                       {formatDateRange(loc.start_date, loc.end_date, loc.is_ongoing)}
                     </p>
                   </div>

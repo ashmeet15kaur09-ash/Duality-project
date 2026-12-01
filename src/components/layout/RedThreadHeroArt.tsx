@@ -1,126 +1,211 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 
-const FLOATING_NODES = [
-  { x: 14, y: 26, label: 'New Delhi · 2019', delay: 0 },
-  { x: 38, y: 66, label: 'Connaught Place · 2019', delay: 0.6 },
-  { x: 64, y: 30, label: 'Jaipur · 2021', delay: 1.2 },
-  { x: 84, y: 58, label: 'Chandigarh · 2022', delay: 1.8 },
-];
-
 export const RedThreadHeroArt: React.FC = () => {
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden">
-      {/* Soft radial rose aura */}
-      <div className="absolute -top-32 right-[-10%] h-[520px] w-[520px] rounded-full bg-[#FCE8ED]/75 blur-3xl" />
-      <div className="absolute bottom-[-140px] left-[-8%] h-[420px] w-[420px] rounded-full bg-[#E63950]/10 blur-3xl" />
+      {/* Subtle parchment & pale sage atmospheric wash */}
+      <div className="absolute -top-32 right-[-8%] h-[460px] w-[460px] rounded-full bg-[#DCE4D8]/55 blur-3xl" />
+      <div className="absolute bottom-[-140px] left-[-6%] h-[380px] w-[380px] rounded-full bg-[#EDE4D5]/80 blur-3xl" />
 
-      {/* Flowing animated SVG Red Thread */}
+      {/* Organic curved terracotta thread spanning the hero */}
       <svg
         viewBox="0 0 1440 720"
         preserveAspectRatio="none"
-        className="absolute inset-0 h-full w-full opacity-90"
+        className="absolute inset-0 h-full w-full opacity-80"
         aria-hidden="true"
       >
         <defs>
-          <linearGradient id="redThreadGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#C91F3D" stopOpacity="0.18" />
-            <stop offset="30%" stopColor="#E63950" stopOpacity="0.85" />
-            <stop offset="70%" stopColor="#C91F3D" stopOpacity="0.9" />
-            <stop offset="100%" stopColor="#E63950" stopOpacity="0.15" />
+          <linearGradient id="terracottaThreadGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#B68B53" stopOpacity="0.2" />
+            <stop offset="30%" stopColor="#C66B58" stopOpacity="0.82" />
+            <stop offset="70%" stopColor="#C66B58" stopOpacity="0.75" />
+            <stop offset="100%" stopColor="#B68B53" stopOpacity="0.2" />
           </linearGradient>
-          <filter id="threadGlow" x="-20%" y="-20%" width="140%" height="140%">
-            <feGaussianBlur stdDeviation="5" result="blur" />
-            <feMerge>
-              <feMergeNode in="blur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
         </defs>
 
-        {/* Secondary whisper thread */}
+        {/* Faint cartographic contour line */}
         <motion.path
-          d="M -60 470 C 220 260, 440 590, 740 340 C 1020 110, 1210 490, 1500 240"
+          d="M -60 510 C 240 310, 480 610, 780 370 C 1060 150, 1230 480, 1500 260"
           fill="none"
-          stroke="#FCE8ED"
-          strokeWidth="2.5"
-          pathLength={1}
-          strokeDasharray="1"
-          initial={{ strokeDashoffset: 1, opacity: 0 }}
-          animate={{ strokeDashoffset: 0, opacity: 0.9 }}
-          transition={{ duration: 2.8, ease: 'easeInOut' }}
+          stroke="#D9CBB7"
+          strokeWidth="1.5"
+          strokeDasharray="6 8"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 0.7 }}
+          transition={{ duration: 1.6 }}
         />
 
-        {/* Primary glowing red string */}
+        {/* Aged terracotta thread */}
         <motion.path
-          d="M -40 240 C 210 480, 470 120, 730 370 C 960 580, 1210 170, 1500 390"
+          d="M -40 270 C 220 490, 490 160, 760 390 C 980 560, 1220 210, 1500 410"
           fill="none"
-          stroke="url(#redThreadGrad)"
-          strokeWidth="2.6"
-          filter="url(#threadGlow)"
+          stroke="url(#terracottaThreadGrad)"
+          strokeWidth="2.2"
           pathLength={1}
           strokeDasharray="1"
           initial={{ strokeDashoffset: 1, opacity: 0 }}
           animate={{ strokeDashoffset: 0, opacity: 1 }}
-          transition={{ duration: 2.4, ease: 'easeOut' }}
-        />
-
-        {/* Animated glowing pulse travelling along the thread */}
-        <motion.path
-          d="M -40 240 C 210 480, 470 120, 730 370 C 960 580, 1210 170, 1500 390"
-          fill="none"
-          stroke="#FFFDFD"
-          strokeWidth="2"
-          strokeDasharray="16 240"
-          initial={{ strokeDashoffset: 256 }}
-          animate={{ strokeDashoffset: -1200 }}
-          transition={{ duration: 9, repeat: Infinity, ease: 'linear' }}
+          transition={{ duration: 2.5, ease: 'easeOut' }}
         />
       </svg>
-
-      {/* Floating location markers & glowing red particles */}
-      {FLOATING_NODES.map((node) => (
-        <motion.div
-          key={node.label}
-          style={{ left: `${node.x}%`, top: `${node.y}%` }}
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1, y: [0, -8, 0] }}
-          transition={{
-            opacity: { delay: 0.6 + node.delay * 0.4, duration: 0.8 },
-            y: {
-              delay: node.delay,
-              duration: 5 + node.delay,
-              repeat: Infinity,
-              ease: 'easeInOut',
-            },
-          }}
-          className="hidden md:flex absolute -translate-x-1/2 -translate-y-1/2 items-center gap-2 rounded-full border border-[#E63950]/20 bg-[#FFFDFD]/85 px-3 py-1.5 shadow-sm backdrop-blur-md"
-        >
-          <span className="relative flex h-2.5 w-2.5">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#E63950] opacity-60" />
-            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#C91F3D]" />
-          </span>
-          <span className="text-[11px] font-medium text-[#191923]/80">
-            {node.label}
-          </span>
-        </motion.div>
-      ))}
-
-      {/* Subtle ambient crimson embers */}
-      {[18, 32, 52, 71, 88].map((left, idx) => (
-        <motion.span
-          key={left}
-          style={{ left: `${left}%`, top: `${22 + ((idx * 17) % 55)}%` }}
-          animate={{ opacity: [0.2, 0.75, 0.2], scale: [1, 1.4, 1] }}
-          transition={{
-            duration: 3.5 + idx,
-            repeat: Infinity,
-            ease: 'easeInOut',
-            delay: idx * 0.5,
-          }}
-          className="absolute h-1.5 w-1.5 rounded-full bg-[#E63950]/50 shadow-[0_0_10px_#E63950]"
-        />
-      ))}
     </div>
+  );
+};
+
+/**
+ * Vintage cartography & travel-journal map plate for the split hero composition.
+ */
+export const VintageMapHeroPlate: React.FC = () => {
+  const waypoints = [
+    { x: 22, y: 66, city: 'New Delhi', year: '2019', note: 'North Campus · 28.68°N' },
+    { x: 50, y: 36, city: 'Jaipur', year: '2021', note: 'C-Scheme · 26.91°N', crossing: true },
+    { x: 74, y: 54, city: 'Chandigarh', year: '2022', note: 'Sector 17 · 30.73°N' },
+  ];
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 18 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.75, delay: 0.15 }}
+      className="relative overflow-hidden rounded-3xl border border-[#D9CBB7] bg-[#EDE4D5] p-5 sm:p-6 shadow-editorial"
+    >
+      {/* Journal paper frame */}
+      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-[#D9CBB7] bg-[#F5F0E6]">
+        {/* Cartographic latitude/longitude grid */}
+        <svg viewBox="0 0 480 360" className="h-full w-full">
+          {/* Fine graticule lines */}
+          {[60, 120, 180, 240, 300].map((y) => (
+            <line
+              key={`h-${y}`}
+              x1="0"
+              y1={y}
+              x2="480"
+              y2={y}
+              stroke="#D9CBB7"
+              strokeWidth="0.7"
+              strokeDasharray="3 4"
+            />
+          ))}
+          {[80, 160, 240, 320, 400].map((x) => (
+            <line
+              key={`v-${x}`}
+              x1={x}
+              y1="0"
+              x2={x}
+              y2="360"
+              stroke="#D9CBB7"
+              strokeWidth="0.7"
+              strokeDasharray="3 4"
+            />
+          ))}
+
+          {/* Topographic landmass contours */}
+          <path
+            d="M 40 280 Q 110 210 190 230 T 330 160 T 450 210"
+            fill="none"
+            stroke="#DCE4D8"
+            strokeWidth="18"
+            strokeLinecap="round"
+            opacity="0.7"
+          />
+          <path
+            d="M 60 110 Q 170 70 260 130 T 420 95"
+            fill="none"
+            stroke="#EDE4D5"
+            strokeWidth="12"
+            strokeLinecap="round"
+          />
+
+          {/* Compass rose in antique gold */}
+          <g transform="translate(415, 58)" opacity="0.85">
+            <circle cx="0" cy="0" r="22" fill="none" stroke="#B68B53" strokeWidth="0.9" />
+            <circle cx="0" cy="0" r="15" fill="none" stroke="#D9CBB7" strokeWidth="0.8" />
+            <path d="M 0 -24 L 4 -4 L 24 0 L 4 4 L 0 24 L -4 4 L -24 0 L -4 -4 Z" fill="#B68B53" opacity="0.35" />
+            <path d="M 0 -24 L 3 0 L 0 24 L -3 0 Z" fill="#263D32" opacity="0.65" />
+            <text
+              x="0"
+              y="-27"
+              textAnchor="middle"
+              fontSize="8"
+              fontWeight="700"
+              fill="#263D32"
+            >
+              N
+            </text>
+          </g>
+
+          {/* Person A subtle forest-green dashed route */}
+          <path
+            d="M 105 238 C 165 185, 195 140, 240 130 C 295 118, 325 182, 355 194"
+            fill="none"
+            stroke="#263D32"
+            strokeWidth="1.8"
+            strokeDasharray="5 5"
+            opacity="0.65"
+          />
+
+          {/* Curved Terracotta Red Thread linking crossing */}
+          <motion.path
+            d="M 105 238 C 150 270, 200 165, 240 130 C 285 92, 315 220, 355 194"
+            fill="none"
+            stroke="#C66B58"
+            strokeWidth="2.6"
+            strokeLinecap="round"
+            pathLength={1}
+            strokeDasharray="1"
+            initial={{ strokeDashoffset: 1 }}
+            animate={{ strokeDashoffset: 0 }}
+            transition={{ duration: 2.1, ease: 'easeInOut' }}
+          />
+        </svg>
+
+        {/* Waypoint pins overlaid */}
+        {waypoints.map((wp, idx) => (
+          <motion.div
+            key={wp.city}
+            style={{ left: `${wp.x}%`, top: `${wp.y}%` }}
+            initial={{ opacity: 0, scale: 0.85 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 0.4 + idx * 0.25 }}
+            className="absolute -translate-x-1/2 -translate-y-1/2"
+          >
+            <div className="flex flex-col items-center">
+              <div
+                className={`flex h-6 w-6 items-center justify-center rounded-full border-2 border-[#F5F0E6] shadow-sm ${
+                  wp.crossing
+                    ? 'bg-[#C66B58] ring-4 ring-[#B68B53]/25'
+                    : 'bg-[#263D32]'
+                }`}
+              >
+                <span className="h-2 w-2 rounded-full bg-[#B68B53]" />
+              </div>
+              <div className="mt-1.5 whitespace-nowrap rounded-lg border border-[#D9CBB7] bg-[#F5F0E6]/95 px-2.5 py-1 text-center shadow-sm">
+                <p className="font-serif text-[11px] font-semibold text-[#263D32] leading-tight">
+                  {wp.city} · <span className="text-[#B68B53]">{wp.year}</span>
+                </p>
+                <p className="text-[9px] text-[#6E6A60]">{wp.note}</p>
+              </div>
+            </div>
+          </motion.div>
+        ))}
+
+        {/* Plate caption in bottom-left */}
+        <div className="absolute bottom-3 left-3 rounded-xl border border-[#D9CBB7] bg-[#F5F0E6]/92 px-3 py-1.5 text-[11px] text-[#30302D]">
+          <span className="font-semibold text-[#263D32]">Atlas Plate I</span> ·{' '}
+          <span className="text-[#C66B58]">Possible Crossing Detected</span>
+        </div>
+      </div>
+
+      {/* Journal footer strip */}
+      <div className="mt-3.5 flex items-center justify-between px-1 text-xs text-[#6E6A60]">
+        <span className="font-serif italic text-[#263D32]">
+          &ldquo;Two paths converged 300 m apart.&rdquo;
+        </span>
+        <span className="text-[11px] font-medium text-[#B68B53]">
+          26.91° N, 75.78° E
+        </span>
+      </div>
+    </motion.div>
   );
 };
