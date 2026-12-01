@@ -1,0 +1,90 @@
+import { useEffect } from 'react';
+import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { AuthProvider } from '@/context/AuthContext';
+import { ToastProvider } from '@/context/ToastContext';
+import { Navbar } from '@/components/layout/Navbar';
+import { Footer } from '@/components/layout/Footer';
+import { ProtectedRoute } from '@/components/layout/ProtectedRoute';
+import { LandingPage } from '@/pages/LandingPage';
+import { AuthPage } from '@/pages/AuthPage';
+import { DashboardPage } from '@/pages/DashboardPage';
+import { MyLifePathsPage } from '@/pages/MyLifePathsPage';
+import { CreateConnectionPage } from '@/pages/CreateConnectionPage';
+import { ConnectionResultsPage } from '@/pages/ConnectionResultsPage';
+import { ProfilePage } from '@/pages/ProfilePage';
+import { NotFoundPage } from '@/pages/NotFoundPage';
+
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  }, [pathname]);
+  return null;
+}
+
+export function App() {
+  return (
+    <BrowserRouter>
+      <ScrollToTop />
+      <ToastProvider>
+        <AuthProvider>
+          <div className="flex min-h-screen flex-col bg-[#FFFDFD] text-[#191923]">
+            <Navbar />
+            <main className="flex-1">
+              <Routes>
+                <Route path="/" element={<LandingPage />} />
+                <Route path="/auth" element={<AuthPage />} />
+                <Route path="/results/demo" element={<ConnectionResultsPage />} />
+
+                <Route
+                  path="/dashboard"
+                  element={
+                    <ProtectedRoute>
+                      <DashboardPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/paths"
+                  element={
+                    <ProtectedRoute>
+                      <MyLifePathsPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/connect"
+                  element={
+                    <ProtectedRoute>
+                      <CreateConnectionPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/results/:id"
+                  element={
+                    <ProtectedRoute>
+                      <ConnectionResultsPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/profile"
+                  element={
+                    <ProtectedRoute>
+                      <ProfilePage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route path="*" element={<NotFoundPage />} />
+              </Routes>
+            </main>
+            <Footer />
+          </div>
+        </AuthProvider>
+      </ToastProvider>
+    </BrowserRouter>
+  );
+}
+
+export default App;

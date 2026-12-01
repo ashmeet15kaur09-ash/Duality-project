@@ -1,0 +1,403 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import {
+  Calendar,
+  Edit3,
+  List,
+  Map as MapIcon,
+  MapPin,
+  Plus,
+  Search,
+  Trash2,
+} from 'lucide-react';
+import { useAuth } from '@/context/AuthContext';
+import { useToast } from '@/context/ToastContext';
+import {
+  createUserLocation,
+  deleteUserLocation,
+  getUserLocations,
+  updateUserLocation,
+} from '@/services/dataService';
+import { LifeLocation, LocationType } from '@/types';
+import { formatDateRange } from '@/lib/utils';
+import { parseLocationInterval } from '@/utils/crossingAlgorithm';
+import { Button } from '@/components/ui/Button';
+import { Badge, Card, Skeleton } from '@/components/ui/Card';
+import {
+  LocationFormModal,
+  LocationFormValues,
+} from '@/components/ui/LocationFormModal';
+import { LifePathsMap } from '@/components/maps/LifePathsMap';
+
+const CATEGORIES: Array<LocationType | 'All'> = [
+  'All',
+  'Home',
+  'School',
+  'College',
+  'Workplace',
+  'Travel',
+  'Other',
+];
+
+export const MyLifePathsPage: React.FC = () => {
+  const { user, isDemoMode } = useAuth();
+  const { toast } = useToast();
+
+  const [locations, setLocations] = useState<LifeLocation[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [categoryFilter, setCategoryFilter] = useState<LocationType | 'All'>('All');
+  const [viewMode, setViewMode] = useState<'split' | 'chronological'>('split');
+  const [selectedLocId, setSelectedLocId] = useState<string | null>(null);
+
+  const [modalOpen, setModalOpen] = useState(false);
+  const [editingLocation, setEditingLocation] = useState<LifeLocation | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    async function load() {
+      if (!user) return;
+      setLoading(true);
+      const data = await getUserLocations(user.id, isDemoMode);
+      if (active) {
+        setLocations(data);
+        setLoading(false);
+      }
+    }
+    load();
+    return () => {
+      active = false;
+    };
+  }, [user, isDemoMode]);
+
+  const filteredLocations = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return locations
+      .filter((loc) => {
+        if (categoryFilter !== 'All' && loc.location_type !== categoryFilter) {
+          return false;
+        }
+        if (!q) return true;
+        return (
+          loc.place_name.toLowerCase().includes(q) ||
+          loc.city.toLowerCase().includes(q) ||
+          loc.country.toLowerCase().includes(q) ||
+          (loc.description || '').toLowerCase().includes(q)
+        );
+      })
+      .sort((a, b) => {
+        const ia = parseLocationInterval(a.start_date, a.end_date, a.is_ongoing);
+        const ib = parseLocationInterval(b.start_date, b.end_date, b.is_ongoing);
+        return ia.startMs - ib.startMs;
+      });
+  }, [locations, searchQuery, categoryFilter]);
+
+  const handleSave = async (values: LocationFormValues) => {
+    if (!user) return;
+    if (editingLocation) {
+      const updated = await updateUserLocation(
+        user.id,
+        isDemoMode,
+        editingLocation.id,
+        values
+      );
+      if (updated) {
+        setLocations((prev) =>
+          prev.map((item) => (item.id === updated.id ? updated : item))
+        );
+        toast({
+          title: 'Location updated',
+          description: `${updated.place_name} has been saved.`,
+          variant: 'success',
+        });
+      }
+    } else {
+      const created = await createUserLocation(user.id, isDemoMode, values);
+      setLocations((prev) => [...prev, created]);
+      toast({
+        title: 'Place added to your life path',
+        description: `${created.place_name} (${created.city})`,
+        variant: 'success',
+      });
+    }
+    setEditingLocation(null);
+  };
+
+  const handleDelete = async (loc: LifeLocation) => {
+    if (!user) return;
+    await deleteUserLocation(user.id, isDemoMode, loc.id);
+    setLocations((prev) => prev.filter((item) => item.id !== loc.id));
+    toast({
+      title: 'Location removed',
+      description: `${loc.place_name} was deleted.`,
+      variant: 'info',
+    });
+  };
+
+  return (
+    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-6">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C91F3D]">
+            Your Personal Atlas
+          </p>
+          <h1 className="mt-1 font-serif text-3xl font-semibold text-[#191923] sm:text-4xl">
+            My Life Paths
+          </h1>
+          <p className="mt-1 text-sm text-[#777783]">
+            Every home, campus, workplace, and journey that shaped where you have been.
+          </p>
+        </div>
+
+        <div className="flex items-center gap-2.5">
+          <div className="flex rounded-xl border border-[#191923]/12 bg-white p-1">
+            <button
+              type="button"
+              onClick={() => setViewMode('split')}
+              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition ${
+                viewMode === 'split'
+                  ? 'bg-[#FCE8ED] text-[#C91F3D]'
+                  : 'text-[#777783] hover:text-[#191923]'
+              }`}
+            >
+              <MapIcon className="h-3.5 w-3.5" />
+              Map &amp; List
+            </button>
+            <button
+              type="button"
+              onClick={() => setViewMode('chronological')}
+              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition ${
+                viewMode === 'chronological'
+                  ? 'bg-[#FCE8ED] text-[#C91F3D]'
+                  : 'text-[#777783] hover:text-[#191923]'
+              }`}
+            >
+              <List className="h-3.5 w-3.5" />
+              Chronological
+            </button>
+          </div>
+
+          <Button
+            onClick={() => {
+              setEditingLocation(null);
+              setModalOpen(true);
+            }}
+          >
+            <Plus className="h-4 w-4" />
+            Add Place
+          </Button>
+        </div>
+      </div>
+
+      {/* Search & Category Filter */}
+      <div className="flex flex-col gap-3 rounded-2xl border border-[#191923]/10 bg-[#FFFDFD] p-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="relative flex-1 max-w-md">
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#777783]" />
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Filter by place, city, country, or note..."
+            className="h-10 w-full rounded-xl border border-[#191923]/12 pl-9 pr-3 text-sm focus:border-[#C91F3D] focus:outline-none"
+          />
+        </div>
+
+        <div className="flex flex-wrap items-center gap-1.5">
+          {CATEGORIES.map((cat) => (
+            <button
+              key={cat}
+              type="button"
+              onClick={() => setCategoryFilter(cat)}
+              className={`rounded-full px-3 py-1.5 text-xs font-medium transition ${
+                categoryFilter === cat
+                  ? 'bg-[#C91F3D] text-white'
+                  : 'bg-[#FCE8ED]/55 text-[#777783] hover:text-[#191923]'
+              }`}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {loading ? (
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <Skeleton className="h-96 lg:col-span-6" />
+          <Skeleton className="h-96 lg:col-span-6" />
+        </div>
+      ) : filteredLocations.length === 0 ? (
+        <Card className="p-12 text-center">
+          <MapPin className="mx-auto h-10 w-10 text-[#C91F3D]" />
+          <h2 className="mt-4 font-serif text-2xl font-semibold text-[#191923]">
+            {locations.length === 0
+              ? 'Your atlas is waiting for its first pin'
+              : 'No matching locations'}
+          </h2>
+          <p className="mx-auto mt-2 max-w-md text-sm text-[#777783]">
+            {locations.length === 0
+              ? 'Add places you have lived, studied, worked, or traveled through.'
+              : 'Try clearing your search or category filter.'}
+          </p>
+          <Button
+            className="mt-6"
+            onClick={() => {
+              setEditingLocation(null);
+              setModalOpen(true);
+            }}
+          >
+            <Plus className="h-4 w-4" />
+            Add First Location
+          </Button>
+        </Card>
+      ) : viewMode === 'split' ? (
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <div className="lg:col-span-6 space-y-3">
+            {filteredLocations.map((loc) => (
+              <Card
+                key={loc.id}
+                onClick={() => setSelectedLocId(loc.id)}
+                className={`cursor-pointer p-5 transition ${
+                  selectedLocId === loc.id
+                    ? 'border-[#C91F3D] bg-[#FCE8ED]/35'
+                    : 'hover:border-[#E63950]/30'
+                }`}
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <Badge variant="rose">{loc.location_type}</Badge>
+                      <span className="inline-flex items-center gap-1 text-xs font-medium text-[#777783]">
+                        <Calendar className="h-3.5 w-3.5" />
+                        {formatDateRange(loc.start_date, loc.end_date, loc.is_ongoing)}
+                      </span>
+                    </div>
+                    <h3 className="mt-2 font-serif text-lg font-semibold text-[#191923]">
+                      {loc.place_name}
+                    </h3>
+                    <p className="text-xs text-[#777783]">
+                      {loc.city}, {loc.country}
+                    </p>
+                    {loc.description && (
+                      <p className="mt-2 text-xs leading-relaxed text-[#191923]/80">
+                        {loc.description}
+                      </p>
+                    )}
+                  </div>
+
+                  <div className="flex items-center gap-1 shrink-0">
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setEditingLocation(loc);
+                        setModalOpen(true);
+                      }}
+                      className="rounded-lg p-2 text-[#777783] hover:bg-[#FCE8ED] hover:text-[#C91F3D] transition"
+                      aria-label="Edit location"
+                    >
+                      <Edit3 className="h-4 w-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleDelete(loc);
+                      }}
+                      className="rounded-lg p-2 text-[#777783] hover:bg-red-50 hover:text-red-600 transition"
+                      aria-label="Delete location"
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </button>
+                  </div>
+                </div>
+              </Card>
+            ))}
+          </div>
+
+          <div className="lg:col-span-6 lg:sticky lg:top-20 self-start">
+            <LifePathsMap
+              locations={filteredLocations}
+              selectedId={selectedLocId}
+              onSelect={(loc) => setSelectedLocId(loc.id)}
+              heightClass="h-[440px] lg:h-[560px]"
+            />
+          </div>
+        </div>
+      ) : (
+        /* Chronological Timeline View */
+        <Card className="p-6 sm:p-8">
+          <div className="relative pl-6 space-y-7 before:absolute before:left-[9px] before:top-2 before:bottom-2 before:w-[2px] before:bg-gradient-to-b before:from-[#C91F3D] before:via-[#E63950] before:to-[#FCE8ED]">
+            {filteredLocations.map((loc) => (
+              <div key={loc.id} className="relative">
+                <span className="absolute -left-6 top-1.5 h-4 w-4 rounded-full border-2 border-[#FFFDFD] bg-[#C91F3D] shadow-sm" />
+                <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+                  <div>
+                    <span className="text-xs font-semibold uppercase tracking-wider text-[#C91F3D]">
+                      {formatDateRange(loc.start_date, loc.end_date, loc.is_ongoing)} ·{' '}
+                      {loc.location_type}
+                    </span>
+                    <h3 className="mt-1 font-serif text-xl font-semibold text-[#191923]">
+                      {loc.place_name}
+                    </h3>
+                    <p className="text-sm text-[#777783]">
+                      {loc.city}, {loc.country} ({loc.latitude.toFixed(3)},{' '}
+                      {loc.longitude.toFixed(3)})
+                    </p>
+                    {loc.description && (
+                      <p className="mt-2 text-sm text-[#191923]/80">{loc.description}</p>
+                    )}
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => {
+                        setEditingLocation(loc);
+                        setModalOpen(true);
+                      }}
+                    >
+                      Edit
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => handleDelete(loc)}
+                      className="text-red-600 hover:bg-red-50 hover:text-red-700"
+                    >
+                      Delete
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </Card>
+      )}
+
+      <LocationFormModal
+        open={modalOpen}
+        onClose={() => {
+          setModalOpen(false);
+          setEditingLocation(null);
+        }}
+        onSave={handleSave}
+        initialValues={
+          editingLocation
+            ? {
+                place_name: editingLocation.place_name,
+                city: editingLocation.city,
+                country: editingLocation.country,
+                latitude: editingLocation.latitude,
+                longitude: editingLocation.longitude,
+                location_type: editingLocation.location_type,
+                start_date: editingLocation.start_date || '',
+                end_date: editingLocation.end_date || '',
+                is_ongoing: Boolean(editingLocation.is_ongoing),
+                description: editingLocation.description || '',
+              }
+            : null
+        }
+        title={editingLocation ? 'Edit Life Location' : 'Add a Life Place'}
+      />
+    </div>
+  );
+};
