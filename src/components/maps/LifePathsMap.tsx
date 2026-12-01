@@ -7,7 +7,11 @@ import { formatDateRange } from '@/lib/utils';
 function createPinIcon(label: string, color = '#30213F') {
   return L.divIcon({
     className: 'custom-life-pin',
-    html: `<div style="display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9999px;background:${color};color:#FFF9FC;font-size:11px;font-weight:700;border:2.5px solid #FFF9FC;box-shadow:0 6px 16px rgba(33,23,47,0.28);">${label}</div>`,
+    html: `<div class="pin-drop-wrapper" style="width:30px;height:30px;">
+      <span class="pin-ripple-ring"></span>
+      <span class="pin-ripple-ring pin-ripple-ring-delayed"></span>
+      <div style="position:relative;display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9999px;background:${color};color:#FFF9FC;font-size:11px;font-weight:700;border:2.5px solid #FFF9FC;box-shadow:0 6px 16px rgba(33,23,47,0.28);">${label}</div>
+    </div>`,
     iconSize: [30, 30],
     iconAnchor: [15, 15],
     popupAnchor: [0, -16],

@@ -412,35 +412,54 @@ export const ConnectionResultsPage: React.FC = () => {
                               </span>
                             </div>
 
-                            <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-[#21172F]">
-                              At one point, you were only{' '}
-                              <span className="italic text-[#A8324A]">
-                                {formatDistance(crossing.distance_km)}
-                              </span>{' '}
-                              apart.
-                            </h3>
+                            <motion.div
+                              initial={{ opacity: 0 }}
+                              whileInView={{ opacity: 1 }}
+                              viewport={{ once: true }}
+                              transition={{ duration: 0.45, delay: 0.14 }}
+                            >
+                              <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-[#21172F]">
+                                At one point, you were only{' '}
+                                <span className="italic text-[#A8324A]">
+                                  {formatDistance(crossing.distance_km)}
+                                </span>{' '}
+                                apart.
+                              </h3>
 
-                            <p className="text-sm text-[#30213F]/80">
-                              {crossing.headline} {crossing.narrative}
-                            </p>
+                              <p className="mt-2 text-sm text-[#30213F]/80">
+                                {crossing.headline} {crossing.narrative}
+                              </p>
+                            </motion.div>
 
                             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 pt-1">
-                              <div className="rounded-2xl border border-[#C7B5D9]/60 bg-[#F3EAF7]/70 p-3.5 text-xs">
+                              <motion.div
+                                initial={{ opacity: 0, x: -18 }}
+                                whileInView={{ opacity: 1, x: 0 }}
+                                viewport={{ once: true }}
+                                transition={{ duration: 0.5, delay: 0.12, ease: 'easeOut' }}
+                                className="rounded-2xl border border-[#C7B5D9]/60 bg-[#F3EAF7]/70 p-3.5 text-xs"
+                              >
                                 <span className="font-semibold text-[#30213F]">
                                   {connection.person_a_name}
                                 </span>
                                 <p className="mt-1 text-[#30213F]/75">
                                   {crossing.reason_a}
                                 </p>
-                              </div>
-                              <div className="rounded-2xl border border-[#C7B5D9]/60 bg-[#E8BFCB]/25 p-3.5 text-xs">
+                              </motion.div>
+                              <motion.div
+                                initial={{ opacity: 0, x: 18 }}
+                                whileInView={{ opacity: 1, x: 0 }}
+                                viewport={{ once: true }}
+                                transition={{ duration: 0.5, delay: 0.18, ease: 'easeOut' }}
+                                className="rounded-2xl border border-[#C7B5D9]/60 bg-[#E8BFCB]/25 p-3.5 text-xs"
+                              >
                                 <span className="font-semibold text-[#A8324A]">
                                   {connection.person_b_name}
                                 </span>
                                 <p className="mt-1 text-[#30213F]/75">
                                   {crossing.reason_b}
                                 </p>
-                              </div>
+                              </motion.div>
                             </div>
                           </div>
 
@@ -458,27 +477,43 @@ export const ConnectionResultsPage: React.FC = () => {
                                 </span>
                               </div>
 
-                              <svg viewBox="0 0 280 90" className="my-4 w-full">
+                              <svg viewBox="0 0 280 90" className="my-4 w-full overflow-visible">
                                 <circle cx="32" cy="60" r="5" fill="#E8DDF2" />
                                 <circle cx="248" cy="30" r="5" fill="#E8BFCB" />
-                                <path
+                                <motion.path
                                   d="M 32 60 C 95 10, 185 80, 248 30"
                                   fill="none"
                                   stroke="#C86B7E"
-                                  strokeWidth="2.4"
-                                  strokeDasharray="5 5"
+                                  strokeWidth="2.5"
+                                  pathLength={1}
+                                  strokeDasharray="1"
+                                  initial={{ strokeDashoffset: 1 }}
+                                  whileInView={{ strokeDashoffset: 0 }}
+                                  viewport={{ once: true }}
+                                  transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
+                                  style={{ filter: 'drop-shadow(0 0 8px rgba(200,107,126,0.65))' }}
                                 />
-                                <circle
+                                <motion.circle
                                   cx="140"
                                   cy="45"
                                   r="7"
                                   fill="#A8324A"
                                   stroke="#FFF9FC"
                                   strokeWidth="2"
+                                  initial={{ scale: 0.5, opacity: 0 }}
+                                  whileInView={{ scale: 1, opacity: 1 }}
+                                  viewport={{ once: true }}
+                                  transition={{ delay: 0.45, duration: 0.45, ease: 'easeOut' }}
                                 />
                               </svg>
 
-                              <div className="grid grid-cols-2 gap-2 border-t border-[#C7B5D9]/20 pt-3 text-xs">
+                              <motion.div
+                                initial={{ opacity: 0, y: 6 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true }}
+                                transition={{ delay: 0.32, duration: 0.45 }}
+                                className="grid grid-cols-2 gap-2 border-t border-[#C7B5D9]/20 pt-3 text-xs"
+                              >
                                 <div className="flex items-center gap-1.5">
                                   <Navigation className="h-3.5 w-3.5 text-[#E8BFCB]" />
                                   <span>{formatDistance(crossing.distance_km)}</span>
@@ -489,7 +524,7 @@ export const ConnectionResultsPage: React.FC = () => {
                                     {formatOverlapDuration(crossing.overlap_months)}
                                   </span>
                                 </div>
-                              </div>
+                              </motion.div>
                             </div>
                           </div>
                         </div>
@@ -500,12 +535,17 @@ export const ConnectionResultsPage: React.FC = () => {
                     {index < liveCrossings.length - 1 && (
                       <div className="flex justify-center py-1" aria-hidden="true">
                         <svg width="36" height="44" viewBox="0 0 36 44">
-                          <path
+                          <motion.path
                             d="M 18 0 C 8 15, 28 29, 18 44"
                             fill="none"
                             stroke="#C86B7E"
                             strokeWidth="2"
-                            strokeDasharray="4 4"
+                            pathLength={1}
+                            strokeDasharray="1"
+                            initial={{ strokeDashoffset: 1 }}
+                            whileInView={{ strokeDashoffset: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.7, ease: 'easeOut' }}
                           />
                           <circle cx="18" cy="22" r="3" fill="#A8324A" />
                         </svg>

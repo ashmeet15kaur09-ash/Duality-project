@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import { Sparkles } from 'lucide-react';
 import {
   ConnectionLocationInput,
@@ -126,22 +126,26 @@ export const CrossingTimeline: React.FC<CrossingTimelineProps> = ({
               {personAName}
             </div>
             <div className="grid grid-flow-col auto-cols-[minmax(195px,1fr)] gap-3.5">
-              {sortedA.map((loc) => {
+              {sortedA.map((loc, idx) => {
                 const isLinked = selectedCrossing?.location_a_id === loc.id;
                 const matchingCrossing = filteredCrossings.find(
                   (c) => c.location_a_id === loc.id
                 );
                 return (
-                  <button
+                  <motion.button
                     key={loc.id}
                     type="button"
+                    initial={{ opacity: 0, y: -12 }}
+                    whileInView={{ opacity: isLinked || matchingCrossing ? 1 : 0.72, y: isLinked ? 3 : 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.45, delay: idx * 0.06, ease: 'easeOut' }}
                     onClick={() => matchingCrossing && onSelectCrossing(matchingCrossing.id)}
                     className={`rounded-2xl border p-4 text-left transition ${
                       isLinked
                         ? 'border-[#A8324A] bg-[#F3EAF7] shadow-sm'
                         : matchingCrossing
                         ? 'border-[#C7B5D9] bg-[#FFF9FC] hover:border-[#A8324A]/60 hover:-translate-y-0.5'
-                        : 'border-[#E8DDF2] bg-[#FFF9FC] opacity-70'
+                        : 'border-[#E8DDF2] bg-[#FFF9FC]'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
@@ -158,7 +162,7 @@ export const CrossingTimeline: React.FC<CrossingTimelineProps> = ({
                     <p className="truncate text-xs text-[#30213F]/65">
                       {loc.city}, {loc.country}
                     </p>
-                  </button>
+                  </motion.button>
                 );
               })}
             </div>
@@ -194,7 +198,7 @@ export const CrossingTimeline: React.FC<CrossingTimelineProps> = ({
                     }`}
                   >
                     {hasCrossingInYear && !isSelectedYear && (
-                      <span className="h-2 w-2 rounded-full bg-[#A8324A]" />
+                      <span className="h-2 w-2 rounded-full bg-[#A8324A] crossing-pulse-node" />
                     )}
                     <span>{yr}</span>
                   </button>
@@ -215,7 +219,7 @@ export const CrossingTimeline: React.FC<CrossingTimelineProps> = ({
                       onClick={() => onSelectCrossing(c.id)}
                       className={`inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-medium transition ${
                         isSel
-                          ? 'border-[#A8324A] bg-[#A8324A] text-[#FFF9FC] shadow-cherry'
+                          ? 'border-[#A8324A] bg-[#A8324A] text-[#FFF9FC] shadow-cherry crossing-pulse-node'
                           : 'border-[#C86B7E]/45 bg-[#E8BFCB]/40 text-[#30213F] hover:border-[#A8324A] hover:bg-[#E8BFCB]/70'
                       }`}
                     >
@@ -247,22 +251,26 @@ export const CrossingTimeline: React.FC<CrossingTimelineProps> = ({
               {personBName}
             </div>
             <div className="grid grid-flow-col auto-cols-[minmax(195px,1fr)] gap-3.5">
-              {sortedB.map((loc) => {
+              {sortedB.map((loc, idx) => {
                 const isLinked = selectedCrossing?.location_b_id === loc.id;
                 const matchingCrossing = filteredCrossings.find(
                   (c) => c.location_b_id === loc.id
                 );
                 return (
-                  <button
+                  <motion.button
                     key={loc.id}
                     type="button"
+                    initial={{ opacity: 0, y: 12 }}
+                    whileInView={{ opacity: isLinked || matchingCrossing ? 1 : 0.72, y: isLinked ? -3 : 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.45, delay: idx * 0.06, ease: 'easeOut' }}
                     onClick={() => matchingCrossing && onSelectCrossing(matchingCrossing.id)}
                     className={`rounded-2xl border p-4 text-left transition ${
                       isLinked
                         ? 'border-[#A8324A] bg-[#F3EAF7] shadow-sm'
                         : matchingCrossing
                         ? 'border-[#C7B5D9] bg-[#FFF9FC] hover:border-[#A8324A]/60 hover:-translate-y-0.5'
-                        : 'border-[#E8DDF2] bg-[#FFF9FC] opacity-70'
+                        : 'border-[#E8DDF2] bg-[#FFF9FC]'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
@@ -279,7 +287,7 @@ export const CrossingTimeline: React.FC<CrossingTimelineProps> = ({
                     <p className="truncate text-xs text-[#30213F]/65">
                       {loc.city}, {loc.country}
                     </p>
-                  </button>
+                  </motion.button>
                 );
               })}
             </div>
@@ -288,32 +296,41 @@ export const CrossingTimeline: React.FC<CrossingTimelineProps> = ({
       </div>
 
       {/* Selected Crossing Summary Bar */}
-      {selectedCrossing && (
-        <div className="flex flex-col gap-2 rounded-2xl border border-[#C7B5D9] bg-[#F3EAF7] p-5 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <div className="flex items-center gap-2">
-              <Badge variant="cherry">{selectedCrossing.crossing_type}</Badge>
-              <span className="text-xs font-medium text-[#30213F]">
-                {formatOverlapDuration(selectedCrossing.overlap_months)} overlap ·{' '}
-                {formatDistance(selectedCrossing.distance_km)} apart
-              </span>
+      <AnimatePresence mode="wait">
+        {selectedCrossing && (
+          <motion.div
+            key={selectedCrossing.id}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.4, ease: 'easeOut' }}
+            className="flex flex-col gap-2 rounded-2xl border border-[#C7B5D9] bg-[#F3EAF7] p-5 sm:flex-row sm:items-center sm:justify-between"
+          >
+            <div>
+              <div className="flex items-center gap-2">
+                <Badge variant="cherry">{selectedCrossing.crossing_type}</Badge>
+                <span className="text-xs font-medium text-[#30213F]">
+                  {formatOverlapDuration(selectedCrossing.overlap_months)} overlap ·{' '}
+                  {formatDistance(selectedCrossing.distance_km)} apart
+                </span>
+              </div>
+              <p className="mt-2 font-serif text-lg font-semibold text-[#21172F]">
+                {selectedCrossing.location_a.place_name} ↔{' '}
+                {selectedCrossing.location_b.place_name}
+              </p>
+              <p className="text-xs text-[#30213F]/75">{selectedCrossing.narrative}</p>
             </div>
-            <p className="mt-2 font-serif text-lg font-semibold text-[#21172F]">
-              {selectedCrossing.location_a.place_name} ↔{' '}
-              {selectedCrossing.location_b.place_name}
-            </p>
-            <p className="text-xs text-[#30213F]/75">{selectedCrossing.narrative}</p>
-          </div>
-          <div className="text-left sm:text-right">
-            <span className="text-[11px] uppercase tracking-wider text-[#30213F]/65">
-              Confidence
-            </span>
-            <p className="font-serif text-3xl font-semibold text-[#A8324A]">
-              {selectedCrossing.confidence_score}%
-            </p>
-          </div>
-        </div>
-      )}
+            <div className="text-left sm:text-right">
+              <span className="text-[11px] uppercase tracking-wider text-[#30213F]/65">
+                Confidence
+              </span>
+              <p className="font-serif text-3xl font-semibold text-[#A8324A]">
+                {selectedCrossing.confidence_score}%
+              </p>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </motion.div>
   );
 };

@@ -66,6 +66,11 @@
 
 .map-twilight-tiles .leaflet-tile-pane {
   filter: saturate(0.65) contrast(0.94) brightness(1.01) hue-rotate(215deg) sepia(0.12);
+  transition: filter 0.55s ease;
+}
+
+.map-spotlight-active .leaflet-tile-pane {
+  filter: saturate(0.55) contrast(0.98) brightness(0.84) hue-rotate(215deg) sepia(0.16);
 }
 
 .leaflet-popup-content-wrapper {
@@ -100,6 +105,80 @@
 
 .animated-thread-path {
   animation: dashFlow 2s linear infinite;
+}
+
+@keyframes pinDropBounce {
+  0% {
+    opacity: 0;
+    transform: translateY(-22px) scale(0.86);
+  }
+  68% {
+    opacity: 1;
+    transform: translateY(2px) scale(1.03);
+  }
+  85% {
+    transform: translateY(-2px) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pinRipple {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.85);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.35);
+  }
+}
+
+@keyframes crossingSoftPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(168, 50, 74, 0.34);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgba(200, 107, 126, 0);
+  }
+}
+
+.pin-drop-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: pinDropBounce 0.58s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.pin-ripple-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(168, 50, 74, 0.55);
+  pointer-events: none;
+  animation: pinRipple 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.42s 2 both;
+}
+
+.pin-ripple-ring-delayed {
+  animation-delay: 0.78s;
+  border-color: rgba(200, 107, 126, 0.45);
+}
+
+.crossing-pulse-node {
+  animation: crossingSoftPulse 2.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animated-thread-path,
+  .pin-drop-wrapper,
+  .pin-ripple-ring,
+  .crossing-pulse-node {
+    animation: none !important;
+  }
 }
 
 /* Custom lavender scrollbar */

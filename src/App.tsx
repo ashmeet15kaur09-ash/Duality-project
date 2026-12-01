@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { MotionConfig } from 'framer-motion';
 import { AuthProvider } from '@/context/AuthContext';
 import { ToastProvider } from '@/context/ToastContext';
 import { Navbar } from '@/components/layout/Navbar';
@@ -24,8 +25,9 @@ function ScrollToTop() {
 
 export function App() {
   return (
-    <BrowserRouter>
-      <ScrollToTop />
+    <MotionConfig reducedMotion="user">
+      <BrowserRouter>
+        <ScrollToTop />
       <ToastProvider>
         <AuthProvider>
           <div className="flex min-h-screen flex-col bg-[#FFF9FC] text-[#21172F]">
@@ -84,6 +86,7 @@ export function App() {
         </AuthProvider>
       </ToastProvider>
     </BrowserRouter>
+    </MotionConfig>
   );
 }
 

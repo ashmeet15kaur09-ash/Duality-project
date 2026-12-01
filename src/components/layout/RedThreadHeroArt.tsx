@@ -8,12 +8,14 @@ export const RedThreadHeroArt: React.FC = () => {
       <div className="absolute -top-36 right-[-8%] h-[500px] w-[500px] rounded-full bg-[#E8DDF2]/80 blur-3xl" />
       <div className="absolute bottom-[-160px] left-[-6%] h-[420px] w-[420px] rounded-full bg-[#E8BFCB]/45 blur-3xl" />
 
-      {/* Organic flowing cherry thread */}
-      <svg
+      {/* Organic flowing & subtly floating cherry thread */}
+      <motion.svg
         viewBox="0 0 1440 720"
         preserveAspectRatio="none"
         className="absolute inset-0 h-full w-full opacity-85"
         aria-hidden="true"
+        animate={{ y: [0, -7, 0] }}
+        transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
       >
         <defs>
           <linearGradient id="cherryThreadGrad" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -46,7 +48,7 @@ export const RedThreadHeroArt: React.FC = () => {
           animate={{ strokeDashoffset: 0, opacity: 1 }}
           transition={{ duration: 2.3, ease: 'easeOut' }}
         />
-      </svg>
+      </motion.svg>
     </div>
   );
 };

@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo } from 'react';
 import L from 'leaflet';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   Circle,
   MapContainer,
@@ -18,7 +19,11 @@ function personMarkerIcon(person: 'A' | 'B', isHighlighted: boolean) {
   const ring = isHighlighted ? '0 0 0 5px rgba(168, 50, 74, 0.28),' : '';
   return L.divIcon({
     className: 'custom-person-pin',
-    html: `<div style="display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9999px;background:${bg};color:#FFF9FC;font-size:12px;font-weight:700;border:2.5px solid #FFF9FC;box-shadow:${ring}0 6px 16px rgba(33,23,47,0.3);transition:transform 0.2s;">${person}</div>`,
+    html: `<div class="pin-drop-wrapper" style="width:30px;height:30px;">
+      <span class="pin-ripple-ring"></span>
+      <span class="pin-ripple-ring pin-ripple-ring-delayed"></span>
+      <div style="position:relative;display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9999px;background:${bg};color:#FFF9FC;font-size:12px;font-weight:700;border:2.5px solid #FFF9FC;box-shadow:${ring}0 6px 16px rgba(33,23,47,0.3);transition:transform 0.2s;">${person}</div>
+    </div>`,
     iconSize: [30, 30],
     iconAnchor: [15, 15],
     popupAnchor: [0, -16],
@@ -29,9 +34,10 @@ function crossingNodeIcon(isSelected: boolean) {
   const size = isSelected ? 34 : 26;
   return L.divIcon({
     className: 'custom-crossing-pin',
-    html: `<div style="position:relative;display:flex;align-items:center;justify-content:center;width:${size}px;height:${size}px;">
-      <span style="position:absolute;inset:-4px;border-radius:9999px;background:rgba(200,107,126,0.34);animation:ping 2.2s cubic-bezier(0,0,0.2,1) infinite;"></span>
-      <span style="position:relative;display:flex;align-items:center;justify-content:center;width:${size}px;height:${size}px;border-radius:9999px;background:linear-gradient(135deg,#A8324A,#C86B7E);color:#FFF9FC;font-size:12px;font-weight:700;border:2.5px solid #FFF9FC;box-shadow:0 8px 22px rgba(168,50,74,0.45);">✦</span>
+    html: `<div class="pin-drop-wrapper" style="width:${size}px;height:${size}px;">
+      <span class="pin-ripple-ring"></span>
+      <span class="pin-ripple-ring pin-ripple-ring-delayed"></span>
+      <span style="position:relative;display:flex;align-items:center;justify-content:center;width:${size}px;height:${size}px;border-radius:9999px;background:linear-gradient(135deg,#A8324A,#C86B7E);color:#FFF9FC;font-size:12px;font-weight:700;border:2.5px solid #FFF9FC;box-shadow:0 0 20px rgba(168,50,74,0.65);">✦</span>
     </div>`,
     iconSize: [size, size],
     iconAnchor: [size / 2, size / 2],
@@ -178,8 +184,12 @@ export const CrossingMap: React.FC<CrossingMapProps> = ({
         </div>
       )}
 
-      {/* Map Canvas */}
-      <div className="map-twilight-tiles relative h-[430px] sm:h-[500px] w-full overflow-hidden rounded-3xl border border-[#C7B5D9]">
+      {/* Map Canvas with Crossing Spotlight */}
+      <div
+        className={`map-twilight-tiles relative h-[430px] sm:h-[500px] w-full overflow-hidden rounded-3xl border border-[#C7B5D9] ${
+          selectedCrossing ? 'map-spotlight-active' : ''
+        }`}
+      >
         <MapContainer
           center={center}
           zoom={5}
@@ -201,6 +211,19 @@ export const CrossingMap: React.FC<CrossingMapProps> = ({
             const isSel = c.id === selectedCrossingId;
             return (
               <React.Fragment key={`thread-${c.id}`}>
+                {isSel && (
+                  <Polyline
+                    positions={[
+                      [c.location_a.latitude, c.location_a.longitude],
+                      [c.location_b.latitude, c.location_b.longitude],
+                    ]}
+                    pathOptions={{
+                      color: '#E8BFCB',
+                      weight: 9,
+                      opacity: 0.35,
+                    }}
+                  />
+                )}
                 <Polyline
                   positions={[
                     [c.location_a.latitude, c.location_a.longitude],
@@ -221,7 +244,7 @@ export const CrossingMap: React.FC<CrossingMapProps> = ({
                     pathOptions={{
                       color: '#A8324A',
                       fillColor: '#E8BFCB',
-                      fillOpacity: 0.18,
+                      fillOpacity: 0.22,
                       weight: 1.5,
                     }}
                   />
@@ -362,6 +385,27 @@ export const CrossingMap: React.FC<CrossingMapProps> = ({
             </span>
           </div>
         </div>
+
+        <AnimatePresence>
+          {selectedCrossing && (
+            <motion.div
+              key={selectedCrossing.id}
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.4 }}
+              className="pointer-events-none absolute left-3 top-3 z-[400] max-w-[260px] rounded-2xl border border-[#C86B7E]/45 bg-[#21172F]/90 px-3.5 py-2.5 text-xs text-[#FFF9FC] shadow-midnight backdrop-blur-md"
+            >
+              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#E8BFCB]">
+                {selectedCrossing.location_a.city} · {selectedCrossing.overlap_start}
+              </p>
+              <p className="mt-0.5 font-serif text-sm font-medium text-[#FFF9FC]">
+                {formatDistance(selectedCrossing.distance_km)} apart ·{' '}
+                {formatOverlapDuration(selectedCrossing.overlap_months)}
+              </p>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         {selectedCrossing && (
           <button
