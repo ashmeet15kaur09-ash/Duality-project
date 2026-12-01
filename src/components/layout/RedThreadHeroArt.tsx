@@ -74,80 +74,33 @@ export const HeroJourneyVisual: React.FC = () => {
         <span className="text-[#E8BFCB]">28.68° N · 77.21° E</span>
       </div>
 
-      {/* Interactive-feel Map & Curved Red Thread Canvas */}
-      <div className="relative mt-4 aspect-[4/3] w-full overflow-hidden rounded-2xl border border-[#C7B5D9]/25 bg-[#21172F]/90">
-        <svg viewBox="0 0 480 360" className="h-full w-full">
-          {/* Latitude & Longitude Grid */}
-          {[60, 120, 180, 240, 300].map((y) => (
+      {/* Interactive-feel Twilight Skyline & Curved Red Thread Canvas */}
+      <div className="relative mt-4 aspect-[4/3] w-full overflow-hidden rounded-2xl border border-[#C7B5D9]/30 bg-[#21172F]">
+        <img
+          src="/images/hero-twilight.jpg"
+          alt="Two distant silhouettes overlooking a twilight city skyline connected by a thread"
+          className="absolute inset-0 h-full w-full object-cover object-[86%_center] opacity-90"
+        />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#21172F]/80 via-[#30213F]/20 to-[#21172F]/35" />
+
+        <svg viewBox="0 0 480 360" className="relative z-10 h-full w-full">
+          {/* Subtle graticule lines */}
+          {[90, 180, 270].map((y) => (
             <line
               key={`h-${y}`}
               x1="0"
               y1={y}
               x2="480"
               y2={y}
-              stroke="#C7B5D9"
-              strokeWidth="0.6"
-              strokeOpacity="0.2"
-            />
-          ))}
-          {[80, 160, 240, 320, 400].map((x) => (
-            <line
-              key={`v-${x}`}
-              x1={x}
-              y1="0"
-              x2={x}
-              y2="360"
-              stroke="#C7B5D9"
-              strokeWidth="0.6"
-              strokeOpacity="0.2"
+              stroke="#E8DDF2"
+              strokeWidth="0.5"
+              strokeOpacity="0.12"
             />
           ))}
 
-          {/* Soft Lavender Map Contours */}
-          <path
-            d="M 35 280 Q 120 200 205 225 T 340 155 T 450 205"
-            fill="none"
-            stroke="#E8DDF2"
-            strokeWidth="16"
-            strokeLinecap="round"
-            opacity="0.08"
-          />
-
-          {/* Orbit rings */}
-          <circle
-            cx="240"
-            cy="165"
-            r="96"
-            fill="none"
-            stroke="#C7B5D9"
-            strokeWidth="0.8"
-            strokeDasharray="4 6"
-            opacity="0.35"
-          />
-
-          {/* Person A trajectory */}
-          <path
-            d="M 90 245 C 145 190, 195 160, 240 165"
-            fill="none"
-            stroke="#E8DDF2"
-            strokeWidth="1.6"
-            strokeDasharray="4 4"
-            opacity="0.65"
-          />
-
-          {/* Person B trajectory */}
-          <path
-            d="M 385 110 C 330 140, 285 170, 240 165"
-            fill="none"
-            stroke="#E8BFCB"
-            strokeWidth="1.6"
-            strokeDasharray="4 4"
-            opacity="0.65"
-          />
-
-          {/* Curved Cherry Red Thread */}
+          {/* Curved Glowing Cherry Red Thread connecting the two figures */}
           <motion.path
-            d="M 90 245 C 140 295, 200 120, 240 165 C 280 210, 340 65, 385 110"
+            d="M 62 245 C 145 280, 200 132, 248 162 C 296 192, 355 82, 416 116"
             fill="none"
             stroke="#C86B7E"
             strokeWidth="2.8"
@@ -157,7 +110,7 @@ export const HeroJourneyVisual: React.FC = () => {
             initial={{ strokeDashoffset: 1 }}
             animate={{ strokeDashoffset: 0 }}
             transition={{ duration: 2.2, ease: 'easeInOut' }}
-            style={{ filter: 'drop-shadow(0 0 10px rgba(168,50,74,0.8))' }}
+            style={{ filter: 'drop-shadow(0 0 12px rgba(200,107,126,0.95))' }}
           />
         </svg>
 
@@ -165,7 +118,7 @@ export const HeroJourneyVisual: React.FC = () => {
         <motion.div
           animate={{ y: [0, -5, 0] }}
           transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute left-4 bottom-4 rounded-2xl border border-[#C7B5D9]/35 bg-[#30213F]/90 px-3.5 py-2.5 backdrop-blur-md"
+          className="z-20 absolute left-4 bottom-4 rounded-2xl border border-[#C7B5D9]/35 bg-[#30213F]/85 px-3.5 py-2.5 backdrop-blur-md"
         >
           <span className="text-[10px] font-semibold uppercase tracking-wider text-[#E8BFCB]">
             Person A · 2018–2022
@@ -176,7 +129,7 @@ export const HeroJourneyVisual: React.FC = () => {
         </motion.div>
 
         {/* Crossing Point Center */}
-        <div className="absolute left-1/2 top-[46%] -translate-x-1/2 -translate-y-1/2">
+        <div className="z-20 absolute left-[52%] top-[45%] -translate-x-1/2 -translate-y-1/2">
           <span className="relative flex h-8 w-8 items-center justify-center">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#C86B7E]/60" />
             <span className="relative flex h-6 w-6 items-center justify-center rounded-full border-2 border-[#FFF9FC] bg-[#A8324A] text-[10px] text-[#FFF9FC] shadow-cherry">
@@ -189,7 +142,7 @@ export const HeroJourneyVisual: React.FC = () => {
         <motion.div
           animate={{ y: [0, 5, 0] }}
           transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute right-4 top-4 rounded-2xl border border-[#C7B5D9]/35 bg-[#30213F]/90 px-3.5 py-2.5 backdrop-blur-md text-right"
+          className="z-20 absolute right-4 top-4 rounded-2xl border border-[#C7B5D9]/35 bg-[#30213F]/85 px-3.5 py-2.5 backdrop-blur-md text-right"
         >
           <span className="text-[10px] font-semibold uppercase tracking-wider text-[#C7B5D9]">
             Person B · 2019–2021

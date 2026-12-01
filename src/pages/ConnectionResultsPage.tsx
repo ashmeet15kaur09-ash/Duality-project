@@ -431,13 +431,13 @@ export const ConnectionResultsPage: React.FC = () => {
                               </p>
                             </motion.div>
 
-                            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 pt-1">
+                            <div className="relative grid grid-cols-1 items-center gap-3 sm:grid-cols-11 pt-1">
                               <motion.div
                                 initial={{ opacity: 0, x: -18 }}
                                 whileInView={{ opacity: 1, x: 0 }}
                                 viewport={{ once: true }}
                                 transition={{ duration: 0.5, delay: 0.12, ease: 'easeOut' }}
-                                className="rounded-2xl border border-[#C7B5D9]/60 bg-[#F3EAF7]/70 p-3.5 text-xs"
+                                className="sm:col-span-5 rounded-2xl border border-[#C7B5D9]/60 bg-[#F3EAF7]/80 p-3.5 text-xs backdrop-blur-sm"
                               >
                                 <span className="font-semibold text-[#30213F]">
                                   {connection.person_a_name}
@@ -446,12 +446,26 @@ export const ConnectionResultsPage: React.FC = () => {
                                   {crossing.reason_a}
                                 </p>
                               </motion.div>
+
+                              {/* Centered Frosted Cherry Heart Node */}
+                              <motion.div
+                                initial={{ scale: 0.5, opacity: 0 }}
+                                whileInView={{ scale: 1, opacity: 1 }}
+                                viewport={{ once: true }}
+                                transition={{ duration: 0.45, delay: 0.22, ease: 'easeOut' }}
+                                className="sm:col-span-1 flex items-center justify-center"
+                              >
+                                <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[#E8BFCB] bg-[#FFF9FC] text-sm text-[#A8324A] shadow-cherry crossing-pulse-node">
+                                  ♥
+                                </span>
+                              </motion.div>
+
                               <motion.div
                                 initial={{ opacity: 0, x: 18 }}
                                 whileInView={{ opacity: 1, x: 0 }}
                                 viewport={{ once: true }}
                                 transition={{ duration: 0.5, delay: 0.18, ease: 'easeOut' }}
-                                className="rounded-2xl border border-[#C7B5D9]/60 bg-[#E8BFCB]/25 p-3.5 text-xs"
+                                className="sm:col-span-5 rounded-2xl border border-[#C7B5D9]/60 bg-[#E8BFCB]/30 p-3.5 text-xs backdrop-blur-sm"
                               >
                                 <span className="font-semibold text-[#A8324A]">
                                   {connection.person_b_name}

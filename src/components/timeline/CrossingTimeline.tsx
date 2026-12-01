@@ -168,9 +168,82 @@ export const CrossingTimeline: React.FC<CrossingTimelineProps> = ({
             </div>
           </div>
 
-          {/* Center Convergence Axis with Large Years */}
-          <div className="relative py-5">
-            <div className="absolute left-0 right-0 top-1/2 h-[1.5px] -translate-y-1/2 bg-gradient-to-r from-[#E8DDF2] via-[#A8324A] to-[#E8DDF2]" />
+          {/* Center Convergence Axis with Curving Heart Intersection & Large Years */}
+          <div className="relative py-6">
+            {/* Signature curving-inward intersection SVG */}
+            <div className="relative mb-5">
+              <AnimatePresence mode="wait">
+                {selectedCrossing && (
+                  <motion.div
+                    key={`callout-${selectedCrossing.id}`}
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -4 }}
+                    transition={{ duration: 0.4 }}
+                    className="mx-auto mb-2 w-fit rounded-2xl border border-[#C7B5D9] bg-[#FFF9FC] px-4 py-2 text-center shadow-sm"
+                  >
+                    <p className="text-xs font-semibold text-[#A8324A]">
+                      ♥ {selectedCrossing.overlap_start}
+                      {selectedCrossing.overlap_end &&
+                      selectedCrossing.overlap_end !== selectedCrossing.overlap_start
+                        ? ` – ${selectedCrossing.overlap_end}`
+                        : ''}
+                    </p>
+                    <p className="text-[11px] text-[#30213F]/75">
+                      A shared moment · {selectedCrossing.location_a.city}
+                    </p>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+
+              <svg
+                viewBox="0 0 800 84"
+                preserveAspectRatio="none"
+                className="h-20 w-full overflow-visible"
+                aria-hidden="true"
+              >
+                <motion.path
+                  d="M 0 14 L 240 14 C 320 14, 355 42, 400 42 C 445 42, 480 70, 560 70 L 800 70"
+                  fill="none"
+                  stroke="#30213F"
+                  strokeWidth="1.8"
+                  strokeOpacity="0.55"
+                  pathLength={1}
+                  strokeDasharray="1"
+                  initial={{ strokeDashoffset: 1 }}
+                  whileInView={{ strokeDashoffset: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 1.0, ease: 'easeOut' }}
+                />
+                <motion.path
+                  d="M 0 70 L 240 70 C 320 70, 355 42, 400 42 C 445 42, 480 14, 560 14 L 800 14"
+                  fill="none"
+                  stroke="#C86B7E"
+                  strokeWidth="2.2"
+                  pathLength={1}
+                  strokeDasharray="1"
+                  initial={{ strokeDashoffset: 1 }}
+                  whileInView={{ strokeDashoffset: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 1.0, ease: 'easeOut', delay: 0.1 }}
+                />
+                <circle
+                  cx="400"
+                  cy="42"
+                  r="14"
+                  fill="#E8BFCB"
+                  opacity="0.45"
+                />
+                <circle
+                  cx="400"
+                  cy="42"
+                  r="8"
+                  fill="#A8324A"
+                  stroke="#FFF9FC"
+                  strokeWidth="2.2"
+                />
+              </svg>
+            </div>
 
             <div className="relative flex items-center justify-between gap-2 px-2">
               {years.map((yr) => {

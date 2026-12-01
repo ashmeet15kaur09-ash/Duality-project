@@ -168,6 +168,11 @@
   border-color: rgba(200, 107, 126, 0.45);
 }
 
+.pin-ripple-ring-3 {
+  animation-delay: 1.12s;
+  border-color: rgba(232, 191, 203, 0.55);
+}
+
 .crossing-pulse-node {
   animation: crossingSoftPulse 2.6s ease-in-out infinite;
 }

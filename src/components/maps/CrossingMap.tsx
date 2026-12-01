@@ -16,32 +16,47 @@ import { parseLocationInterval } from '@/utils/crossingAlgorithm';
 
 function personMarkerIcon(person: 'A' | 'B', isHighlighted: boolean) {
   const bg = person === 'A' ? '#30213F' : '#C86B7E';
-  const ring = isHighlighted ? '0 0 0 5px rgba(168, 50, 74, 0.28),' : '';
+  const glow = isHighlighted
+    ? 'drop-shadow(0 0 10px rgba(168,50,74,0.65))'
+    : 'drop-shadow(0 6px 12px rgba(33,23,47,0.3))';
   return L.divIcon({
     className: 'custom-person-pin',
-    html: `<div class="pin-drop-wrapper" style="width:30px;height:30px;">
-      <span class="pin-ripple-ring"></span>
-      <span class="pin-ripple-ring pin-ripple-ring-delayed"></span>
-      <div style="position:relative;display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9999px;background:${bg};color:#FFF9FC;font-size:12px;font-weight:700;border:2.5px solid #FFF9FC;box-shadow:${ring}0 6px 16px rgba(33,23,47,0.3);transition:transform 0.2s;">${person}</div>
+    html: `<div class="pin-drop-wrapper" style="width:32px;height:40px;align-items:flex-end;">
+      <span class="pin-ripple-ring" style="top:24px;left:4px;right:4px;bottom:-4px;"></span>
+      <span class="pin-ripple-ring pin-ripple-ring-delayed" style="top:24px;left:4px;right:4px;bottom:-4px;"></span>
+      <span class="pin-ripple-ring pin-ripple-ring-3" style="top:24px;left:4px;right:4px;bottom:-4px;"></span>
+      <div style="position:relative;width:32px;height:40px;display:flex;align-items:flex-start;justify-content:center;">
+        <svg viewBox="0 0 32 40" width="32" height="40" style="filter:${glow};">
+          <path d="M16 1C8.3 1 2 7.3 2 15c0 10.2 14 24 14 24s14-13.8 14-24C30 7.3 23.7 1 16 1z" fill="${bg}" stroke="#FFF9FC" stroke-width="2"/>
+        </svg>
+        <span style="position:absolute;top:6px;left:0;right:0;text-align:center;color:#FFF9FC;font-size:11px;font-weight:700;">${person}</span>
+      </div>
     </div>`,
-    iconSize: [30, 30],
-    iconAnchor: [15, 15],
-    popupAnchor: [0, -16],
+    iconSize: [32, 40],
+    iconAnchor: [16, 39],
+    popupAnchor: [0, -36],
   });
 }
 
 function crossingNodeIcon(isSelected: boolean) {
-  const size = isSelected ? 34 : 26;
+  const w = isSelected ? 38 : 30;
+  const h = isSelected ? 46 : 38;
   return L.divIcon({
     className: 'custom-crossing-pin',
-    html: `<div class="pin-drop-wrapper" style="width:${size}px;height:${size}px;">
-      <span class="pin-ripple-ring"></span>
-      <span class="pin-ripple-ring pin-ripple-ring-delayed"></span>
-      <span style="position:relative;display:flex;align-items:center;justify-content:center;width:${size}px;height:${size}px;border-radius:9999px;background:linear-gradient(135deg,#A8324A,#C86B7E);color:#FFF9FC;font-size:12px;font-weight:700;border:2.5px solid #FFF9FC;box-shadow:0 0 20px rgba(168,50,74,0.65);">✦</span>
+    html: `<div class="pin-drop-wrapper" style="width:${w}px;height:${h}px;align-items:flex-end;">
+      <span class="pin-ripple-ring" style="top:${h - 14}px;left:4px;right:4px;bottom:-4px;"></span>
+      <span class="pin-ripple-ring pin-ripple-ring-delayed" style="top:${h - 14}px;left:4px;right:4px;bottom:-4px;"></span>
+      <span class="pin-ripple-ring pin-ripple-ring-3" style="top:${h - 14}px;left:4px;right:4px;bottom:-4px;"></span>
+      <div style="position:relative;width:${w}px;height:${h}px;display:flex;align-items:flex-start;justify-content:center;">
+        <svg viewBox="0 0 32 40" width="${w}" height="${h}" style="filter:drop-shadow(0 0 14px rgba(168,50,74,0.65));">
+          <path d="M16 1C8.3 1 2 7.3 2 15c0 10.2 14 24 14 24s14-13.8 14-24C30 7.3 23.7 1 16 1z" fill="#A8324A" stroke="#FFF9FC" stroke-width="2"/>
+        </svg>
+        <span style="position:absolute;top:${isSelected ? 7 : 5}px;left:0;right:0;text-align:center;color:#FFF9FC;font-size:${isSelected ? 13 : 11}px;font-weight:700;">♥</span>
+      </div>
     </div>`,
-    iconSize: [size, size],
-    iconAnchor: [size / 2, size / 2],
-    popupAnchor: [0, -size / 2],
+    iconSize: [w, h],
+    iconAnchor: [w / 2, h - 1],
+    popupAnchor: [0, -(h - 4)],
   });
 }
 
