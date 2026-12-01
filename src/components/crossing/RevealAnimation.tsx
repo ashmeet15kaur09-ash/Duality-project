@@ -39,16 +39,20 @@ export const AnimatedCounter: React.FC<AnimatedCounterProps> = ({
 interface RevealOverlayProps {
   personAName: string;
   personBName: string;
+  crossingCount: number;
+  samplePlaces?: string[];
   onComplete: () => void;
 }
 
 export const RevealOverlay: React.FC<RevealOverlayProps> = ({
   personAName,
   personBName,
+  crossingCount,
+  samplePlaces = [],
   onComplete,
 }) => {
   useEffect(() => {
-    const timer = window.setTimeout(onComplete, 2100);
+    const timer = window.setTimeout(onComplete, 2500);
     return () => window.clearTimeout(timer);
   }, [onComplete]);
 
@@ -56,22 +60,27 @@ export const RevealOverlay: React.FC<RevealOverlayProps> = ({
     <motion.div
       initial={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.45 }}
-      className="fixed inset-0 z-[1000] flex flex-col items-center justify-center bg-[#263D32] px-6 text-center text-[#F5F0E6]"
+      transition={{ duration: 0.5 }}
+      className="fixed inset-0 z-[1000] flex flex-col items-center justify-center bg-twilight px-6 text-center text-[#FFF9FC]"
     >
-      <div className="relative w-full max-w-xl">
-        <div className="mb-8 flex items-center justify-between text-xs font-medium uppercase tracking-[0.2em] text-[#D9CBB7]">
+      <div className="relative w-full max-w-2xl space-y-7">
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.5 }}
+          className="flex items-center justify-between text-xs font-medium uppercase tracking-[0.22em] text-[#C7B5D9]"
+        >
           <span>{personAName}</span>
-          <span className="text-[#B68B53]">Tracing Connection</span>
+          <span className="text-[#E8BFCB]">Invisible Thread</span>
           <span>{personBName}</span>
-        </div>
+        </motion.div>
 
         <svg viewBox="0 0 600 120" className="w-full overflow-visible">
           <motion.circle
             cx="24"
             cy="60"
             r="7"
-            fill="#F5F0E6"
+            fill="#E8DDF2"
             initial={{ scale: 0 }}
             animate={{ scale: 1 }}
             transition={{ duration: 0.3 }}
@@ -80,7 +89,7 @@ export const RevealOverlay: React.FC<RevealOverlayProps> = ({
             cx="576"
             cy="60"
             r="7"
-            fill="#B68B53"
+            fill="#E8BFCB"
             initial={{ scale: 0 }}
             animate={{ scale: 1 }}
             transition={{ duration: 0.3, delay: 0.2 }}
@@ -88,42 +97,67 @@ export const RevealOverlay: React.FC<RevealOverlayProps> = ({
           <motion.path
             d="M 24 60 C 160 10, 220 110, 300 60 C 380 10, 440 110, 576 60"
             fill="none"
-            stroke="#C66B58"
-            strokeWidth="3"
+            stroke="#C86B7E"
+            strokeWidth="3.2"
             strokeLinecap="round"
             pathLength={1}
             strokeDasharray="1"
             initial={{ strokeDashoffset: 1 }}
             animate={{ strokeDashoffset: 0 }}
-            transition={{ duration: 1.4, ease: 'easeInOut' }}
-            style={{ filter: 'drop-shadow(0 0 8px rgba(198,107,88,0.55))' }}
+            transition={{ duration: 1.35, ease: 'easeInOut' }}
+            style={{ filter: 'drop-shadow(0 0 12px rgba(200,107,126,0.75))' }}
           />
           <motion.circle
             cx="300"
             cy="60"
-            r="9"
-            fill="#C66B58"
-            stroke="#F5F0E6"
+            r="10"
+            fill="#A8324A"
+            stroke="#FFF9FC"
             strokeWidth="2.5"
             initial={{ scale: 0, opacity: 0 }}
-            animate={{ scale: [0, 1.3, 1], opacity: 1 }}
-            transition={{ delay: 1.0, duration: 0.5 }}
+            animate={{ scale: [0, 1.35, 1], opacity: 1 }}
+            transition={{ delay: 0.95, duration: 0.5 }}
           />
         </svg>
 
-        <motion.p
-          initial={{ opacity: 0, y: 10 }}
+        {/* Gradual locations & dates fade-in */}
+        {samplePlaces.length > 0 && (
+          <motion.div
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.7, duration: 0.5 }}
+            className="flex flex-wrap justify-center gap-2"
+          >
+            {samplePlaces.slice(0, 3).map((label) => (
+              <span
+                key={label}
+                className="rounded-full border border-[#C7B5D9]/35 bg-[#30213F]/80 px-3 py-1 text-xs text-[#E8DDF2]"
+              >
+                {label}
+              </span>
+            ))}
+          </motion.div>
+        )}
+
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.45 }}
-          className="mt-8 font-serif text-xl sm:text-2xl italic text-[#F5F0E6]"
+          transition={{ delay: 1.05, duration: 0.5 }}
+          className="space-y-2"
         >
-          Comparing coordinates, distances, and overlapping seasons...
-        </motion.p>
+          <h2 className="font-serif text-3xl sm:text-5xl font-semibold text-[#FFF9FC]">
+            {crossingCount > 0 ? 'Your paths crossed.' : 'Every journey leaves a trace.'}
+          </h2>
+          <p className="text-sm sm:text-base text-[#E8BFCB]">
+            {crossingCount} {crossingCount === 1 ? 'moment' : 'moments'}. 2 lives. 1
+            invisible connection.
+          </p>
+        </motion.div>
 
         <button
           type="button"
           onClick={onComplete}
-          className="mt-6 text-xs text-[#D9CBB7] hover:text-[#F5F0E6] transition"
+          className="text-xs text-[#C7B5D9] hover:text-[#FFF9FC] transition"
         >
           Skip intro
         </button>

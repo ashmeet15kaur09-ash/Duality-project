@@ -9,7 +9,6 @@ import {
   Plus,
   Sparkles,
   Trash2,
-  Users,
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { useToast } from '@/context/ToastContext';
@@ -26,7 +25,7 @@ import {
   LocationFormModal,
   LocationFormValues,
 } from '@/components/ui/LocationFormModal';
-import { formatDateRange } from '@/lib/utils';
+import { formatDateRange, formatDistance } from '@/lib/utils';
 
 export const DashboardPage: React.FC = () => {
   const { user, isDemoMode } = useAuth();
@@ -59,7 +58,9 @@ export const DashboardPage: React.FC = () => {
     };
   }, [user, isDemoMode]);
 
-  const totalCrossings = connections.reduce((acc, c) => acc + c.results.length, 0);
+  const allCrossings = connections.flatMap((c) =>
+    c.results.map((r) => ({ connection: c, crossing: r }))
+  );
 
   const handleQuickAddLocation = async (values: LocationFormValues) => {
     if (!user) return;
@@ -76,10 +77,7 @@ export const DashboardPage: React.FC = () => {
     if (!user) return;
     await deleteConnection(user.id, isDemoMode, id);
     setConnections((prev) => prev.filter((c) => c.id !== id));
-    toast({
-      title: 'Connection removed',
-      variant: 'info',
-    });
+    toast({ title: 'Connection removed', variant: 'info' });
   };
 
   const handleCopyInvite = () => {
@@ -93,137 +91,153 @@ export const DashboardPage: React.FC = () => {
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-8">
-      {/* Header Banner */}
-      <div className="flex flex-col gap-5 rounded-3xl border border-[#D9CBB7] bg-[#EDE4D5] p-6 sm:p-8 shadow-editorial md:flex-row md:items-center md:justify-between">
-        <div>
-          <div className="flex flex-wrap items-center gap-2">
-            <Badge variant={isDemoMode ? 'forest' : 'sage'}>
-              {isDemoMode ? 'Demo Journal · Sample Data' : `@${user?.username}`}
-            </Badge>
-            {user?.invite_code && (
-              <button
-                type="button"
-                onClick={handleCopyInvite}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#D9CBB7] bg-[#F5F0E6] px-3 py-1 text-xs font-medium text-[#30302D] hover:border-[#263D32] transition"
-              >
-                <Copy className="h-3 w-3 text-[#B68B53]" />
-                Invite: {user.invite_code}
-              </button>
-            )}
+    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 space-y-12">
+      {/* Large Editorial Welcome Section */}
+      <section className="relative overflow-hidden rounded-[2.25rem] border border-[#C7B5D9] bg-gradient-to-br from-[#F3EAF7] via-[#E8DDF2]/75 to-[#E8BFCB]/35 p-7 sm:p-11 shadow-editorial">
+        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+          <div className="space-y-4 max-w-2xl">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <Badge variant={isDemoMode ? 'cherry' : 'lavender'}>
+                {isDemoMode ? 'Demo Story · Sample Data' : `@${user?.username}`}
+              </Badge>
+              {user?.invite_code && (
+                <button
+                  type="button"
+                  onClick={handleCopyInvite}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#C7B5D9] bg-[#FFF9FC] px-3 py-1 text-xs font-medium text-[#30213F] hover:border-[#A8324A] transition"
+                >
+                  <Copy className="h-3 w-3 text-[#A8324A]" />
+                  Invite: {user.invite_code}
+                </button>
+              )}
+            </div>
+
+            <h1 className="font-serif text-4xl font-semibold leading-tight text-[#21172F] sm:text-5xl">
+              Your story is still{' '}
+              <span className="italic text-[#A8324A]">unfolding</span>,{' '}
+              {user?.full_name.split(' ')[0]}.
+            </h1>
+
+            <p className="text-sm sm:text-base text-[#30213F]/75">
+              Every chapter you record adds depth to your map. Pin new places or trace a
+              thread with someone new.
+            </p>
           </div>
-          <h1 className="mt-3 font-serif text-3xl font-semibold text-[#263D32] sm:text-4xl">
-            Welcome back, {user?.full_name.split(' ')[0]}
-          </h1>
-          <p className="mt-1.5 text-sm text-[#6E6A60]">
-            Your journal holds the places you&apos;ve been. Connect with someone to see
-            where your timelines quietly aligned.
-          </p>
-        </div>
 
-        <div className="flex flex-wrap items-center gap-3">
-          <Button variant="secondary" onClick={() => setAddModalOpen(true)}>
-            <Plus className="h-4 w-4" />
-            Add Location
-          </Button>
-          <Link to="/connect">
-            <Button>
-              <Sparkles className="h-4 w-4" />
-              Discover Crossings
+          <div className="flex flex-wrap items-center gap-3">
+            <Button variant="secondary" onClick={() => setAddModalOpen(true)}>
+              <Plus className="h-4 w-4" />
+              Add Location
             </Button>
-          </Link>
+            <Link to="/connect">
+              <Button>
+                <Sparkles className="h-4 w-4" />
+                Discover Crossings
+              </Button>
+            </Link>
+          </div>
         </div>
-      </div>
 
-      {/* Metrics Row */}
-      {loading ? (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <Skeleton className="h-32" />
-          <Skeleton className="h-32" />
-          <Skeleton className="h-32" />
-        </div>
-      ) : (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}>
-            <Card className="p-6">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold uppercase tracking-wider text-[#6E6A60]">
-                  Life Locations
-                </span>
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#DCE4D8] text-[#263D32]">
-                  <MapPin className="h-4 w-4" />
-                </div>
-              </div>
-              <p className="mt-3 font-serif text-4xl font-semibold text-[#263D32]">
+        {/* Large Editorial Typography Stats */}
+        {loading ? (
+          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-3">
+            <Skeleton className="h-24" />
+            <Skeleton className="h-24" />
+            <Skeleton className="h-24" />
+          </div>
+        ) : (
+          <div className="mt-10 grid grid-cols-1 gap-6 border-t border-[#C7B5D9]/70 pt-8 sm:grid-cols-3">
+            <div>
+              <p className="font-serif text-5xl font-semibold text-[#21172F]">
                 {locations.length}
               </p>
-              <Link
-                to="/paths"
-                className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-[#263D32] hover:text-[#C66B58] transition"
-              >
-                Manage your places <ArrowRight className="h-3 w-3" />
-              </Link>
-            </Card>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.08 }}
-          >
-            <Card className="p-6">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold uppercase tracking-wider text-[#6E6A60]">
-                  Connections Explored
-                </span>
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F5F0E6] border border-[#D9CBB7] text-[#B68B53]">
-                  <Users className="h-4 w-4" />
-                </div>
-              </div>
-              <p className="mt-3 font-serif text-4xl font-semibold text-[#263D32]">
+              <p className="mt-1 text-xs font-semibold uppercase tracking-[0.2em] text-[#30213F]/70">
+                Locations Recorded
+              </p>
+            </div>
+            <div>
+              <p className="font-serif text-5xl font-semibold text-[#30213F]">
                 {connections.length}
               </p>
-              <Link
-                to="/connect"
-                className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-[#263D32] hover:text-[#C66B58] transition"
-              >
-                Start a new comparison <ArrowRight className="h-3 w-3" />
-              </Link>
-            </Card>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.16 }}
-          >
-            <Card className="border-[#D9CBB7] bg-[#DCE4D8]/50 p-6">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold uppercase tracking-wider text-[#263D32]">
-                  Possible Crossings
-                </span>
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#C66B58] text-[#F5F0E6]">
-                  <Sparkles className="h-4 w-4" />
-                </div>
-              </div>
-              <p className="mt-3 font-serif text-4xl font-semibold text-[#263D32]">
-                {totalCrossings}
+              <p className="mt-1 text-xs font-semibold uppercase tracking-[0.2em] text-[#30213F]/70">
+                Connections Explored
               </p>
-              <span className="mt-2 block text-xs text-[#6E6A60]">
-                Across all saved connections
-              </span>
-            </Card>
-          </motion.div>
-        </div>
-      )}
+            </div>
+            <div>
+              <p className="font-serif text-5xl font-semibold text-[#A8324A]">
+                {allCrossings.length}
+              </p>
+              <p className="mt-1 text-xs font-semibold uppercase tracking-[0.2em] text-[#A8324A]">
+                Crossings Discovered
+              </p>
+            </div>
+          </div>
+        )}
+      </section>
 
-      {/* Main Content Grid: Recent Connections & Activity */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <div className="lg:col-span-7 space-y-4">
-          <div className="flex items-center justify-between">
-            <h2 className="font-serif text-2xl font-semibold text-[#263D32]">
-              Recent Connections
-            </h2>
+      {/* Section 1: YOUR JOURNEY & Section 2: THE PEOPLE YOU CONNECTED WITH */}
+      <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+        {/* YOUR JOURNEY */}
+        <section className="lg:col-span-5 space-y-5">
+          <div className="flex items-end justify-between border-b border-[#E8DDF2] pb-3">
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#A8324A]">
+                YOUR JOURNEY
+              </p>
+              <h2 className="mt-1 font-serif text-2xl font-semibold text-[#21172F]">
+                Recent places
+              </h2>
+            </div>
+            <Link to="/paths">
+              <Button variant="ghost" size="sm">
+                View Atlas
+              </Button>
+            </Link>
+          </div>
+
+          <Card className="p-6">
+            {locations.length === 0 ? (
+              <div className="py-8 text-center text-sm text-[#30213F]/70">
+                Add your first city, school, or travel memory to start your journey.
+              </div>
+            ) : (
+              <div className="relative pl-5 space-y-5 before:absolute before:left-[7px] before:top-2 before:bottom-2 before:w-[1.5px] before:bg-[#C7B5D9]">
+                {locations.slice(0, 5).map((loc) => (
+                  <div key={loc.id} className="relative">
+                    <span className="absolute -left-5 top-1.5 h-3 w-3 rounded-full border-2 border-[#FFF9FC] bg-[#A8324A]" />
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="font-serif text-base font-semibold text-[#21172F]">
+                        {loc.place_name}
+                      </p>
+                      <span className="text-[11px] font-medium text-[#A8324A]">
+                        {loc.location_type}
+                      </span>
+                    </div>
+                    <p className="text-xs text-[#30213F]/70">
+                      {loc.city}, {loc.country}
+                    </p>
+                    <p className="mt-0.5 inline-flex items-center gap-1 text-[11px] text-[#30213F]/70">
+                      <Clock className="h-3 w-3 text-[#C86B7E]" />
+                      {formatDateRange(loc.start_date, loc.end_date, loc.is_ongoing)}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            )}
+          </Card>
+        </section>
+
+        {/* THE PEOPLE YOU CONNECTED WITH */}
+        <section className="lg:col-span-7 space-y-5">
+          <div className="flex items-end justify-between border-b border-[#E8DDF2] pb-3">
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#A8324A]">
+                THE PEOPLE YOU CONNECTED WITH
+              </p>
+              <h2 className="mt-1 font-serif text-2xl font-semibold text-[#21172F]">
+                Recent connections
+              </h2>
+            </div>
             <Link to="/connect">
               <Button variant="ghost" size="sm">
                 New Connection
@@ -233,11 +247,11 @@ export const DashboardPage: React.FC = () => {
 
           {!loading && connections.length === 0 ? (
             <Card className="p-8 text-center">
-              <Sparkles className="mx-auto h-8 w-8 text-[#C66B58]" />
-              <h3 className="mt-3 font-serif text-xl font-semibold text-[#263D32]">
+              <Sparkles className="mx-auto h-8 w-8 text-[#A8324A]" />
+              <h3 className="mt-3 font-serif text-xl font-semibold text-[#21172F]">
                 No connections explored yet
               </h3>
-              <p className="mt-1.5 text-sm text-[#6E6A60]">
+              <p className="mt-1.5 text-sm text-[#30213F]/70">
                 Compare your timeline with another user or enter someone&apos;s places in
                 guest mode.
               </p>
@@ -246,28 +260,26 @@ export const DashboardPage: React.FC = () => {
               </Button>
             </Card>
           ) : (
-            <div className="space-y-3">
+            <div className="space-y-3.5">
               {connections.map((conn) => (
                 <Card
                   key={conn.id}
-                  className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between hover:border-[#263D32]/35"
+                  className="flex flex-col gap-4 bg-[#F3EAF7]/55 p-5 sm:flex-row sm:items-center sm:justify-between hover:border-[#A8324A]/45"
                 >
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <Badge
-                        variant={conn.results.length > 0 ? 'terracotta' : 'outline'}
-                      >
+                      <Badge variant={conn.results.length > 0 ? 'cherry' : 'outline'}>
                         {conn.results.length} crossing
                         {conn.results.length === 1 ? '' : 's'}
                       </Badge>
-                      <span className="text-xs text-[#6E6A60]">
+                      <span className="text-xs text-[#30213F]/65">
                         Within {conn.max_distance_km} km
                       </span>
                     </div>
-                    <h3 className="mt-2 font-serif text-lg font-semibold text-[#263D32] truncate">
+                    <h3 className="mt-2 font-serif text-lg font-semibold text-[#21172F] truncate">
                       {conn.title}
                     </h3>
-                    <p className="text-xs text-[#6E6A60]">
+                    <p className="text-xs text-[#30213F]/70">
                       {conn.person_a_name} &amp; {conn.person_b_name}
                     </p>
                   </div>
@@ -275,15 +287,16 @@ export const DashboardPage: React.FC = () => {
                   <div className="flex items-center gap-2 shrink-0">
                     <Button
                       size="sm"
+                      variant="midnight"
                       onClick={() => navigate(`/results/${conn.id}`)}
                     >
-                      Reveal Map
+                      Open Story
                       <ArrowRight className="h-3.5 w-3.5" />
                     </Button>
                     <button
                       type="button"
                       onClick={() => handleDeleteConnection(conn.id)}
-                      className="rounded-xl p-2 text-[#6E6A60] hover:bg-[#C66B58]/15 hover:text-[#9A4736] transition"
+                      className="rounded-full p-2 text-[#30213F]/60 hover:bg-[#E8BFCB]/45 hover:text-[#A8324A] transition"
                       aria-label="Delete connection"
                     >
                       <Trash2 className="h-4 w-4" />
@@ -293,54 +306,60 @@ export const DashboardPage: React.FC = () => {
               ))}
             </div>
           )}
-        </div>
-
-        {/* Timeline Snapshot / Activity */}
-        <div className="lg:col-span-5 space-y-4">
-          <div className="flex items-center justify-between">
-            <h2 className="font-serif text-2xl font-semibold text-[#263D32]">
-              Recent Life Activity
-            </h2>
-            <Link to="/paths">
-              <Button variant="ghost" size="sm">
-                View All
-              </Button>
-            </Link>
-          </div>
-
-          <Card className="p-5 space-y-4">
-            {locations.length === 0 ? (
-              <div className="py-6 text-center text-sm text-[#6E6A60]">
-                Add your first city, school, or travel memory to start building your
-                timeline.
-              </div>
-            ) : (
-              <div className="relative pl-5 space-y-5 before:absolute before:left-[7px] before:top-2 before:bottom-2 before:w-[1.5px] before:bg-[#D9CBB7]">
-                {locations.slice(0, 5).map((loc) => (
-                  <div key={loc.id} className="relative">
-                    <span className="absolute -left-5 top-1.5 h-3 w-3 rounded-full border-2 border-[#F5F0E6] bg-[#B68B53]" />
-                    <div className="flex items-center justify-between gap-2">
-                      <p className="font-medium text-sm text-[#263D32]">
-                        {loc.place_name}
-                      </p>
-                      <span className="text-[11px] font-medium text-[#C66B58]">
-                        {loc.location_type}
-                      </span>
-                    </div>
-                    <p className="text-xs text-[#6E6A60]">
-                      {loc.city}, {loc.country}
-                    </p>
-                    <p className="mt-0.5 inline-flex items-center gap-1 text-[11px] text-[#30302D]">
-                      <Clock className="h-3 w-3 text-[#B68B53]" />
-                      {formatDateRange(loc.start_date, loc.end_date, loc.is_ongoing)}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            )}
-          </Card>
-        </div>
+        </section>
       </div>
+
+      {/* Section 3: MOMENTS THAT ALMOST HAPPENED */}
+      <section className="space-y-5">
+        <div className="border-b border-[#E8DDF2] pb-3">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#A8324A]">
+            MOMENTS THAT ALMOST HAPPENED
+          </p>
+          <h2 className="mt-1 font-serif text-2xl font-semibold text-[#21172F]">
+            Recent crossing discoveries
+          </h2>
+        </div>
+
+        {allCrossings.length === 0 ? (
+          <Card className="p-8 text-center text-sm text-[#30213F]/70">
+            No crossings discovered yet. Start a connection to reveal moments you shared.
+          </Card>
+        ) : (
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+            {allCrossings.slice(0, 3).map(({ connection, crossing }, i) => (
+              <motion.div
+                key={`${connection.id}-${crossing.id}`}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: i * 0.08 }}
+              >
+                <Card
+                  onClick={() => navigate(`/results/${connection.id}`)}
+                  className="cursor-pointer h-full p-6 hover:-translate-y-1 hover:border-[#A8324A]/50"
+                >
+                  <div className="flex items-center justify-between">
+                    <Badge variant="rose">{crossing.crossing_type}</Badge>
+                    <span className="font-serif text-lg font-semibold text-[#A8324A]">
+                      {crossing.confidence_score}%
+                    </span>
+                  </div>
+                  <h3 className="mt-3 font-serif text-xl font-semibold text-[#21172F]">
+                    {crossing.location_a.city} · {crossing.overlap_start}
+                  </h3>
+                  <p className="mt-1.5 text-xs text-[#30213F]/75 leading-relaxed">
+                    {crossing.headline}
+                  </p>
+                  <p className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-[#A8324A]">
+                    <MapPin className="h-3.5 w-3.5" />
+                    {formatDistance(crossing.distance_km)} apart · {connection.person_a_name}{' '}
+                    &amp; {connection.person_b_name}
+                  </p>
+                </Card>
+              </motion.div>
+            ))}
+          </div>
+        )}
+      </section>
 
       <LocationFormModal
         open={addModalOpen}

@@ -4,33 +4,28 @@ export default {
   theme: {
     extend: {
       colors: {
-        ivory: '#F5F0E6',
-        parchment: '#EDE4D5',
-        sage: '#DCE4D8',
-        forest: {
-          DEFAULT: '#263D32',
-          deep: '#1D3027',
-          soft: '#355244',
+        lavender: {
+          soft: '#E8DDF2',
+          light: '#F3EAF7',
         },
-        gold: {
-          DEFAULT: '#B68B53',
-          soft: '#CBA675',
+        lilac: '#C7B5D9',
+        plum: '#30213F',
+        midnight: '#21172F',
+        cherry: {
+          DEFAULT: '#A8324A',
+          muted: '#C86B7E',
         },
-        terracotta: {
-          DEFAULT: '#C66B58',
-          deep: '#B05947',
-        },
-        sand: '#D9CBB7',
-        charcoal: '#30302D',
-        'warm-gray': '#6E6A60',
+        dusty: '#E8BFCB',
+        'warm-white': '#FFF9FC',
       },
       fontFamily: {
         sans: ['"DM Sans"', 'system-ui', '-apple-system', 'sans-serif'],
         serif: ['"Playfair Display"', 'Georgia', 'serif'],
       },
       boxShadow: {
-        editorial: '0 14px 36px -14px rgba(48, 48, 45, 0.08)',
-        forest: '0 12px 28px -10px rgba(38, 61, 50, 0.25)',
+        editorial: '0 20px 50px -18px rgba(33, 23, 47, 0.12)',
+        cherry: '0 14px 34px -10px rgba(168, 50, 74, 0.32)',
+        midnight: '0 22px 60px -20px rgba(33, 23, 47, 0.35)',
       },
       animation: {
         'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',

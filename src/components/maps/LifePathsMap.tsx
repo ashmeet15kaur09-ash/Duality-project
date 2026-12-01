@@ -4,10 +4,10 @@ import { MapContainer, Marker, Popup, Polyline, TileLayer, useMap } from 'react-
 import { LifeLocation } from '@/types';
 import { formatDateRange } from '@/lib/utils';
 
-function createPinIcon(label: string, color = '#263D32') {
+function createPinIcon(label: string, color = '#30213F') {
   return L.divIcon({
     className: 'custom-life-pin',
-    html: `<div style="display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9999px;background:${color};color:#F5F0E6;font-size:11px;font-weight:700;border:2.5px solid #F5F0E6;box-shadow:0 6px 14px rgba(48,48,45,0.28);">${label}</div>`,
+    html: `<div style="display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9999px;background:${color};color:#FFF9FC;font-size:11px;font-weight:700;border:2.5px solid #FFF9FC;box-shadow:0 6px 16px rgba(33,23,47,0.28);">${label}</div>`,
     iconSize: [30, 30],
     iconAnchor: [15, 15],
     popupAnchor: [0, -16],
@@ -46,7 +46,7 @@ export const LifePathsMap: React.FC<LifePathsMapProps> = ({
 
   return (
     <div
-      className={`map-journal-tiles relative w-full overflow-hidden rounded-2xl border border-[#D9CBB7] ${heightClass}`}
+      className={`map-twilight-tiles relative w-full overflow-hidden rounded-3xl border border-[#C7B5D9] shadow-editorial ${heightClass}`}
     >
       <MapContainer
         center={center}
@@ -64,9 +64,9 @@ export const LifePathsMap: React.FC<LifePathsMapProps> = ({
           <Polyline
             positions={points}
             pathOptions={{
-              color: '#263D32',
-              weight: 2,
-              opacity: 0.55,
+              color: '#A8324A',
+              weight: 2.2,
+              opacity: 0.6,
               dashArray: '6 8',
             }}
           />
@@ -78,7 +78,7 @@ export const LifePathsMap: React.FC<LifePathsMapProps> = ({
             position={[loc.latitude, loc.longitude]}
             icon={createPinIcon(
               String(index + 1),
-              loc.id === selectedId ? '#C66B58' : '#263D32'
+              loc.id === selectedId ? '#A8324A' : '#30213F'
             )}
             eventHandlers={{
               click: () => onSelect?.(loc),
@@ -86,16 +86,16 @@ export const LifePathsMap: React.FC<LifePathsMapProps> = ({
           >
             <Popup>
               <div className="min-w-[180px] p-1">
-                <span className="inline-block rounded-full bg-[#DCE4D8] px-2 py-0.5 text-[10px] font-semibold text-[#263D32]">
+                <span className="inline-block rounded-full bg-[#E8DDF2] px-2 py-0.5 text-[10px] font-semibold text-[#30213F]">
                   {loc.location_type}
                 </span>
-                <p className="mt-1 font-serif text-sm font-semibold text-[#263D32]">
+                <p className="mt-1 font-serif text-sm font-semibold text-[#21172F]">
                   {loc.place_name}
                 </p>
-                <p className="text-xs text-[#6E6A60]">
+                <p className="text-xs text-[#30213F]/70">
                   {loc.city}, {loc.country}
                 </p>
-                <p className="mt-1 text-[11px] font-medium text-[#30302D]">
+                <p className="mt-1 text-[11px] font-medium text-[#A8324A]">
                   {formatDateRange(loc.start_date, loc.end_date, loc.is_ongoing)}
                 </p>
               </div>

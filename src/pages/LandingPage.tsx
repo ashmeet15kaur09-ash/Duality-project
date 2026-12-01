@@ -1,80 +1,15 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import {
-  ArrowRight,
-  Clock,
-  Compass,
-  GitBranch,
-  Globe2,
-  MapPin,
-  Sparkles,
-  Users,
-} from 'lucide-react';
+import { ArrowRight, Compass, MapPin, Sparkles } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import {
+  HeroJourneyVisual,
   RedThreadHeroArt,
-  VintageMapHeroPlate,
 } from '@/components/layout/RedThreadHeroArt';
+import { HeroCarousel } from '@/components/layout/HeroCarousel';
 import { Button } from '@/components/ui/Button';
-import { Badge, Card } from '@/components/ui/Card';
-
-const STEPS = [
-  {
-    number: '01',
-    title: 'Add your life locations.',
-    description:
-      'Pin the neighborhoods you grew up in, schools, campuses, workplaces, and quiet cities you wandered through — with years or dates.',
-    icon: MapPin,
-  },
-  {
-    number: '02',
-    title: 'Connect with another person.',
-    description:
-      'Invite a partner, friend, or classmate via username or invite code — or enter their places directly in guest mode.',
-    icon: Users,
-  },
-  {
-    number: '03',
-    title: 'Discover where your paths crossed.',
-    description:
-      'Our Haversine & timeline engine reveals shared spaces, overlapping seasons, and the quiet thread linking your stories.',
-    icon: Sparkles,
-  },
-];
-
-const FEATURES = [
-  {
-    title: 'Shared locations',
-    description:
-      'Detect exact venues, neighborhoods, or shared cities within 100 m to 15 km.',
-    icon: MapPin,
-  },
-  {
-    title: 'Timeline overlaps',
-    description:
-      'Smart date handling compares year-only, month-level, exact, and ongoing stays.',
-    icon: Clock,
-  },
-  {
-    title: 'Geographic connections',
-    description:
-      'True great-circle Haversine distance calculation with configurable sensitivity.',
-    icon: Globe2,
-  },
-  {
-    title: 'Interactive maps',
-    description:
-      'Explore archival-toned OpenStreetMap layers with terracotta threads, popups, and year filters.',
-    icon: Compass,
-  },
-  {
-    title: 'Red thread visualization',
-    description:
-      'Dual horizontal timelines visually converge whenever two lives align in time.',
-    icon: GitBranch,
-  },
-];
+import { Badge } from '@/components/ui/Card';
 
 export const LandingPage: React.FC = () => {
   const navigate = useNavigate();
@@ -94,36 +29,38 @@ export const LandingPage: React.FC = () => {
   };
 
   return (
-    <div className="overflow-x-hidden bg-[#F5F0E6]">
-      {/* SPLIT EDITORIAL HERO SECTION */}
-      <section className="relative min-h-[86vh] flex items-center border-b border-[#D9CBB7] bg-[#F5F0E6]">
+    <div className="overflow-x-hidden bg-[#FFF9FC]">
+      {/* 1. SPLIT EDITORIAL HERO */}
+      <section className="relative min-h-[88vh] flex items-center border-b border-[#E8DDF2] bg-lavender-mist">
         <RedThreadHeroArt />
 
-        <div className="relative z-10 mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+        <div className="relative z-10 mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-            {/* Left Copy Column */}
+            {/* Left Copy */}
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7 }}
-              className="lg:col-span-7"
+              className="lg:col-span-6 space-y-6"
             >
-              <Badge variant="sage" className="mb-6 px-4 py-1.5 text-xs">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#B68B53]" />
-                Red String Theory · Travel Journal &amp; Timeline Atlas
-              </Badge>
-
-              <h1 className="font-serif text-4xl font-semibold leading-[1.08] tracking-tight text-[#263D32] sm:text-6xl lg:text-[4rem]">
-                Some strangers were{' '}
-                <span className="italic text-[#C66B58]">always meant</span> to meet.
-              </h1>
-
-              <p className="mt-6 max-w-xl text-base leading-relaxed text-[#6E6A60] sm:text-lg">
-                Your lives may have crossed long before you knew each other. Discover the
-                places, moments, and invisible connections hiding in your timelines.
+              <p className="text-xs font-semibold uppercase tracking-[0.26em] text-[#A8324A]">
+                THE RED STRING THEORY
               </p>
 
-              <div className="mt-9 flex flex-wrap items-center gap-3.5">
+              <h1 className="font-serif text-5xl font-semibold leading-[1.04] tracking-tight text-[#21172F] sm:text-6xl lg:text-[4.5rem]">
+                Some strangers
+                <br />
+                were <span className="italic text-[#A8324A]">always</span>
+                <br />
+                meant to meet.
+              </h1>
+
+              <p className="max-w-lg text-base leading-relaxed text-[#30213F]/80 sm:text-lg">
+                Your lives may have crossed long before you knew each other. Discover the
+                places, moments and invisible connections hidden within your timelines.
+              </p>
+
+              <div className="flex flex-wrap items-center gap-3.5 pt-2">
                 <Button size="lg" onClick={handleDiscover}>
                   Discover Your Crossings
                   <ArrowRight className="h-4 w-4" />
@@ -131,98 +68,238 @@ export const LandingPage: React.FC = () => {
 
                 <a href="#how-it-works">
                   <Button variant="secondary" size="lg">
-                    Explore How It Works
+                    Explore the Story
                   </Button>
                 </a>
 
-                <Button variant="outline" size="lg" onClick={handleTryDemo}>
-                  <Compass className="h-4 w-4 text-[#B68B53]" />
+                <Button variant="ghost" size="lg" onClick={handleTryDemo}>
+                  <Compass className="h-4 w-4 text-[#A8324A]" />
                   Try Live Demo
                 </Button>
               </div>
-
-              <div className="mt-10 flex flex-wrap items-center gap-6 text-xs text-[#6E6A60]">
-                <div className="flex items-center gap-2">
-                  <span className="h-2 w-2 rounded-full bg-[#C66B58]" />
-                  Real Haversine &amp; overlap engine
-                </div>
-                <div className="flex items-center gap-2">
-                  <span className="h-2 w-2 rounded-full bg-[#263D32]" />
-                  Interactive archival map &amp; timeline
-                </div>
-                <div className="flex items-center gap-2">
-                  <span className="h-2 w-2 rounded-full bg-[#B68B53]" />
-                  Instant Demo Mode (no signup needed)
-                </div>
-              </div>
             </motion.div>
 
-            {/* Right Vintage Map Plate */}
-            <div className="lg:col-span-5">
-              <VintageMapHeroPlate />
+            {/* Right Visual Composition */}
+            <div className="lg:col-span-6">
+              <HeroJourneyVisual />
             </div>
           </div>
         </div>
       </section>
 
-      {/* HOW IT WORKS */}
+      {/* 2. 3-SLIDE HERO CAROUSEL */}
+      <HeroCarousel />
+
+      {/* 4. HOW IT WORKS — THREE LARGE VISUALLY DISTINCT EDITORIAL SECTIONS */}
       <section
         id="how-it-works"
-        className="border-b border-[#D9CBB7] bg-[#EDE4D5]/55 py-20"
+        className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8 space-y-24"
       >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#B68B53]">
-              How It Works
+        <div className="max-w-2xl">
+          <p className="text-xs font-semibold uppercase tracking-[0.26em] text-[#A8324A]">
+            How It Works
+          </p>
+          <h2 className="mt-3 font-serif text-4xl font-semibold text-[#21172F] sm:text-5xl">
+            Three chapters of an invisible thread.
+          </h2>
+        </div>
+
+        {/* 01 — YOUR JOURNEY */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.6 }}
+          className="grid grid-cols-1 items-center gap-10 border-t border-[#E8DDF2] pt-14 lg:grid-cols-12"
+        >
+          <div className="lg:col-span-5 space-y-4">
+            <span className="font-serif text-5xl font-semibold text-[#C7B5D9]">
+              01
+            </span>
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#A8324A]">
+              01 — YOUR JOURNEY
             </p>
-            <h2 className="mt-3 font-serif text-3xl font-semibold text-[#263D32] sm:text-4xl">
-              Three quiet steps to trace an invisible thread.
-            </h2>
+            <h3 className="font-serif text-3xl sm:text-4xl font-semibold text-[#21172F]">
+              Every place leaves a trace.
+            </h3>
+            <p className="text-sm sm:text-base leading-relaxed text-[#30213F]/75">
+              Record the cities you called home, the campuses you walked across, the
+              workplaces and seasons you wandered through — geocoded with exact
+              coordinates and timeframes.
+            </p>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
-            {STEPS.map((step, index) => {
-              const Icon = step.icon;
-              return (
-                <motion.div
-                  key={step.number}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.3 }}
-                  transition={{ delay: index * 0.12 }}
-                >
-                  <Card className="relative h-full bg-[#F5F0E6] p-7 hover:-translate-y-1 hover:border-[#263D32]/35">
-                    <div className="flex items-center justify-between">
-                      <span className="font-serif text-3xl font-semibold text-[#B68B53]">
-                        {step.number}
-                      </span>
-                      <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#DCE4D8] text-[#263D32]">
-                        <Icon className="h-5 w-5" />
-                      </div>
-                    </div>
-                    <h3 className="mt-6 font-serif text-xl font-semibold text-[#263D32]">
-                      {step.title}
-                    </h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-[#6E6A60]">
-                      {step.description}
-                    </p>
-                  </Card>
-                </motion.div>
-              );
-            })}
+          <div className="lg:col-span-7">
+            <div className="rounded-[2rem] border border-[#C7B5D9] bg-[#F3EAF7] p-6 sm:p-8 shadow-editorial">
+              <div className="flex items-center justify-between">
+                <Badge variant="lavender">Personal Atlas</Badge>
+                <span className="text-xs text-[#30213F]/65">2018 — 2022</span>
+              </div>
+              <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div className="rounded-2xl border border-[#C7B5D9]/70 bg-[#FFF9FC] p-4">
+                  <div className="flex items-center gap-2 text-xs text-[#A8324A] font-medium">
+                    <MapPin className="h-3.5 w-3.5" />
+                    College · New Delhi
+                  </div>
+                  <p className="mt-2 font-serif text-lg font-semibold text-[#21172F]">
+                    Delhi University
+                  </p>
+                  <p className="mt-1 text-xs text-[#30213F]/65">
+                    28.6880° N, 77.2116° E
+                  </p>
+                </div>
+                <div className="rounded-2xl border border-[#C7B5D9]/70 bg-[#FFF9FC] p-4">
+                  <div className="flex items-center gap-2 text-xs text-[#A8324A] font-medium">
+                    <MapPin className="h-3.5 w-3.5" />
+                    Travel · Jaipur
+                  </div>
+                  <p className="mt-2 font-serif text-lg font-semibold text-[#21172F]">
+                    C-Scheme &amp; Old City
+                  </p>
+                  <p className="mt-1 text-xs text-[#30213F]/65">
+                    26.9124° N, 75.7873° E
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
-        </div>
+        </motion.div>
+
+        {/* 02 — THEIR JOURNEY (Alternating layout) */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.6 }}
+          className="grid grid-cols-1 items-center gap-10 border-t border-[#E8DDF2] pt-14 lg:grid-cols-12"
+        >
+          <div className="lg:col-span-7 order-2 lg:order-1">
+            <div className="rounded-[2rem] border border-[#C7B5D9] bg-gradient-to-br from-[#E8DDF2]/75 via-[#F3EAF7] to-[#E8BFCB]/40 p-6 sm:p-8 shadow-editorial">
+              <div className="space-y-3">
+                <div className="flex items-center justify-between rounded-2xl border border-[#C7B5D9]/70 bg-[#FFF9FC] px-4 py-3.5">
+                  <div>
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-[#C86B7E]">
+                      2019 — 2021 · Home
+                    </p>
+                    <p className="font-serif text-base font-semibold text-[#21172F]">
+                      Civil Lines, Delhi
+                    </p>
+                  </div>
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#C86B7E]" />
+                </div>
+                <div className="flex items-center justify-between rounded-2xl border border-[#C7B5D9]/70 bg-[#FFF9FC] px-4 py-3.5">
+                  <div>
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-[#C86B7E]">
+                      2021 · Fellowship
+                    </p>
+                    <p className="font-serif text-base font-semibold text-[#21172F]">
+                      Jaipur Architecture Residency
+                    </p>
+                  </div>
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#A8324A]" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="lg:col-span-5 order-1 lg:order-2 space-y-4">
+            <span className="font-serif text-5xl font-semibold text-[#C7B5D9]">
+              02
+            </span>
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#A8324A]">
+              02 — THEIR JOURNEY
+            </p>
+            <h3 className="font-serif text-3xl sm:text-4xl font-semibold text-[#21172F]">
+              Another life. Another timeline.
+            </h3>
+            <p className="text-sm sm:text-base leading-relaxed text-[#30213F]/75">
+              Connect with another registered user by username or invite code — or enter
+              someone&apos;s chapters directly in Guest Mode to explore instantly.
+            </p>
+          </div>
+        </motion.div>
+
+        {/* 03 — THE CROSSING */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.6 }}
+          className="grid grid-cols-1 items-center gap-10 border-t border-[#E8DDF2] pt-14 lg:grid-cols-12"
+        >
+          <div className="lg:col-span-5 space-y-4">
+            <span className="font-serif text-5xl font-semibold text-[#C7B5D9]">
+              03
+            </span>
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#A8324A]">
+              03 — THE CROSSING
+            </p>
+            <h3 className="font-serif text-3xl sm:text-4xl font-semibold text-[#21172F]">
+              Until the invisible becomes visible.
+            </h3>
+            <p className="text-sm sm:text-base leading-relaxed text-[#30213F]/75">
+              Our Haversine proximity and temporal overlap engine calculates exact
+              distances, overlapping months, and confidence scores across an interactive
+              map and parallel timeline.
+            </p>
+          </div>
+
+          <div className="lg:col-span-7">
+            <div className="relative overflow-hidden rounded-[2rem] border border-[#30213F] bg-twilight p-7 sm:p-10 text-[#FFF9FC] shadow-midnight">
+              <svg viewBox="0 0 460 140" className="w-full">
+                <motion.path
+                  d="M 20 35 C 140 35, 175 70, 230 70 C 285 70, 320 105, 440 105"
+                  fill="none"
+                  stroke="#E8DDF2"
+                  strokeWidth="2"
+                  pathLength={1}
+                  strokeDasharray="1"
+                  initial={{ strokeDashoffset: 1 }}
+                  whileInView={{ strokeDashoffset: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 1.4 }}
+                />
+                <motion.path
+                  d="M 20 105 C 140 105, 175 70, 230 70 C 285 70, 320 35, 440 35"
+                  fill="none"
+                  stroke="#C86B7E"
+                  strokeWidth="2.6"
+                  pathLength={1}
+                  strokeDasharray="1"
+                  initial={{ strokeDashoffset: 1 }}
+                  whileInView={{ strokeDashoffset: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 1.4, delay: 0.2 }}
+                />
+                <circle
+                  cx="230"
+                  cy="70"
+                  r="10"
+                  fill="#A8324A"
+                  stroke="#FFF9FC"
+                  strokeWidth="2.5"
+                />
+              </svg>
+              <div className="mt-4 flex items-center justify-between text-xs text-[#E8BFCB]">
+                <span>Jaipur · Mar–Oct 2021</span>
+                <span className="font-semibold text-[#FFF9FC]">
+                  300 m apart · Strong possibility
+                </span>
+              </div>
+            </div>
+          </div>
+        </motion.div>
       </section>
 
-      {/* DRAMATIC FOREST-GREEN EMOTIONAL INTERLUDE */}
-      <section className="relative overflow-hidden bg-[#263D32] py-24 text-[#F5F0E6]">
-        <div className="pointer-events-none absolute inset-0 opacity-45">
+      {/* EMOTIONAL INTERLUDE */}
+      <section className="relative overflow-hidden bg-[#21172F] py-24 text-[#FFF9FC]">
+        <div className="pointer-events-none absolute inset-0 opacity-40">
           <svg viewBox="0 0 1200 300" className="h-full w-full" preserveAspectRatio="none">
             <path
               d="M -40 180 C 260 40, 560 280, 900 110 C 1060 30, 1140 160, 1240 120"
               fill="none"
-              stroke="#C66B58"
-              strokeWidth="2.2"
+              stroke="#C86B7E"
+              strokeWidth="2.4"
             />
           </svg>
         </div>
@@ -234,14 +311,14 @@ export const LandingPage: React.FC = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
           >
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#B68B53]">
+            <p className="text-xs font-semibold uppercase tracking-[0.26em] text-[#E8BFCB]">
               The Red Thread
             </p>
-            <blockquote className="mt-6 font-serif text-2xl font-normal leading-relaxed text-[#F5F0E6] sm:text-4xl">
+            <blockquote className="mt-6 font-serif text-2xl font-normal leading-relaxed text-[#FFF9FC] sm:text-4xl">
               &ldquo;Maybe you stood in the same bookstore.
               <br className="hidden sm:block" /> Maybe you walked the same street.
               <br className="hidden sm:block" />{' '}
-              <span className="italic text-[#DCE4D8]">
+              <span className="italic text-[#E8DDF2]">
                 Maybe you were closer than you ever imagined.
               </span>
               &rdquo;
@@ -250,77 +327,14 @@ export const LandingPage: React.FC = () => {
         </div>
       </section>
 
-      {/* FEATURES */}
-      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#B68B53]">
-              Crafted for Discovery
-            </p>
-            <h2 className="mt-3 font-serif text-3xl font-semibold text-[#263D32] sm:text-4xl">
-              Geometry meets memory.
-            </h2>
-          </div>
-          <p className="max-w-md text-sm text-[#6E6A60]">
-            Built with real geospatial distance formulas, temporal interval matching, and
-            an interactive synchronized map &amp; timeline.
-          </p>
-        </div>
-
-        <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {FEATURES.map((feat, idx) => {
-            const Icon = feat.icon;
-            return (
-              <motion.div
-                key={feat.title}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.08 }}
-              >
-                <Card className="h-full p-6 hover:border-[#263D32]/35">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#DCE4D8] text-[#263D32]">
-                    <Icon className="h-5 w-5" />
-                  </div>
-                  <h3 className="mt-4 font-serif text-lg font-semibold text-[#263D32]">
-                    {feat.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#6E6A60]">
-                    {feat.description}
-                  </p>
-                </Card>
-              </motion.div>
-            );
-          })}
-
-          {/* Interactive preview card */}
-          <Card className="flex flex-col justify-between border-[#B68B53]/40 bg-[#DCE4D8]/45 p-6">
-            <div>
-              <Badge variant="terracotta">Interactive Preview</Badge>
-              <h3 className="mt-4 font-serif text-xl font-semibold text-[#263D32]">
-                See Aarav &amp; Meera&apos;s crossings right now.
-              </h3>
-              <p className="mt-2 text-sm text-[#6E6A60]">
-                Jump straight into a full calculated crossing reveal with real coordinates
-                across Delhi, Jaipur, and Chandigarh.
-              </p>
-            </div>
-            <Button className="mt-6 w-full" onClick={handleTryDemo}>
-              Launch Demo Experience
-              <ArrowRight className="h-4 w-4" />
-            </Button>
-          </Card>
-        </div>
-      </section>
-
-      {/* FINAL CTA */}
-      <section className="mx-auto max-w-5xl px-4 pb-24 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-3xl border border-[#D9CBB7] bg-[#EDE4D5] p-8 sm:p-14 text-center shadow-editorial">
-          <span className="mx-auto mb-4 block h-1 w-12 rounded-full bg-[#B68B53]" />
-          <h2 className="font-serif text-3xl font-semibold text-[#263D32] sm:text-5xl">
+      {/* FINAL EDITORIAL CTA */}
+      <section className="mx-auto max-w-5xl px-4 py-24 sm:px-6 lg:px-8">
+        <div className="relative overflow-hidden rounded-[2.25rem] border border-[#C7B5D9] bg-gradient-to-br from-[#F3EAF7] via-[#E8DDF2]/80 to-[#E8BFCB]/40 p-10 sm:p-16 text-center shadow-editorial">
+          <Sparkles className="mx-auto mb-4 h-7 w-7 text-[#A8324A]" />
+          <h2 className="font-serif text-4xl font-semibold text-[#21172F] sm:text-5xl">
             Every crossing has a story.
           </h2>
-          <p className="mx-auto mt-4 max-w-xl text-sm sm:text-base text-[#6E6A60]">
+          <p className="mx-auto mt-4 max-w-xl text-sm sm:text-base text-[#30213F]/75">
             Map the places you&apos;ve called home, compare timelines with someone special,
             and uncover the moments you nearly met.
           </p>
@@ -330,7 +344,7 @@ export const LandingPage: React.FC = () => {
               <ArrowRight className="h-4 w-4" />
             </Button>
             <Button variant="secondary" size="lg" onClick={handleTryDemo}>
-              Try Sample Story
+              Launch Sample Story
             </Button>
           </div>
         </div>

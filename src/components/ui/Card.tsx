@@ -8,7 +8,7 @@ export const Card: React.FC<React.HTMLAttributes<HTMLDivElement>> = ({
 }) => (
   <div
     className={cn(
-      'rounded-2xl border border-[#D9CBB7] bg-[#EDE4D5]/60 shadow-editorial transition-all duration-300',
+      'rounded-3xl border border-[#C7B5D9]/70 bg-[#FFF9FC] shadow-editorial transition-all duration-300',
       className
     )}
     {...props}
@@ -18,28 +18,27 @@ export const Card: React.FC<React.HTMLAttributes<HTMLDivElement>> = ({
 );
 
 interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
-  variant?: 'forest' | 'sage' | 'terracotta' | 'gold' | 'outline';
+  variant?: 'cherry' | 'lavender' | 'midnight' | 'rose' | 'outline';
 }
 
 export const Badge: React.FC<BadgeProps> = ({
   children,
   className,
-  variant = 'sage',
+  variant = 'lavender',
   ...props
 }) => {
   const styles: Record<NonNullable<BadgeProps['variant']>, string> = {
-    forest: 'bg-[#263D32] text-[#F5F0E6]',
-    sage: 'bg-[#DCE4D8] text-[#263D32] border border-[#263D32]/15',
-    terracotta:
-      'bg-[#C66B58]/15 text-[#9A4736] border border-[#C66B58]/35',
-    gold: 'bg-[#B68B53]/15 text-[#7A592D] border border-[#B68B53]/35',
-    outline: 'border border-[#D9CBB7] text-[#6E6A60] bg-[#F5F0E6]',
+    cherry: 'bg-[#A8324A] text-[#FFF9FC]',
+    lavender: 'bg-[#E8DDF2] text-[#30213F] border border-[#C7B5D9]',
+    midnight: 'bg-[#21172F] text-[#FFF9FC]',
+    rose: 'bg-[#E8BFCB]/60 text-[#A8324A] border border-[#C86B7E]/40',
+    outline: 'border border-[#C7B5D9] text-[#30213F]/75 bg-[#FFF9FC]',
   };
 
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium tracking-wide',
+        'inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium tracking-wide',
         styles[variant],
         className
       )}
@@ -53,7 +52,7 @@ export const Badge: React.FC<BadgeProps> = ({
 export const Skeleton: React.FC<{ className?: string }> = ({ className }) => (
   <div
     className={cn(
-      'animate-pulse rounded-xl bg-gradient-to-r from-[#EDE4D5] via-[#E3D7C3] to-[#EDE4D5]',
+      'animate-pulse rounded-2xl bg-gradient-to-r from-[#F3EAF7] via-[#E8DDF2] to-[#F3EAF7]',
       className
     )}
   />

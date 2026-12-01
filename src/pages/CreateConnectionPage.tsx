@@ -237,21 +237,21 @@ export const CreateConnectionPage: React.FC = () => {
   };
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 space-y-8">
+    <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 space-y-8">
       <div>
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#B68B53]">
+        <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#A8324A]">
           Connection Wizard
         </p>
-        <h1 className="mt-1 font-serif text-3xl font-semibold text-[#263D32] sm:text-4xl">
+        <h1 className="mt-1.5 font-serif text-4xl font-semibold text-[#21172F] sm:text-5xl">
           Create a Connection
         </h1>
-        <p className="mt-1 text-sm text-[#6E6A60]">
+        <p className="mt-2 text-sm sm:text-base text-[#30213F]/75">
           Compare two timelines to uncover shared spaces and overlapping years.
         </p>
       </div>
 
       {/* Stepper Indicator */}
-      <div className="grid grid-cols-4 gap-2">
+      <div className="grid grid-cols-4 gap-2.5">
         {STEP_TITLES.map((label, idx) => {
           const num = idx + 1;
           const active = step === num;
@@ -263,18 +263,18 @@ export const CreateConnectionPage: React.FC = () => {
               onClick={() => {
                 if (num < step) setStep(num);
               }}
-              className={`rounded-2xl border px-3 py-2.5 text-left transition ${
+              className={`rounded-2xl border px-3 py-3 text-left transition ${
                 active
-                  ? 'border-[#263D32] bg-[#DCE4D8]/65'
+                  ? 'border-[#A8324A] bg-[#F3EAF7]'
                   : done
-                  ? 'border-[#B68B53]/50 bg-[#EDE4D5]/75'
-                  : 'border-[#D9CBB7] bg-[#F5F0E6] opacity-65'
+                  ? 'border-[#C7B5D9] bg-[#E8DDF2]/65'
+                  : 'border-[#C7B5D9]/60 bg-[#FFF9FC] opacity-65'
               }`}
             >
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-[#B68B53]">
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-[#A8324A]">
                 Step {num}
               </span>
-              <p className="truncate text-xs sm:text-sm font-medium text-[#263D32]">
+              <p className="truncate text-xs sm:text-sm font-medium text-[#21172F]">
                 {label}
               </p>
             </button>
@@ -292,17 +292,17 @@ export const CreateConnectionPage: React.FC = () => {
                 onClick={() => setMethod('guest')}
                 className={`rounded-2xl border p-4 text-left transition ${
                   method === 'guest'
-                    ? 'border-[#263D32] bg-[#DCE4D8]/55'
-                    : 'border-[#D9CBB7] bg-[#F5F0E6] hover:border-[#263D32]/40'
+                    ? 'border-[#A8324A] bg-[#F3EAF7]'
+                    : 'border-[#C7B5D9] bg-[#FFF9FC] hover:border-[#A8324A]/45'
                 }`}
               >
                 <div className="flex items-center gap-2.5">
-                  <UserPlus className="h-5 w-5 text-[#263D32]" />
-                  <span className="font-serif text-lg font-semibold text-[#263D32]">
+                  <UserPlus className="h-5 w-5 text-[#A8324A]" />
+                  <span className="font-serif text-lg font-semibold text-[#21172F]">
                     Guest / Manual Entry
                   </span>
                 </div>
-                <p className="mt-1.5 text-xs text-[#6E6A60]">
+                <p className="mt-1.5 text-xs text-[#30213F]/70">
                   Enter another person&apos;s locations directly — no second account
                   needed. Ideal for instant testing.
                 </p>
@@ -313,17 +313,17 @@ export const CreateConnectionPage: React.FC = () => {
                 onClick={() => setMethod('registered')}
                 className={`rounded-2xl border p-4 text-left transition ${
                   method === 'registered'
-                    ? 'border-[#263D32] bg-[#DCE4D8]/55'
-                    : 'border-[#D9CBB7] bg-[#F5F0E6] hover:border-[#263D32]/40'
+                    ? 'border-[#A8324A] bg-[#F3EAF7]'
+                    : 'border-[#C7B5D9] bg-[#FFF9FC] hover:border-[#A8324A]/45'
                 }`}
               >
                 <div className="flex items-center gap-2.5">
-                  <UserCheck className="h-5 w-5 text-[#263D32]" />
-                  <span className="font-serif text-lg font-semibold text-[#263D32]">
+                  <UserCheck className="h-5 w-5 text-[#A8324A]" />
+                  <span className="font-serif text-lg font-semibold text-[#21172F]">
                     Registered User / Invite
                   </span>
                 </div>
-                <p className="mt-1.5 text-xs text-[#6E6A60]">
+                <p className="mt-1.5 text-xs text-[#30213F]/70">
                   Search by username, paste an invite code, or share your unique
                   connection link.
                 </p>
@@ -334,7 +334,7 @@ export const CreateConnectionPage: React.FC = () => {
               <div className="space-y-4">
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
-                    <label className="mb-1 block text-xs font-medium text-[#30302D]">
+                    <label className="mb-1 block text-xs font-medium text-[#21172F]">
                       Other Person&apos;s Name *
                     </label>
                     <input
@@ -342,26 +342,26 @@ export const CreateConnectionPage: React.FC = () => {
                       value={guestName}
                       onChange={(e) => setGuestName(e.target.value)}
                       placeholder="e.g. Meera, Rohan, or Alex"
-                      className="h-11 w-full rounded-xl border border-[#D9CBB7] bg-[#F5F0E6] px-3.5 text-sm text-[#30302D] focus:border-[#263D32] focus:outline-none"
+                      className="h-11 w-full rounded-2xl border border-[#C7B5D9] bg-[#F3EAF7]/45 px-4 text-sm text-[#21172F] focus:border-[#A8324A] focus:outline-none"
                     />
                   </div>
                   <div>
-                    <label className="mb-1 block text-xs font-medium text-[#30302D]">
+                    <label className="mb-1 block text-xs font-medium text-[#21172F]">
                       Connection Title{' '}
-                      <span className="text-[#6E6A60] font-normal">(optional)</span>
+                      <span className="text-[#30213F]/60 font-normal">(optional)</span>
                     </label>
                     <input
                       type="text"
                       value={connectionTitle}
                       onChange={(e) => setConnectionTitle(e.target.value)}
                       placeholder="e.g. College & Travel Crossings"
-                      className="h-11 w-full rounded-xl border border-[#D9CBB7] bg-[#F5F0E6] px-3.5 text-sm text-[#30302D] focus:border-[#263D32] focus:outline-none"
+                      className="h-11 w-full rounded-2xl border border-[#C7B5D9] bg-[#F3EAF7]/45 px-4 text-sm text-[#21172F] focus:border-[#A8324A] focus:outline-none"
                     />
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#D9CBB7] bg-[#F5F0E6] p-4">
-                  <p className="text-xs text-[#6E6A60]">
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#C7B5D9]/70 bg-[#E8DDF2]/50 p-4">
+                  <p className="text-xs text-[#30213F]/75">
                     Want to pre-fill sample guest places for a quick test?
                   </p>
                   <Button
@@ -377,18 +377,18 @@ export const CreateConnectionPage: React.FC = () => {
             ) : (
               <div className="space-y-4">
                 <div>
-                  <label className="mb-1.5 block text-xs font-medium text-[#30302D]">
+                  <label className="mb-1.5 block text-xs font-medium text-[#21172F]">
                     Find User by Username or Invite Code
                   </label>
                   <div className="flex gap-2">
                     <div className="relative flex-1">
-                      <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6E6A60]" />
+                      <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#30213F]/55" />
                       <input
                         type="text"
                         value={lookupQuery}
                         onChange={(e) => setLookupQuery(e.target.value)}
                         placeholder="e.g. meera_kapoor or RED-MEERA-2021"
-                        className="h-11 w-full rounded-xl border border-[#D9CBB7] bg-[#F5F0E6] pl-9 pr-3 text-sm text-[#30302D] focus:border-[#263D32] focus:outline-none"
+                        className="h-11 w-full rounded-full border border-[#C7B5D9] bg-[#F3EAF7]/45 pl-10 pr-4 text-sm text-[#21172F] focus:border-[#A8324A] focus:outline-none"
                       />
                     </div>
                     <Button
@@ -401,7 +401,7 @@ export const CreateConnectionPage: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-2 text-xs text-[#6E6A60]">
+                <div className="flex flex-wrap items-center gap-2 text-xs text-[#30213F]/70">
                   <span>Try sample profiles:</span>
                   {SAMPLE_DIRECTORY_PROFILES.map((s) => (
                     <button
@@ -411,7 +411,7 @@ export const CreateConnectionPage: React.FC = () => {
                         setLookupQuery(s.profile.username);
                         handleLookupUser(s.profile.username);
                       }}
-                      className="rounded-full border border-[#D9CBB7] bg-[#F5F0E6] px-3 py-1 font-medium text-[#263D32] hover:border-[#263D32] hover:bg-[#DCE4D8] transition"
+                      className="rounded-full border border-[#C7B5D9] bg-[#F3EAF7] px-3 py-1 font-medium text-[#30213F] hover:border-[#A8324A] hover:text-[#A8324A] transition"
                     >
                       @{s.profile.username}
                     </button>
@@ -419,26 +419,26 @@ export const CreateConnectionPage: React.FC = () => {
                 </div>
 
                 {matchedUser && (
-                  <div className="flex items-center justify-between rounded-2xl border border-[#263D32]/30 bg-[#DCE4D8]/60 p-4">
+                  <div className="flex items-center justify-between rounded-2xl border border-[#A8324A]/35 bg-[#F3EAF7] p-4">
                     <div>
-                      <p className="font-serif text-lg font-semibold text-[#263D32]">
+                      <p className="font-serif text-lg font-semibold text-[#21172F]">
                         {matchedUser.full_name}
                       </p>
-                      <p className="text-xs text-[#6E6A60]">
+                      <p className="text-xs text-[#30213F]/70">
                         @{matchedUser.username} · {personBLocations.length} locations
                         ready
                       </p>
                     </div>
-                    <Badge variant="forest">
+                    <Badge variant="cherry">
                       <Check className="h-3 w-3" /> Matched
                     </Badge>
                   </div>
                 )}
 
-                <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#D9CBB7] bg-[#F5F0E6] p-4 text-xs">
-                  <span className="text-[#6E6A60]">
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#C7B5D9]/70 bg-[#F3EAF7]/50 p-4 text-xs">
+                  <span className="text-[#30213F]/75">
                     Or invite a friend using your unique link (code:{' '}
-                    <strong className="text-[#263D32]">{user?.invite_code}</strong>)
+                    <strong className="text-[#21172F]">{user?.invite_code}</strong>)
                   </span>
                   <Button
                     type="button"
@@ -475,10 +475,10 @@ export const CreateConnectionPage: React.FC = () => {
             <Card className="p-6 space-y-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <span className="text-xs font-semibold uppercase tracking-wider text-[#6E6A60]">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-[#30213F]/65">
                     Person A
                   </span>
-                  <h2 className="font-serif text-xl font-semibold text-[#263D32]">
+                  <h2 className="font-serif text-xl font-semibold text-[#21172F]">
                     {user?.full_name.split(' ')[0]}&apos;s Places (
                     {selectedLocationsA.length})
                   </h2>
@@ -493,7 +493,7 @@ export const CreateConnectionPage: React.FC = () => {
               </div>
 
               {myLocations.length === 0 ? (
-                <div className="rounded-2xl border border-dashed border-[#D9CBB7] p-6 text-center text-xs text-[#6E6A60]">
+                <div className="rounded-2xl border border-dashed border-[#C7B5D9] p-6 text-center text-xs text-[#30213F]/70">
                   You haven&apos;t added any places yet. Add at least one location to
                   compare.
                 </div>
@@ -504,10 +504,10 @@ export const CreateConnectionPage: React.FC = () => {
                     return (
                       <label
                         key={loc.id}
-                        className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3 transition ${
+                        className={`flex cursor-pointer items-start gap-3 rounded-2xl border p-3 transition ${
                           checked
-                            ? 'border-[#263D32]/35 bg-[#F5F0E6]'
-                            : 'border-[#D9CBB7] opacity-60'
+                            ? 'border-[#30213F]/35 bg-[#F3EAF7]/65'
+                            : 'border-[#E8DDF2] opacity-60'
                         }`}
                       >
                         <input
@@ -520,13 +520,13 @@ export const CreateConnectionPage: React.FC = () => {
                                 : [...prev, loc.id]
                             )
                           }
-                          className="mt-1 accent-[#263D32]"
+                          className="mt-1 accent-[#A8324A]"
                         />
                         <div className="min-w-0 flex-1">
-                          <p className="text-sm font-semibold text-[#263D32] truncate">
+                          <p className="text-sm font-semibold text-[#21172F] truncate">
                             {loc.place_name}
                           </p>
-                          <p className="text-xs text-[#6E6A60]">
+                          <p className="text-xs text-[#30213F]/70">
                             {loc.city}, {loc.country} ·{' '}
                             {formatDateRange(loc.start_date, loc.end_date, loc.is_ongoing)}
                           </p>
@@ -542,10 +542,10 @@ export const CreateConnectionPage: React.FC = () => {
             <Card className="p-6 space-y-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <span className="text-xs font-semibold uppercase tracking-wider text-[#B68B53]">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-[#A8324A]">
                     Person B
                   </span>
-                  <h2 className="font-serif text-xl font-semibold text-[#263D32]">
+                  <h2 className="font-serif text-xl font-semibold text-[#21172F]">
                     {guestName || 'Guest'}&apos;s Places ({personBLocations.length})
                   </h2>
                 </div>
@@ -559,9 +559,9 @@ export const CreateConnectionPage: React.FC = () => {
               </div>
 
               {personBLocations.length === 0 ? (
-                <div className="rounded-2xl border border-dashed border-[#B68B53]/50 bg-[#F5F0E6] p-6 text-center space-y-3">
-                  <MapPin className="mx-auto h-6 w-6 text-[#B68B53]" />
-                  <p className="text-xs text-[#6E6A60]">
+                <div className="rounded-2xl border border-dashed border-[#C86B7E]/60 bg-[#F3EAF7]/55 p-6 text-center space-y-3">
+                  <MapPin className="mx-auto h-6 w-6 text-[#A8324A]" />
+                  <p className="text-xs text-[#30213F]/75">
                     Add places where {guestName || 'the other person'} has lived,
                     studied, worked, or traveled.
                   </p>
@@ -587,13 +587,13 @@ export const CreateConnectionPage: React.FC = () => {
                   {personBLocations.map((loc) => (
                     <div
                       key={loc.id}
-                      className="flex items-start justify-between gap-2 rounded-xl border border-[#D9CBB7] bg-[#F5F0E6] p-3"
+                      className="flex items-start justify-between gap-2 rounded-2xl border border-[#C7B5D9] bg-[#F3EAF7]/55 p-3"
                     >
                       <div className="min-w-0">
-                        <p className="text-sm font-semibold text-[#263D32] truncate">
+                        <p className="text-sm font-semibold text-[#21172F] truncate">
                           {loc.place_name}
                         </p>
-                        <p className="text-xs text-[#6E6A60]">
+                        <p className="text-xs text-[#30213F]/70">
                           {loc.city}, {loc.country} ·{' '}
                           {formatDateRange(loc.start_date, loc.end_date, loc.is_ongoing)}
                         </p>
@@ -605,7 +605,7 @@ export const CreateConnectionPage: React.FC = () => {
                             prev.filter((item) => item.id !== loc.id)
                           )
                         }
-                        className="rounded-lg p-1.5 text-[#6E6A60] hover:bg-[#C66B58]/15 hover:text-[#9A4736]"
+                        className="rounded-full p-1.5 text-[#30213F]/60 hover:bg-[#E8BFCB]/45 hover:text-[#A8324A]"
                         aria-label="Remove location"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
@@ -634,14 +634,14 @@ export const CreateConnectionPage: React.FC = () => {
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
           <Card className="p-6 sm:p-8 space-y-6">
             <div className="flex items-start gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#DCE4D8] text-[#263D32]">
+              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#E8DDF2] text-[#A8324A]">
                 <Sliders className="h-5 w-5" />
               </div>
               <div>
-                <h2 className="font-serif text-2xl font-semibold text-[#263D32]">
+                <h2 className="font-serif text-2xl font-semibold text-[#21172F]">
                   How close should paths be?
                 </h2>
-                <p className="mt-1 text-sm text-[#6E6A60]">
+                <p className="mt-1 text-sm text-[#30213F]/70">
                   Set the geographic radius for the Haversine crossing detector. You can
                   also adjust this live on the results screen.
                 </p>
@@ -659,19 +659,19 @@ export const CreateConnectionPage: React.FC = () => {
                     onClick={() => setProximityPreset(key)}
                     className={`rounded-2xl border p-4 text-left transition ${
                       active
-                        ? 'border-[#263D32] bg-[#DCE4D8]/60 shadow-sm'
-                        : 'border-[#D9CBB7] bg-[#F5F0E6] hover:border-[#263D32]/45'
+                        ? 'border-[#A8324A] bg-[#F3EAF7] shadow-sm'
+                        : 'border-[#C7B5D9] bg-[#FFF9FC] hover:border-[#A8324A]/45'
                     }`}
                   >
                     <div className="flex items-center justify-between">
-                      <span className="font-semibold text-sm text-[#263D32]">
+                      <span className="font-semibold text-sm text-[#21172F]">
                         {preset.label}
                       </span>
-                      <Badge variant={active ? 'forest' : 'outline'}>
+                      <Badge variant={active ? 'cherry' : 'outline'}>
                         {preset.shortLabel}
                       </Badge>
                     </div>
-                    <p className="mt-1.5 text-xs text-[#6E6A60]">
+                    <p className="mt-1.5 text-xs text-[#30213F]/70">
                       {preset.description}
                     </p>
                   </button>
@@ -695,27 +695,31 @@ export const CreateConnectionPage: React.FC = () => {
       {/* STEP 4: REVEAL */}
       {step === 4 && (
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
-          <Card className="border-[#D9CBB7] bg-[#EDE4D5] p-8 sm:p-10 text-center space-y-6">
-            <Badge variant="terracotta">Ready to Compare</Badge>
-            <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#263D32]">
+          <Card className="border-[#C7B5D9] bg-twilight p-8 sm:p-12 text-center text-[#FFF9FC] space-y-6 shadow-midnight">
+            <Badge variant="cherry">Ready to Compare</Badge>
+            <h2 className="font-serif text-3xl sm:text-5xl font-semibold text-[#FFF9FC]">
               {user?.full_name.split(' ')[0]} &amp; {guestName || matchedUser?.full_name}
             </h2>
-            <p className="mx-auto max-w-lg text-sm text-[#6E6A60]">
-              Comparing <strong className="text-[#30302D]">{selectedLocationsA.length}</strong> places against{' '}
-              <strong className="text-[#30302D]">{personBLocations.length}</strong> places within{' '}
-              <strong className="text-[#30302D]">{PROXIMITY_PRESETS[proximityPreset].label}</strong>.
+            <p className="mx-auto max-w-lg text-sm text-[#E8DDF2]/85">
+              Comparing <strong>{selectedLocationsA.length}</strong> places against{' '}
+              <strong>{personBLocations.length}</strong> places within{' '}
+              <strong>{PROXIMITY_PRESETS[proximityPreset].label}</strong>.
             </p>
 
             {analyzing ? (
               <div className="py-6 space-y-3">
-                <div className="mx-auto h-12 w-12 rounded-full border-4 border-[#D9CBB7] border-t-[#263D32] animate-spin" />
-                <p className="font-serif italic text-lg text-[#263D32]">
+                <div className="mx-auto h-12 w-12 rounded-full border-4 border-[#30213F] border-t-[#C86B7E] animate-spin" />
+                <p className="font-serif italic text-lg text-[#E8BFCB]">
                   Tracing coordinates and overlapping seasons...
                 </p>
               </div>
             ) : (
               <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-                <Button variant="ghost" onClick={() => setStep(3)}>
+                <Button
+                  variant="ghost"
+                  className="text-[#E8DDF2] hover:bg-[#30213F] hover:text-[#FFF9FC]"
+                  onClick={() => setStep(3)}
+                >
                   <ArrowLeft className="h-4 w-4" /> Adjust Sensitivity
                 </Button>
                 <Button size="lg" onClick={handleReveal}>

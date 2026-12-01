@@ -146,7 +146,7 @@ export const LocationFormModal: React.FC<LocationFormModalProps> = ({
     <Modal open={open} onClose={onClose} title={title} subtitle={subtitle}>
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#6E6A60]">
+          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#30213F]/70">
             Search Place (Geocoding)
           </label>
           <LocationSearchInput
@@ -157,7 +157,7 @@ export const LocationFormModal: React.FC<LocationFormModalProps> = ({
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div className="sm:col-span-2">
-            <label className="mb-1 block text-xs font-medium text-[#30302D]">
+            <label className="mb-1 block text-xs font-medium text-[#21172F]">
               Place Name *
             </label>
             <input
@@ -165,11 +165,11 @@ export const LocationFormModal: React.FC<LocationFormModalProps> = ({
               value={placeName}
               onChange={(e) => setPlaceName(e.target.value)}
               placeholder="e.g. Delhi University, Connaught Place"
-              className="h-10 w-full rounded-xl border border-[#D9CBB7] bg-[#F5F0E6] px-3 text-sm text-[#30302D] focus:border-[#263D32] focus:outline-none"
+              className="h-10 w-full rounded-xl border border-[#C7B5D9] bg-[#F3EAF7]/45 px-3 text-sm text-[#21172F] focus:border-[#A8324A] focus:outline-none"
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium text-[#30302D]">
+            <label className="mb-1 block text-xs font-medium text-[#21172F]">
               City *
             </label>
             <input
@@ -177,11 +177,11 @@ export const LocationFormModal: React.FC<LocationFormModalProps> = ({
               value={city}
               onChange={(e) => setCity(e.target.value)}
               placeholder="e.g. New Delhi"
-              className="h-10 w-full rounded-xl border border-[#D9CBB7] bg-[#F5F0E6] px-3 text-sm text-[#30302D] focus:border-[#263D32] focus:outline-none"
+              className="h-10 w-full rounded-xl border border-[#C7B5D9] bg-[#F3EAF7]/45 px-3 text-sm text-[#21172F] focus:border-[#A8324A] focus:outline-none"
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium text-[#30302D]">
+            <label className="mb-1 block text-xs font-medium text-[#21172F]">
               Country *
             </label>
             <input
@@ -189,14 +189,14 @@ export const LocationFormModal: React.FC<LocationFormModalProps> = ({
               value={country}
               onChange={(e) => setCountry(e.target.value)}
               placeholder="e.g. India"
-              className="h-10 w-full rounded-xl border border-[#D9CBB7] bg-[#F5F0E6] px-3 text-sm text-[#30302D] focus:border-[#263D32] focus:outline-none"
+              className="h-10 w-full rounded-xl border border-[#C7B5D9] bg-[#F3EAF7]/45 px-3 text-sm text-[#21172F] focus:border-[#A8324A] focus:outline-none"
             />
           </div>
         </div>
 
-        <div className="rounded-xl border border-[#D9CBB7] bg-[#EDE4D5] px-3.5 py-2.5 text-xs text-[#6E6A60] flex flex-wrap items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 text-[#263D32] font-medium">
-            <MapPin className="h-3.5 w-3.5 text-[#B68B53]" />
+        <div className="rounded-xl border border-[#C7B5D9]/70 bg-[#E8DDF2]/55 px-3.5 py-2.5 text-xs text-[#30213F]/75 flex flex-wrap items-center justify-between gap-2">
+          <span className="inline-flex items-center gap-1.5 text-[#30213F] font-medium">
+            <MapPin className="h-3.5 w-3.5 text-[#A8324A]" />
             Coordinates
           </span>
           <div className="flex items-center gap-2">
@@ -207,7 +207,7 @@ export const LocationFormModal: React.FC<LocationFormModalProps> = ({
               onChange={(e) => setLatitude(e.target.value)}
               placeholder="Lat"
               aria-label="Latitude"
-              className="w-24 rounded-lg border border-[#D9CBB7] bg-[#F5F0E6] px-2 py-1 text-xs text-[#30302D]"
+              className="w-24 rounded-lg border border-[#C7B5D9] bg-[#FFF9FC] px-2 py-1 text-xs text-[#21172F]"
             />
             <input
               type="number"
@@ -216,13 +216,13 @@ export const LocationFormModal: React.FC<LocationFormModalProps> = ({
               onChange={(e) => setLongitude(e.target.value)}
               placeholder="Lng"
               aria-label="Longitude"
-              className="w-24 rounded-lg border border-[#D9CBB7] bg-[#F5F0E6] px-2 py-1 text-xs text-[#30302D]"
+              className="w-24 rounded-lg border border-[#C7B5D9] bg-[#FFF9FC] px-2 py-1 text-xs text-[#21172F]"
             />
           </div>
         </div>
 
         <div>
-          <label className="mb-1.5 block text-xs font-medium text-[#30302D]">
+          <label className="mb-1.5 block text-xs font-medium text-[#21172F]">
             Life Chapter Type
           </label>
           <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
@@ -233,8 +233,8 @@ export const LocationFormModal: React.FC<LocationFormModalProps> = ({
                 onClick={() => setLocationType(type)}
                 className={`rounded-xl border px-2.5 py-2 text-xs font-medium transition ${
                   locationType === type
-                    ? 'border-[#263D32] bg-[#263D32] text-[#F5F0E6]'
-                    : 'border-[#D9CBB7] bg-[#F5F0E6] text-[#6E6A60] hover:border-[#263D32]/50 hover:text-[#263D32]'
+                    ? 'border-[#A8324A] bg-[#A8324A] text-[#FFF9FC]'
+                    : 'border-[#C7B5D9] bg-[#FFF9FC] text-[#30213F]/75 hover:border-[#A8324A]/50 hover:text-[#A8324A]'
                 }`}
               >
                 {type}
@@ -245,29 +245,29 @@ export const LocationFormModal: React.FC<LocationFormModalProps> = ({
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div>
-            <label className="mb-1 block text-xs font-medium text-[#30302D]">
+            <label className="mb-1 block text-xs font-medium text-[#21172F]">
               Start Year or Date{' '}
-              <span className="text-[#6E6A60] font-normal">(YYYY or YYYY-MM)</span>
+              <span className="text-[#30213F]/60 font-normal">(YYYY or YYYY-MM)</span>
             </label>
             <input
               type="text"
               value={startDate}
               onChange={(e) => setStartDate(e.target.value)}
               placeholder="e.g. 2019 or 2019-07"
-              className="h-10 w-full rounded-xl border border-[#D9CBB7] bg-[#F5F0E6] px-3 text-sm text-[#30302D] focus:border-[#263D32] focus:outline-none"
+              className="h-10 w-full rounded-xl border border-[#C7B5D9] bg-[#F3EAF7]/45 px-3 text-sm text-[#21172F] focus:border-[#A8324A] focus:outline-none"
             />
           </div>
           <div>
             <div className="mb-1 flex items-center justify-between">
-              <label className="text-xs font-medium text-[#30302D]">
+              <label className="text-xs font-medium text-[#21172F]">
                 End Year or Date
               </label>
-              <label className="inline-flex items-center gap-1.5 text-xs text-[#6E6A60] cursor-pointer">
+              <label className="inline-flex items-center gap-1.5 text-xs text-[#30213F]/70 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={isOngoing}
                   onChange={(e) => setIsOngoing(e.target.checked)}
-                  className="rounded accent-[#263D32]"
+                  className="rounded accent-[#A8324A]"
                 />
                 Ongoing
               </label>
@@ -278,26 +278,27 @@ export const LocationFormModal: React.FC<LocationFormModalProps> = ({
               disabled={isOngoing}
               onChange={(e) => setEndDate(e.target.value)}
               placeholder="e.g. 2021 or 2021-05"
-              className="h-10 w-full rounded-xl border border-[#D9CBB7] bg-[#F5F0E6] px-3 text-sm text-[#30302D] disabled:bg-[#EDE4D5] disabled:text-[#6E6A60] focus:border-[#263D32] focus:outline-none"
+              className="h-10 w-full rounded-xl border border-[#C7B5D9] bg-[#F3EAF7]/45 px-3 text-sm text-[#21172F] disabled:bg-[#E8DDF2] disabled:text-[#30213F]/60 focus:border-[#A8324A] focus:outline-none"
             />
           </div>
         </div>
 
         <div>
-          <label className="mb-1 block text-xs font-medium text-[#30302D]">
-            Memory / Note <span className="text-[#6E6A60] font-normal">(optional)</span>
+          <label className="mb-1 block text-xs font-medium text-[#21172F]">
+            Memory / Note{' '}
+            <span className="text-[#30213F]/60 font-normal">(optional)</span>
           </label>
           <textarea
             rows={2}
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             placeholder="e.g. Late evenings at the campus café or bookshop..."
-            className="w-full rounded-xl border border-[#D9CBB7] bg-[#F5F0E6] p-3 text-sm text-[#30302D] focus:border-[#263D32] focus:outline-none"
+            className="w-full rounded-xl border border-[#C7B5D9] bg-[#F3EAF7]/45 p-3 text-sm text-[#21172F] focus:border-[#A8324A] focus:outline-none"
           />
         </div>
 
         {error && (
-          <p className="rounded-xl bg-[#C66B58]/15 px-3.5 py-2.5 text-xs font-medium text-[#8C3D2E] border border-[#C66B58]/35">
+          <p className="rounded-xl bg-[#E8BFCB]/45 px-3.5 py-2.5 text-xs font-medium text-[#A8324A] border border-[#C86B7E]">
             {error}
           </p>
         )}

@@ -48,7 +48,6 @@ export const ConnectionResultsPage: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [showOverlay, setShowOverlay] = useState(shouldAutoReveal);
 
-  // Live sensitivity & selection sync between Map, Cards, and Timeline
   const [sensitivity, setSensitivity] =
     useState<ProximityPreset>('neighborhood');
   const [selectedCrossingId, setSelectedCrossingId] = useState<string | null>(
@@ -93,7 +92,6 @@ export const ConnectionResultsPage: React.FC = () => {
     };
   }, [effectiveId, user, isDemoMode, enterDemoMode]);
 
-  // Recalculate crossings live whenever sensitivity changes
   const liveCrossings = useMemo(() => {
     if (!connection) return [];
     const maxDistanceKm = PROXIMITY_PRESETS[sensitivity].distanceKm;
@@ -107,7 +105,6 @@ export const ConnectionResultsPage: React.FC = () => {
     });
   }, [connection, sensitivity]);
 
-  // Keep selectedCrossingId valid when sensitivity changes
   useEffect(() => {
     if (liveCrossings.length === 0) {
       setSelectedCrossingId(null);
@@ -148,8 +145,8 @@ export const ConnectionResultsPage: React.FC = () => {
   if (loading) {
     return (
       <div className="mx-auto max-w-7xl px-4 py-10 space-y-6">
-        <Skeleton className="h-32" />
-        <Skeleton className="h-[460px]" />
+        <Skeleton className="h-36" />
+        <Skeleton className="h-[480px]" />
         <Skeleton className="h-64" />
       </div>
     );
@@ -158,10 +155,10 @@ export const ConnectionResultsPage: React.FC = () => {
   if (!connection) {
     return (
       <div className="mx-auto max-w-xl px-4 py-20 text-center space-y-4">
-        <h1 className="font-serif text-3xl font-semibold text-[#263D32]">
+        <h1 className="font-serif text-3xl font-semibold text-[#21172F]">
           Connection not found
         </h1>
-        <p className="text-sm text-[#6E6A60]">
+        <p className="text-sm text-[#30213F]/70">
           This crossing analysis does not exist or belongs to another account.
         </p>
         <div className="flex justify-center gap-3">
@@ -176,6 +173,10 @@ export const ConnectionResultsPage: React.FC = () => {
     );
   }
 
+  const samplePlaces = liveCrossings
+    .slice(0, 3)
+    .map((c) => `${c.location_a.city} · ${c.overlap_start}`);
+
   return (
     <>
       <AnimatePresence>
@@ -183,13 +184,15 @@ export const ConnectionResultsPage: React.FC = () => {
           <RevealOverlay
             personAName={connection.person_a_name}
             personBName={connection.person_b_name}
+            crossingCount={liveCrossings.length}
+            samplePlaces={samplePlaces}
             onComplete={() => setShowOverlay(false)}
           />
         )}
       </AnimatePresence>
 
-      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-8">
-        {/* Top Navigation & Actions */}
+      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-12">
+        {/* Top Bar */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Button
             variant="ghost"
@@ -222,54 +225,56 @@ export const ConnectionResultsPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Dramatic Deep-Forest Hero Reveal Banner */}
+        {/* Dramatic Midnight Plum / Deep Midnight Purple Reveal Banner */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          className="relative overflow-hidden rounded-3xl border border-[#263D32] bg-[#263D32] p-7 sm:p-10 text-[#F5F0E6] shadow-editorial"
+          className="relative overflow-hidden rounded-[2.25rem] border border-[#30213F] bg-twilight p-7 sm:p-11 text-[#FFF9FC] shadow-midnight"
         >
-          <div className="pointer-events-none absolute inset-0 opacity-30">
+          <div className="pointer-events-none absolute inset-0 opacity-35">
             <svg viewBox="0 0 1000 220" className="h-full w-full" preserveAspectRatio="none">
               <path
-                d="M -20 150 C 260 40, 520 200, 1020 70"
+                d="M -20 155 C 260 35, 540 205, 1020 65"
                 fill="none"
-                stroke="#C66B58"
-                strokeWidth="2.5"
+                stroke="#C86B7E"
+                strokeWidth="2.6"
               />
             </svg>
           </div>
 
           <div className="relative z-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-            <div>
+            <div className="space-y-3">
               <div className="flex flex-wrap items-center gap-2.5">
-                <span className="inline-flex items-center rounded-full border border-[#B68B53]/50 bg-[#B68B53]/15 px-3 py-1 text-xs font-medium text-[#F5F0E6]">
+                <span className="inline-flex items-center rounded-full border border-[#C86B7E]/45 bg-[#A8324A]/30 px-3.5 py-1 text-xs font-medium text-[#FFF9FC]">
                   {connection.is_demo
                     ? 'Fictional Demo Sample Data'
-                    : 'Calculated Crossing Report'}
+                    : 'Calculated Crossing Story'}
                 </span>
-                <span className="text-xs text-[#D9CBB7]">
+                <span className="text-xs text-[#E8DDF2]/80">
                   {connection.person_a_name} &amp; {connection.person_b_name}
                 </span>
               </div>
 
-              <h1 className="mt-4 font-serif text-3xl sm:text-5xl font-semibold leading-tight text-[#F5F0E6]">
+              <h1 className="font-serif text-4xl sm:text-5xl font-semibold leading-tight text-[#FFF9FC]">
                 We found{' '}
-                <span className="text-[#C66B58]">
+                <span className="text-[#E8BFCB]">
                   <AnimatedCounter target={liveCrossings.length} />
                 </span>{' '}
                 possible crossing{liveCrossings.length === 1 ? '' : 's'}.
               </h1>
 
-              <p className="mt-3 max-w-2xl text-sm sm:text-base text-[#DCE4D8]">
+              <p className="max-w-2xl text-sm sm:text-base text-[#E8DDF2]/85">
                 {liveCrossings.length > 0
-                  ? 'You may have been closer than you think. Select any crossing below to pull the thread across the map and timeline.'
+                  ? `${liveCrossings.length} ${
+                      liveCrossings.length === 1 ? 'moment' : 'moments'
+                    }. 2 lives. 1 invisible connection. Select any story below to trace it on the map and timeline.`
                   : 'No overlapping paths were detected at this distance radius. Try expanding the proximity sensitivity on the right.'}
               </p>
             </div>
 
             {/* Live Sensitivity Switcher */}
-            <div className="rounded-2xl border border-[#B68B53]/35 bg-[#1D3027] p-3.5">
-              <div className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#B68B53]">
+            <div className="rounded-2xl border border-[#C7B5D9]/25 bg-[#21172F]/80 p-3.5 backdrop-blur-md">
+              <div className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#E8BFCB]">
                 <Sliders className="h-3.5 w-3.5" />
                 Proximity Radius
               </div>
@@ -283,10 +288,10 @@ export const ConnectionResultsPage: React.FC = () => {
                         key={key}
                         type="button"
                         onClick={() => setSensitivity(key)}
-                        className={`rounded-xl px-3 py-1.5 text-xs font-medium transition ${
+                        className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
                           active
-                            ? 'bg-[#C66B58] text-[#F5F0E6] shadow-sm'
-                            : 'bg-[#263D32] text-[#D9CBB7] border border-[#D9CBB7]/20 hover:text-[#F5F0E6]'
+                            ? 'bg-[#A8324A] text-[#FFF9FC] shadow-sm'
+                            : 'bg-[#30213F] text-[#E8DDF2]/80 border border-[#C7B5D9]/20 hover:text-[#FFF9FC]'
                         }`}
                       >
                         {preset.shortLabel}
@@ -299,137 +304,221 @@ export const ConnectionResultsPage: React.FC = () => {
           </div>
         </motion.div>
 
-        {/* Interactive Map + Crossing Cards Split */}
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          {/* Crossing Journal Cards */}
-          <div className="lg:col-span-5 space-y-4">
-            <div className="flex items-center justify-between">
-              <h2 className="font-serif text-2xl font-semibold text-[#263D32]">
-                Discovered Crossings
+        {/* Interactive Map Section */}
+        <section className="space-y-4">
+          <div className="flex flex-wrap items-end justify-between gap-2">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#A8324A]">
+                Interactive Atlas
+              </p>
+              <h2 className="mt-1 font-serif text-3xl font-semibold text-[#21172F]">
+                Two journeys on one map
               </h2>
-              <span className="text-xs text-[#6E6A60]">
-                Radius: {PROXIMITY_PRESETS[sensitivity].shortLabel}
-              </span>
             </div>
+            <span className="text-xs text-[#30213F]/70">
+              Radius: {PROXIMITY_PRESETS[sensitivity].label}
+            </span>
+          </div>
 
-            {liveCrossings.length === 0 ? (
-              <Card className="p-8 text-center space-y-3">
-                <MapPin className="mx-auto h-8 w-8 text-[#B68B53]" />
-                <h3 className="font-serif text-xl font-semibold text-[#263D32]">
-                  No crossings within {PROXIMITY_PRESETS[sensitivity].shortLabel}
-                </h3>
-                <p className="text-xs text-[#6E6A60]">
-                  Two people can still share the same city chapter even if they were a few
-                  kilometers apart.
-                </p>
-                {sensitivity !== 'city' && (
-                  <Button
-                    size="sm"
-                    variant="secondary"
-                    onClick={() => setSensitivity('city')}
-                  >
-                    Expand to Same City (15 km)
-                  </Button>
-                )}
-              </Card>
-            ) : (
-              <div className="space-y-3.5 max-h-[550px] overflow-y-auto pr-1">
-                {liveCrossings.map((crossing, index) => {
-                  const isSelected = crossing.id === selectedCrossingId;
-                  return (
+          <CrossingMap
+            personAName={connection.person_a_name}
+            personBName={connection.person_b_name}
+            locationsA={connection.locations_a}
+            locationsB={connection.locations_b}
+            crossings={liveCrossings}
+            selectedCrossingId={selectedCrossingId}
+            onSelectCrossing={(cid) => setSelectedCrossingId(cid)}
+            activeYear={activeYear}
+            onChangeYear={setActiveYear}
+            availableYears={availableYears}
+          />
+        </section>
+
+        {/* Editorial Story Cards with Alternating Layouts & Red-Thread Connectors */}
+        <section className="space-y-8">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#A8324A]">
+              The Moments
+            </p>
+            <h2 className="mt-1 font-serif text-3xl font-semibold text-[#21172F]">
+              Stories hidden in your coordinates
+            </h2>
+          </div>
+
+          {liveCrossings.length === 0 ? (
+            <Card className="p-10 text-center space-y-3">
+              <MapPin className="mx-auto h-8 w-8 text-[#A8324A]" />
+              <h3 className="font-serif text-2xl font-semibold text-[#21172F]">
+                No crossings within {PROXIMITY_PRESETS[sensitivity].shortLabel}
+              </h3>
+              <p className="text-sm text-[#30213F]/70">
+                Two people can still share the same city chapter even if they were a few
+                kilometers apart.
+              </p>
+              {sensitivity !== 'city' && (
+                <Button
+                  size="sm"
+                  variant="secondary"
+                  onClick={() => setSensitivity('city')}
+                >
+                  Expand to Same City (15 km)
+                </Button>
+              )}
+            </Card>
+          ) : (
+            <div className="space-y-6">
+              {liveCrossings.map((crossing, index) => {
+                const isSelected = crossing.id === selectedCrossingId;
+                const visualFirst = index % 2 === 1;
+
+                return (
+                  <React.Fragment key={crossing.id}>
                     <motion.div
-                      key={crossing.id}
-                      initial={{ opacity: 0, y: 12 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: index * 0.08 }}
+                      initial={{ opacity: 0, y: 16 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, amount: 0.2 }}
+                      transition={{ duration: 0.45 }}
                     >
                       <Card
                         onClick={() => setSelectedCrossingId(crossing.id)}
-                        className={`cursor-pointer p-5 transition ${
+                        className={`cursor-pointer overflow-hidden p-6 sm:p-8 transition ${
                           isSelected
-                            ? 'border-[#263D32] bg-[#EDE4D5] shadow-sm'
-                            : 'bg-[#EDE4D5]/55 hover:border-[#263D32]/40'
+                            ? 'border-[#A8324A] bg-gradient-to-br from-[#FFF9FC] via-[#F3EAF7] to-[#E8BFCB]/25'
+                            : 'hover:border-[#A8324A]/50'
                         }`}
                       >
-                        <div className="flex items-start justify-between gap-2">
-                          <Badge
-                            variant={
-                              crossing.crossing_type === 'Strong possibility'
-                                ? 'terracotta'
-                                : crossing.crossing_type === 'Possible crossing'
-                                ? 'sage'
-                                : 'gold'
-                            }
+                        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+                          {/* Story Copy */}
+                          <div
+                            className={`lg:col-span-7 space-y-4 ${
+                              visualFirst ? 'lg:order-2' : 'lg:order-1'
+                            }`}
                           >
-                            {crossing.crossing_type}
-                          </Badge>
-                          <span className="font-serif text-lg font-semibold text-[#263D32]">
-                            {crossing.confidence_score}%
-                          </span>
-                        </div>
+                            <div className="flex flex-wrap items-center gap-2.5">
+                              <Badge
+                                variant={
+                                  crossing.crossing_type === 'Strong possibility'
+                                    ? 'cherry'
+                                    : crossing.crossing_type === 'Possible crossing'
+                                    ? 'rose'
+                                    : 'lavender'
+                                }
+                              >
+                                {crossing.crossing_type}
+                              </Badge>
+                              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#30213F]/70">
+                                {crossing.location_a.city.toUpperCase()} ·{' '}
+                                {crossing.overlap_start}
+                              </span>
+                            </div>
 
-                        <h3 className="mt-3 font-serif text-xl font-semibold text-[#263D32]">
-                          {crossing.location_a.city}, {crossing.location_a.country}
-                        </h3>
-                        <p className="mt-1 text-xs font-medium text-[#C66B58]">
-                          {crossing.headline}
-                        </p>
-
-                        <div className="mt-3 space-y-1 text-xs text-[#30302D]">
-                          <p>• {crossing.reason_a}</p>
-                          <p>• {crossing.reason_b}</p>
-                        </div>
-
-                        <div className="mt-4 grid grid-cols-2 gap-2 rounded-xl border border-[#D9CBB7] bg-[#F5F0E6] p-2.5 text-xs">
-                          <div className="flex items-center gap-1.5">
-                            <Navigation className="h-3.5 w-3.5 text-[#B68B53]" />
-                            <span>
-                              Distance:{' '}
-                              <strong className="text-[#263D32]">
+                            <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-[#21172F]">
+                              At one point, you were only{' '}
+                              <span className="italic text-[#A8324A]">
                                 {formatDistance(crossing.distance_km)}
-                              </strong>
-                            </span>
+                              </span>{' '}
+                              apart.
+                            </h3>
+
+                            <p className="text-sm text-[#30213F]/80">
+                              {crossing.headline} {crossing.narrative}
+                            </p>
+
+                            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 pt-1">
+                              <div className="rounded-2xl border border-[#C7B5D9]/60 bg-[#F3EAF7]/70 p-3.5 text-xs">
+                                <span className="font-semibold text-[#30213F]">
+                                  {connection.person_a_name}
+                                </span>
+                                <p className="mt-1 text-[#30213F]/75">
+                                  {crossing.reason_a}
+                                </p>
+                              </div>
+                              <div className="rounded-2xl border border-[#C7B5D9]/60 bg-[#E8BFCB]/25 p-3.5 text-xs">
+                                <span className="font-semibold text-[#A8324A]">
+                                  {connection.person_b_name}
+                                </span>
+                                <p className="mt-1 text-[#30213F]/75">
+                                  {crossing.reason_b}
+                                </p>
+                              </div>
+                            </div>
                           </div>
-                          <div className="flex items-center gap-1.5">
-                            <Calendar className="h-3.5 w-3.5 text-[#B68B53]" />
-                            <span>
-                              Overlap:{' '}
-                              <strong className="text-[#263D32]">
-                                {formatOverlapDuration(crossing.overlap_months)}
-                              </strong>
-                            </span>
+
+                          {/* Visual Map Thumbnail & Confidence Card */}
+                          <div
+                            className={`lg:col-span-5 ${
+                              visualFirst ? 'lg:order-1' : 'lg:order-2'
+                            }`}
+                          >
+                            <div className="relative overflow-hidden rounded-3xl border border-[#C7B5D9]/50 bg-twilight p-6 text-[#FFF9FC]">
+                              <div className="flex items-center justify-between text-xs text-[#C7B5D9]">
+                                <span>{crossing.location_a.country}</span>
+                                <span className="font-serif text-2xl font-semibold text-[#E8BFCB]">
+                                  {crossing.confidence_score}%
+                                </span>
+                              </div>
+
+                              <svg viewBox="0 0 280 90" className="my-4 w-full">
+                                <circle cx="32" cy="60" r="5" fill="#E8DDF2" />
+                                <circle cx="248" cy="30" r="5" fill="#E8BFCB" />
+                                <path
+                                  d="M 32 60 C 95 10, 185 80, 248 30"
+                                  fill="none"
+                                  stroke="#C86B7E"
+                                  strokeWidth="2.4"
+                                  strokeDasharray="5 5"
+                                />
+                                <circle
+                                  cx="140"
+                                  cy="45"
+                                  r="7"
+                                  fill="#A8324A"
+                                  stroke="#FFF9FC"
+                                  strokeWidth="2"
+                                />
+                              </svg>
+
+                              <div className="grid grid-cols-2 gap-2 border-t border-[#C7B5D9]/20 pt-3 text-xs">
+                                <div className="flex items-center gap-1.5">
+                                  <Navigation className="h-3.5 w-3.5 text-[#E8BFCB]" />
+                                  <span>{formatDistance(crossing.distance_km)}</span>
+                                </div>
+                                <div className="flex items-center gap-1.5 justify-end">
+                                  <Calendar className="h-3.5 w-3.5 text-[#E8BFCB]" />
+                                  <span>
+                                    {formatOverlapDuration(crossing.overlap_months)}
+                                  </span>
+                                </div>
+                              </div>
+                            </div>
                           </div>
                         </div>
-
-                        <p className="mt-2.5 text-[11px] italic text-[#6E6A60]">
-                          {crossing.narrative}
-                        </p>
                       </Card>
                     </motion.div>
-                  );
-                })}
-              </div>
-            )}
-          </div>
 
-          {/* Interactive Archival Map */}
-          <div className="lg:col-span-7">
-            <CrossingMap
-              personAName={connection.person_a_name}
-              personBName={connection.person_b_name}
-              locationsA={connection.locations_a}
-              locationsB={connection.locations_b}
-              crossings={liveCrossings}
-              selectedCrossingId={selectedCrossingId}
-              onSelectCrossing={(cid) => setSelectedCrossingId(cid)}
-              activeYear={activeYear}
-              onChangeYear={setActiveYear}
-              availableYears={availableYears}
-            />
-          </div>
-        </div>
+                    {/* Red-Thread Visual Connector Between Result Cards */}
+                    {index < liveCrossings.length - 1 && (
+                      <div className="flex justify-center py-1" aria-hidden="true">
+                        <svg width="36" height="44" viewBox="0 0 36 44">
+                          <path
+                            d="M 18 0 C 8 15, 28 29, 18 44"
+                            fill="none"
+                            stroke="#C86B7E"
+                            strokeWidth="2"
+                            strokeDasharray="4 4"
+                          />
+                          <circle cx="18" cy="22" r="3" fill="#A8324A" />
+                        </svg>
+                      </div>
+                    )}
+                  </React.Fragment>
+                );
+              })}
+            </div>
+          )}
+        </section>
 
-        {/* Synchronized Horizontal Converging Timeline */}
+        {/* Synchronized Parallel Editorial Timeline */}
         <CrossingTimeline
           personAName={connection.person_a_name}
           personBName={connection.person_b_name}
