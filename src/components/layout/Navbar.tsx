@@ -1,6 +1,12 @@
-import React, { useEffect, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
+import {
+  AnimatePresence,
+  motion,
+  useMotionValueEvent,
+  useReducedMotion,
+  useScroll,
+} from 'framer-motion';
 import {
   Compass,
   LayoutDashboard,
@@ -13,20 +19,48 @@ import {
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { Button } from '@/components/ui/Button';
+import { EASE_EDITORIAL } from '@/lib/motion';
 import { cn } from '@/lib/utils';
 
 export const Navbar: React.FC = () => {
   const { user, isDemoMode, signOut, enterDemoMode } = useAuth();
   const navigate = useNavigate();
+  const prefersReduced = useReducedMotion();
+
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 14);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  const { scrollY } = useScroll();
+  const lastYRef = useRef(0);
+
+  useMotionValueEvent(scrollY, 'change', (latest) => {
+    const prev = lastYRef.current;
+    const delta = latest - prev;
+    lastYRef.current = latest;
+
+    const isScrolled = latest > 24;
+    if (isScrolled !== scrolled) {
+      setScrolled(isScrolled);
+    }
+
+    if (mobileOpen || prefersReduced) {
+      if (hidden) setHidden(false);
+      return;
+    }
+
+    if (latest <= 48) {
+      if (hidden) setHidden(false);
+      return;
+    }
+
+    // Threshold prevents jitter on tiny scroll adjustments
+    if (delta > 12 && latest > 110) {
+      if (!hidden) setHidden(true);
+    } else if (delta < -8) {
+      if (hidden) setHidden(false);
+    }
+  });
 
   const handleTryDemo = () => {
     enterDemoMode();
@@ -54,12 +88,14 @@ export const Navbar: React.FC = () => {
   ];
 
   return (
-    <header
+    <motion.header
+      animate={{ y: hidden && !mobileOpen ? '-100%' : '0%' }}
+      transition={{ duration: 0.32, ease: EASE_EDITORIAL }}
       className={cn(
-        'sticky top-0 z-40 transition-all duration-300',
-        scrolled
-          ? 'glass-lavender border-b border-[#C7B5D9]/70 shadow-sm'
-          : 'bg-[#FFF9FC]/70 backdrop-blur-md border-b border-transparent'
+        'sticky top-0 z-40 transition-colors duration-300',
+        scrolled || mobileOpen
+          ? 'bg-[#FFF9FC]/88 backdrop-blur-md border-b border-[#C7B5D9]/70 shadow-sm'
+          : 'bg-transparent border-b border-transparent'
       )}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
@@ -259,6 +295,6 @@ export const Navbar: React.FC = () => {
           </motion.div>
         )}
       </AnimatePresence>
-    </header>
+    </motion.header>
   );
 };

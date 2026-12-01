@@ -1,5 +1,5 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
   Calendar,
   Edit3,
@@ -28,6 +28,12 @@ import {
   LocationFormValues,
 } from '@/components/ui/LocationFormModal';
 import { LifePathsMap } from '@/components/maps/LifePathsMap';
+import {
+  ScrollReveal,
+  ScrollThread,
+  SplitHeading,
+} from '@/components/motion';
+import { DURATION, EASE_EDITORIAL, STAGGER } from '@/lib/motion';
 
 const CATEGORIES: Array<LocationType | 'All'> = [
   'All',
@@ -42,6 +48,7 @@ const CATEGORIES: Array<LocationType | 'All'> = [
 export const MyLifePathsPage: React.FC = () => {
   const { user, isDemoMode } = useAuth();
   const { toast } = useToast();
+  const prefersReduced = useReducedMotion();
 
   const [locations, setLocations] = useState<LifeLocation[]>([]);
   const [loading, setLoading] = useState(true);
@@ -52,6 +59,8 @@ export const MyLifePathsPage: React.FC = () => {
 
   const [modalOpen, setModalOpen] = useState(false);
   const [editingLocation, setEditingLocation] = useState<LifeLocation | null>(null);
+
+  const chronoRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let active = true;
@@ -138,15 +147,22 @@ export const MyLifePathsPage: React.FC = () => {
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 space-y-8">
       <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#A8324A]">
-            Your Personal Atlas
-          </p>
-          <h1 className="mt-1.5 font-serif text-4xl font-semibold text-[#21172F] sm:text-5xl">
-            My Life Paths
-          </h1>
-          <p className="mt-2 text-sm sm:text-base text-[#30213F]/75">
-            Every home, campus, workplace, and journey that shaped where you have been.
-          </p>
+          <ScrollReveal variant="fadeIn">
+            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#A8324A]">
+              Your Personal Atlas
+            </p>
+          </ScrollReveal>
+          <SplitHeading
+            as="h1"
+            text="My Life Paths"
+            immediate
+            className="mt-1.5 text-4xl font-semibold text-[#21172F] sm:text-5xl"
+          />
+          <ScrollReveal variant="fadeUp" delay={0.12}>
+            <p className="mt-2 text-sm sm:text-base text-[#30213F]/75">
+              Every home, campus, workplace, and journey that shaped where you have been.
+            </p>
+          </ScrollReveal>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
@@ -189,8 +205,13 @@ export const MyLifePathsPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Search & Category Filter */}
-      <div className="flex flex-col gap-3 rounded-3xl border border-[#C7B5D9]/80 bg-[#F3EAF7]/70 p-4 sm:flex-row sm:items-center sm:justify-between">
+      {/* Search & Category Filter fade in on mount */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: prefersReduced ? 0.2 : DURATION.fast }}
+        className="flex flex-col gap-3 rounded-3xl border border-[#C7B5D9]/80 bg-[#F3EAF7]/70 p-4 sm:flex-row sm:items-center sm:justify-between"
+      >
         <div className="relative flex-1 max-w-md">
           <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#30213F]/55" />
           <input
@@ -218,7 +239,7 @@ export const MyLifePathsPage: React.FC = () => {
             </button>
           ))}
         </div>
-      </div>
+      </motion.div>
 
       {loading ? (
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
@@ -252,14 +273,19 @@ export const MyLifePathsPage: React.FC = () => {
       ) : viewMode === 'split' ? (
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           <div className="lg:col-span-6 space-y-3.5">
-            <AnimatePresence>
-              {filteredLocations.map((loc) => (
+            <AnimatePresence mode="popLayout">
+              {filteredLocations.map((loc, idx) => (
                 <motion.div
                   key={loc.id}
-                  layout
-                  initial={{ opacity: 0, y: 12 }}
+                  layout={!prefersReduced}
+                  initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.96 }}
+                  transition={{
+                    duration: prefersReduced ? 0.2 : DURATION.base,
+                    delay: prefersReduced ? 0 : Math.min(idx * STAGGER.list, 0.35),
+                    ease: EASE_EDITORIAL,
+                  }}
                 >
                   <Card
                     onClick={() => setSelectedLocId(loc.id)}
@@ -340,12 +366,22 @@ export const MyLifePathsPage: React.FC = () => {
           </div>
         </div>
       ) : (
-        /* Chronological Timeline View */
+        /* Chronological Timeline View with ScrollThread spine */
         <Card className="p-6 sm:p-10">
-          <div className="relative pl-6 space-y-8 before:absolute before:left-[9px] before:top-2 before:bottom-2 before:w-[2px] before:bg-gradient-to-b before:from-[#A8324A] before:via-[#C86B7E] before:to-[#E8DDF2]">
+          <div ref={chronoRef} className="relative pl-10 space-y-8">
+            <ScrollThread
+              targetRef={chronoRef}
+              viewBox="0 0 24 600"
+              d="M 12 8 C 8 150, 16 300, 12 450 C 8 520, 14 570, 12 592"
+              className="pointer-events-none absolute left-0 top-1 bottom-1 w-6"
+            />
             {filteredLocations.map((loc) => (
-              <div key={loc.id} className="relative">
-                <span className="absolute -left-6 top-1.5 h-4 w-4 rounded-full border-2 border-[#FFF9FC] bg-[#A8324A] shadow-sm" />
+              <ScrollReveal
+                key={loc.id}
+                variant="slideFromLeft"
+                className="relative"
+              >
+                <span className="absolute -left-[34px] top-1.5 h-3.5 w-3.5 rounded-full border-2 border-[#FFF9FC] bg-[#A8324A] shadow-sm" />
                 <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
                   <div>
                     <span className="text-xs font-semibold uppercase tracking-wider text-[#A8324A]">
@@ -384,7 +420,7 @@ export const MyLifePathsPage: React.FC = () => {
                     </Button>
                   </div>
                 </div>
-              </div>
+              </ScrollReveal>
             ))}
           </div>
         </Card>

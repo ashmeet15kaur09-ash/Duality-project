@@ -1,6 +1,6 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowLeft,
   Calendar,
@@ -21,15 +21,14 @@ import {
   parseLocationInterval,
   PROXIMITY_PRESETS,
 } from '@/utils/crossingAlgorithm';
+import { DURATION, EASE_EDITORIAL } from '@/lib/motion';
 import { formatDistance, formatOverlapDuration } from '@/lib/utils';
 import { Button } from '@/components/ui/Button';
 import { Badge, Card, Skeleton } from '@/components/ui/Card';
 import { CrossingMap } from '@/components/maps/CrossingMap';
 import { CrossingTimeline } from '@/components/timeline/CrossingTimeline';
-import {
-  AnimatedCounter,
-  RevealOverlay,
-} from '@/components/crossing/RevealAnimation';
+import { RevealOverlay } from '@/components/crossing/RevealAnimation';
+import { CountUp, ScrollThread } from '@/components/motion';
 
 export const ConnectionResultsPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -39,6 +38,7 @@ export const ConnectionResultsPage: React.FC = () => {
   const navigate = useNavigate();
   const { user, isDemoMode, enterDemoMode } = useAuth();
   const { toast } = useToast();
+  const prefersReduced = useReducedMotion();
 
   const shouldAutoReveal =
     Boolean((location.state as { reveal?: boolean } | null)?.reveal) ||
@@ -48,12 +48,17 @@ export const ConnectionResultsPage: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [showOverlay, setShowOverlay] = useState(shouldAutoReveal);
 
+  // Gate ALL page scroll animations until RevealOverlay has dismissed
+  const hasRevealed = !showOverlay;
+
   const [sensitivity, setSensitivity] =
     useState<ProximityPreset>('neighborhood');
   const [selectedCrossingId, setSelectedCrossingId] = useState<string | null>(
     null
   );
   const [activeYear, setActiveYear] = useState<number | null>(null);
+
+  const cardsListRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let active = true;
@@ -227,8 +232,9 @@ export const ConnectionResultsPage: React.FC = () => {
 
         {/* Dramatic Midnight Plum / Deep Midnight Purple Reveal Banner */}
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 18 }}
+          animate={hasRevealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
+          transition={{ duration: prefersReduced ? 0.2 : DURATION.base, ease: EASE_EDITORIAL }}
           className="relative overflow-hidden rounded-[2.25rem] border border-[#30213F] bg-twilight p-7 sm:p-11 text-[#FFF9FC] shadow-midnight"
         >
           <div className="pointer-events-none absolute inset-0 opacity-35">
@@ -258,7 +264,7 @@ export const ConnectionResultsPage: React.FC = () => {
               <h1 className="font-serif text-4xl sm:text-5xl font-semibold leading-tight text-[#FFF9FC]">
                 We found{' '}
                 <span className="text-[#E8BFCB]">
-                  <AnimatedCounter target={liveCrossings.length} />
+                  <CountUp value={liveCrossings.length} enabled={hasRevealed} />
                 </span>{' '}
                 possible crossing{liveCrossings.length === 1 ? '' : 's'}.
               </h1>
@@ -272,8 +278,13 @@ export const ConnectionResultsPage: React.FC = () => {
               </p>
             </div>
 
-            {/* Live Sensitivity Switcher */}
-            <div className="rounded-2xl border border-[#C7B5D9]/25 bg-[#21172F]/80 p-3.5 backdrop-blur-md">
+            {/* Live Sensitivity Switcher fades in after reveal */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={hasRevealed ? { opacity: 1 } : { opacity: 0 }}
+              transition={{ duration: prefersReduced ? 0.2 : DURATION.base, delay: 0.15 }}
+              className="rounded-2xl border border-[#C7B5D9]/25 bg-[#21172F]/80 p-3.5 backdrop-blur-md"
+            >
               <div className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#E8BFCB]">
                 <Sliders className="h-3.5 w-3.5" />
                 Proximity Radius
@@ -300,11 +311,11 @@ export const ConnectionResultsPage: React.FC = () => {
                   }
                 )}
               </div>
-            </div>
+            </motion.div>
           </div>
         </motion.div>
 
-        {/* Interactive Map Section */}
+        {/* Interactive Map Section (opacity-only reveal, gated on hasRevealed) */}
         <section className="space-y-4">
           <div className="flex flex-wrap items-end justify-between gap-2">
             <div>
@@ -331,10 +342,11 @@ export const ConnectionResultsPage: React.FC = () => {
             activeYear={activeYear}
             onChangeYear={setActiveYear}
             availableYears={availableYears}
+            revealReady={hasRevealed}
           />
         </section>
 
-        {/* Editorial Story Cards with Alternating Layouts & Red-Thread Connectors */}
+        {/* Editorial Story Cards with Alternating Layouts & Vertical ScrollThread */}
         <section className="space-y-8">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#A8324A]">
@@ -366,18 +378,42 @@ export const ConnectionResultsPage: React.FC = () => {
               )}
             </Card>
           ) : (
-            <div className="space-y-6">
-              {liveCrossings.map((crossing, index) => {
-                const isSelected = crossing.id === selectedCrossingId;
-                const visualFirst = index % 2 === 1;
+            <div ref={cardsListRef} className="relative space-y-8 pl-6 sm:pl-0">
+              {/* Vertical ScrollThread connecting the story cards down the page */}
+              {hasRevealed && liveCrossings.length > 1 && (
+                <ScrollThread
+                  targetRef={cardsListRef}
+                  viewBox="0 0 60 600"
+                  d="M 30 16 C 14 140, 46 280, 30 420 C 14 500, 38 560, 30 584"
+                  className="pointer-events-none absolute -left-2 top-0 bottom-0 w-8 sm:left-1/2 sm:-translate-x-1/2 sm:w-12"
+                />
+              )}
 
-                return (
-                  <React.Fragment key={crossing.id}>
+              <AnimatePresence mode="popLayout">
+                {liveCrossings.map((crossing, index) => {
+                  const isSelected = crossing.id === selectedCrossingId;
+                  const visualFirst = index % 2 === 1;
+
+                  return (
                     <motion.div
-                      initial={{ opacity: 0, y: 16 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true, amount: 0.2 }}
-                      transition={{ duration: 0.45 }}
+                      key={crossing.id}
+                      layout={!prefersReduced}
+                      initial={
+                        prefersReduced
+                          ? { opacity: 0 }
+                          : { opacity: 0, scale: 0.96, y: 16 }
+                      }
+                      animate={
+                        hasRevealed
+                          ? { opacity: 1, scale: 1, y: 0 }
+                          : { opacity: 0, scale: 0.96, y: 16 }
+                      }
+                      exit={{ opacity: 0, scale: 0.96 }}
+                      transition={{
+                        duration: prefersReduced ? 0.2 : DURATION.base,
+                        ease: EASE_EDITORIAL,
+                      }}
+                      className="relative z-10"
                     >
                       <Card
                         onClick={() => setSelectedCrossingId(crossing.id)}
@@ -412,31 +448,33 @@ export const ConnectionResultsPage: React.FC = () => {
                               </span>
                             </div>
 
-                            <motion.div
-                              initial={{ opacity: 0 }}
-                              whileInView={{ opacity: 1 }}
-                              viewport={{ once: true }}
-                              transition={{ duration: 0.45, delay: 0.14 }}
-                            >
-                              <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-[#21172F]">
-                                At one point, you were only{' '}
-                                <span className="italic text-[#A8324A]">
-                                  {formatDistance(crossing.distance_km)}
-                                </span>{' '}
-                                apart.
-                              </h3>
+                            <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-[#21172F]">
+                              At one point, you were only{' '}
+                              <span className="italic text-[#A8324A]">
+                                {formatDistance(crossing.distance_km)}
+                              </span>{' '}
+                              apart.
+                            </h3>
 
-                              <p className="mt-2 text-sm text-[#30213F]/80">
-                                {crossing.headline} {crossing.narrative}
-                              </p>
-                            </motion.div>
+                            <p className="mt-2 text-sm text-[#30213F]/80">
+                              {crossing.headline} {crossing.narrative}
+                            </p>
 
+                            {/* Alternating slideFromLeft / slideFromRight Person A & B cards + ♥ badge last */}
                             <div className="relative grid grid-cols-1 items-center gap-3 sm:grid-cols-11 pt-1">
                               <motion.div
-                                initial={{ opacity: 0, x: -18 }}
+                                initial={
+                                  prefersReduced
+                                    ? { opacity: 0 }
+                                    : { opacity: 0, x: -24 }
+                                }
                                 whileInView={{ opacity: 1, x: 0 }}
-                                viewport={{ once: true }}
-                                transition={{ duration: 0.5, delay: 0.12, ease: 'easeOut' }}
+                                viewport={{ once: true, amount: 0.2 }}
+                                transition={{
+                                  duration: prefersReduced ? 0.2 : 0.55,
+                                  delay: 0.1,
+                                  ease: EASE_EDITORIAL,
+                                }}
                                 className="sm:col-span-5 rounded-2xl border border-[#C7B5D9]/60 bg-[#F3EAF7]/80 p-3.5 text-xs backdrop-blur-sm"
                               >
                                 <span className="font-semibold text-[#30213F]">
@@ -447,12 +485,19 @@ export const ConnectionResultsPage: React.FC = () => {
                                 </p>
                               </motion.div>
 
-                              {/* Centered Frosted Cherry Heart Node */}
                               <motion.div
-                                initial={{ scale: 0.5, opacity: 0 }}
+                                initial={
+                                  prefersReduced
+                                    ? { opacity: 0 }
+                                    : { scale: 0.5, opacity: 0 }
+                                }
                                 whileInView={{ scale: 1, opacity: 1 }}
-                                viewport={{ once: true }}
-                                transition={{ duration: 0.45, delay: 0.22, ease: 'easeOut' }}
+                                viewport={{ once: true, amount: 0.2 }}
+                                transition={{
+                                  duration: prefersReduced ? 0.2 : 0.45,
+                                  delay: 0.26,
+                                  ease: EASE_EDITORIAL,
+                                }}
                                 className="sm:col-span-1 flex items-center justify-center"
                               >
                                 <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[#E8BFCB] bg-[#FFF9FC] text-sm text-[#A8324A] shadow-cherry crossing-pulse-node">
@@ -461,10 +506,18 @@ export const ConnectionResultsPage: React.FC = () => {
                               </motion.div>
 
                               <motion.div
-                                initial={{ opacity: 0, x: 18 }}
+                                initial={
+                                  prefersReduced
+                                    ? { opacity: 0 }
+                                    : { opacity: 0, x: 24 }
+                                }
                                 whileInView={{ opacity: 1, x: 0 }}
-                                viewport={{ once: true }}
-                                transition={{ duration: 0.5, delay: 0.18, ease: 'easeOut' }}
+                                viewport={{ once: true, amount: 0.2 }}
+                                transition={{
+                                  duration: prefersReduced ? 0.2 : 0.55,
+                                  delay: 0.16,
+                                  ease: EASE_EDITORIAL,
+                                }}
                                 className="sm:col-span-5 rounded-2xl border border-[#C7B5D9]/60 bg-[#E8BFCB]/30 p-3.5 text-xs backdrop-blur-sm"
                               >
                                 <span className="font-semibold text-[#A8324A]">
@@ -478,7 +531,18 @@ export const ConnectionResultsPage: React.FC = () => {
                           </div>
 
                           {/* Visual Map Thumbnail & Confidence Card */}
-                          <div
+                          <motion.div
+                            initial={
+                              prefersReduced
+                                ? { opacity: 0 }
+                                : { opacity: 0, x: visualFirst ? -28 : 28 }
+                            }
+                            whileInView={{ opacity: 1, x: 0 }}
+                            viewport={{ once: true, amount: 0.2 }}
+                            transition={{
+                              duration: prefersReduced ? 0.2 : DURATION.base,
+                              ease: EASE_EDITORIAL,
+                            }}
                             className={`lg:col-span-5 ${
                               visualFirst ? 'lg:order-1' : 'lg:order-2'
                             }`}
@@ -501,10 +565,17 @@ export const ConnectionResultsPage: React.FC = () => {
                                   strokeWidth="2.5"
                                   pathLength={1}
                                   strokeDasharray="1"
-                                  initial={{ strokeDashoffset: 1 }}
+                                  initial={
+                                    prefersReduced
+                                      ? { strokeDashoffset: 0 }
+                                      : { strokeDashoffset: 1 }
+                                  }
                                   whileInView={{ strokeDashoffset: 0 }}
                                   viewport={{ once: true }}
-                                  transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
+                                  transition={{
+                                    duration: prefersReduced ? 0 : 0.95,
+                                    ease: EASE_EDITORIAL,
+                                  }}
                                   style={{ filter: 'drop-shadow(0 0 8px rgba(200,107,126,0.65))' }}
                                 />
                                 <motion.circle
@@ -514,20 +585,22 @@ export const ConnectionResultsPage: React.FC = () => {
                                   fill="#A8324A"
                                   stroke="#FFF9FC"
                                   strokeWidth="2"
-                                  initial={{ scale: 0.5, opacity: 0 }}
+                                  initial={
+                                    prefersReduced
+                                      ? { scale: 1, opacity: 1 }
+                                      : { scale: 0.5, opacity: 0 }
+                                  }
                                   whileInView={{ scale: 1, opacity: 1 }}
                                   viewport={{ once: true }}
-                                  transition={{ delay: 0.45, duration: 0.45, ease: 'easeOut' }}
+                                  transition={{
+                                    delay: prefersReduced ? 0 : 0.45,
+                                    duration: prefersReduced ? 0 : 0.45,
+                                    ease: EASE_EDITORIAL,
+                                  }}
                                 />
                               </svg>
 
-                              <motion.div
-                                initial={{ opacity: 0, y: 6 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
-                                transition={{ delay: 0.32, duration: 0.45 }}
-                                className="grid grid-cols-2 gap-2 border-t border-[#C7B5D9]/20 pt-3 text-xs"
-                              >
+                              <div className="grid grid-cols-2 gap-2 border-t border-[#C7B5D9]/20 pt-3 text-xs">
                                 <div className="flex items-center gap-1.5">
                                   <Navigation className="h-3.5 w-3.5 text-[#E8BFCB]" />
                                   <span>{formatDistance(crossing.distance_km)}</span>
@@ -538,41 +611,20 @@ export const ConnectionResultsPage: React.FC = () => {
                                     {formatOverlapDuration(crossing.overlap_months)}
                                   </span>
                                 </div>
-                              </motion.div>
+                              </div>
                             </div>
-                          </div>
+                          </motion.div>
                         </div>
                       </Card>
                     </motion.div>
-
-                    {/* Red-Thread Visual Connector Between Result Cards */}
-                    {index < liveCrossings.length - 1 && (
-                      <div className="flex justify-center py-1" aria-hidden="true">
-                        <svg width="36" height="44" viewBox="0 0 36 44">
-                          <motion.path
-                            d="M 18 0 C 8 15, 28 29, 18 44"
-                            fill="none"
-                            stroke="#C86B7E"
-                            strokeWidth="2"
-                            pathLength={1}
-                            strokeDasharray="1"
-                            initial={{ strokeDashoffset: 1 }}
-                            whileInView={{ strokeDashoffset: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.7, ease: 'easeOut' }}
-                          />
-                          <circle cx="18" cy="22" r="3" fill="#A8324A" />
-                        </svg>
-                      </div>
-                    )}
-                  </React.Fragment>
-                );
-              })}
+                  );
+                })}
+              </AnimatePresence>
             </div>
           )}
         </section>
 
-        {/* Synchronized Parallel Editorial Timeline */}
+        {/* Synchronized Parallel Editorial Timeline (gated by hasRevealed + useInView 0.4) */}
         <CrossingTimeline
           personAName={connection.person_a_name}
           personBName={connection.person_b_name}
@@ -583,6 +635,7 @@ export const ConnectionResultsPage: React.FC = () => {
           onSelectCrossing={(cid) => setSelectedCrossingId(cid)}
           activeYear={activeYear}
           onSelectYear={setActiveYear}
+          animateReady={hasRevealed}
         />
       </div>
     </>

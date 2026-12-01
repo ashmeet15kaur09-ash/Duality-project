@@ -1,9 +1,26 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import {
+  motion,
+  MotionValue,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from 'framer-motion';
+import { useIsDesktop } from '@/lib/motion';
 
 export const RedThreadHeroArt: React.FC = () => {
+  const prefersReduced = useReducedMotion();
+  const isDesktop = useIsDesktop();
+  const { scrollY } = useScroll();
+  const scrollOffset = useTransform(scrollY, [0, 600], [0, 36]);
+
   return (
-    <div className="pointer-events-none absolute inset-0 overflow-hidden">
+    <motion.div
+      style={
+        !prefersReduced && isDesktop ? { y: scrollOffset } : undefined
+      }
+      className="pointer-events-none absolute inset-0 overflow-hidden"
+    >
       {/* Twilight lavender & dusty rose ambient halos */}
       <div className="absolute -top-36 right-[-8%] h-[500px] w-[500px] rounded-full bg-[#E8DDF2]/80 blur-3xl" />
       <div className="absolute bottom-[-160px] left-[-6%] h-[420px] w-[420px] rounded-full bg-[#E8BFCB]/45 blur-3xl" />
@@ -14,8 +31,12 @@ export const RedThreadHeroArt: React.FC = () => {
         preserveAspectRatio="none"
         className="absolute inset-0 h-full w-full opacity-85"
         aria-hidden="true"
-        animate={{ y: [0, -7, 0] }}
-        transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
+        animate={prefersReduced ? undefined : { y: [0, -7, 0] }}
+        transition={
+          prefersReduced
+            ? undefined
+            : { duration: 9, repeat: Infinity, ease: 'easeInOut' }
+        }
       >
         <defs>
           <linearGradient id="cherryThreadGrad" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -44,24 +65,33 @@ export const RedThreadHeroArt: React.FC = () => {
           strokeWidth="2.4"
           pathLength={1}
           strokeDasharray="1"
-          initial={{ strokeDashoffset: 1, opacity: 0 }}
+          initial={prefersReduced ? { strokeDashoffset: 0, opacity: 1 } : { strokeDashoffset: 1, opacity: 0 }}
           animate={{ strokeDashoffset: 0, opacity: 1 }}
-          transition={{ duration: 2.3, ease: 'easeOut' }}
+          transition={{ duration: prefersReduced ? 0 : 2.3, ease: 'easeOut' }}
         />
       </motion.svg>
-    </div>
+    </motion.div>
   );
 };
+
+interface HeroJourneyVisualProps {
+  imageParallaxY?: MotionValue<number>;
+}
 
 /**
  * Editorial twilight journey visual for the right side of the split hero composition.
  */
-export const HeroJourneyVisual: React.FC = () => {
+export const HeroJourneyVisual: React.FC<HeroJourneyVisualProps> = ({
+  imageParallaxY,
+}) => {
+  const prefersReduced = useReducedMotion();
+  const isDesktop = useIsDesktop();
+
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.75, delay: 0.15 }}
+      transition={{ duration: prefersReduced ? 0.25 : 0.75, delay: 0.15 }}
       className="relative overflow-hidden rounded-[2rem] border border-[#C7B5D9] bg-twilight p-5 sm:p-7 text-[#FFF9FC] shadow-midnight"
     >
       {/* Subtle twilight glow */}
@@ -76,15 +106,19 @@ export const HeroJourneyVisual: React.FC = () => {
 
       {/* Interactive-feel Twilight Skyline & Curved Red Thread Canvas */}
       <div className="relative mt-4 aspect-[4/3] w-full overflow-hidden rounded-2xl border border-[#C7B5D9]/30 bg-[#21172F]">
-        <img
+        <motion.img
           src="/images/hero-twilight.jpg"
           alt="Two distant silhouettes overlooking a twilight city skyline connected by a thread"
+          style={
+            !prefersReduced && isDesktop && imageParallaxY
+              ? { y: imageParallaxY, scale: 1.08 }
+              : undefined
+          }
           className="absolute inset-0 h-full w-full object-cover object-[86%_center] opacity-90"
         />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#21172F]/80 via-[#30213F]/20 to-[#21172F]/35" />
 
         <svg viewBox="0 0 480 360" className="relative z-10 h-full w-full">
-          {/* Subtle graticule lines */}
           {[90, 180, 270].map((y) => (
             <line
               key={`h-${y}`}
@@ -107,17 +141,21 @@ export const HeroJourneyVisual: React.FC = () => {
             strokeLinecap="round"
             pathLength={1}
             strokeDasharray="1"
-            initial={{ strokeDashoffset: 1 }}
+            initial={prefersReduced ? { strokeDashoffset: 0 } : { strokeDashoffset: 1 }}
             animate={{ strokeDashoffset: 0 }}
-            transition={{ duration: 2.2, ease: 'easeInOut' }}
+            transition={{ duration: prefersReduced ? 0 : 2.2, ease: 'easeInOut' }}
             style={{ filter: 'drop-shadow(0 0 12px rgba(200,107,126,0.95))' }}
           />
         </svg>
 
         {/* Location Card A (Bottom Left) */}
         <motion.div
-          animate={{ y: [0, -5, 0] }}
-          transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
+          animate={prefersReduced ? undefined : { y: [0, -5, 0] }}
+          transition={
+            prefersReduced
+              ? undefined
+              : { duration: 5, repeat: Infinity, ease: 'easeInOut' }
+          }
           className="z-20 absolute left-4 bottom-4 rounded-2xl border border-[#C7B5D9]/35 bg-[#30213F]/85 px-3.5 py-2.5 backdrop-blur-md"
         >
           <span className="text-[10px] font-semibold uppercase tracking-wider text-[#E8BFCB]">
@@ -131,7 +169,9 @@ export const HeroJourneyVisual: React.FC = () => {
         {/* Crossing Point Center */}
         <div className="z-20 absolute left-[52%] top-[45%] -translate-x-1/2 -translate-y-1/2">
           <span className="relative flex h-8 w-8 items-center justify-center">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#C86B7E]/60" />
+            {!prefersReduced && (
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#C86B7E]/60" />
+            )}
             <span className="relative flex h-6 w-6 items-center justify-center rounded-full border-2 border-[#FFF9FC] bg-[#A8324A] text-[10px] text-[#FFF9FC] shadow-cherry">
               ✦
             </span>
@@ -140,8 +180,12 @@ export const HeroJourneyVisual: React.FC = () => {
 
         {/* Location Card B (Top Right) */}
         <motion.div
-          animate={{ y: [0, 5, 0] }}
-          transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
+          animate={prefersReduced ? undefined : { y: [0, 5, 0] }}
+          transition={
+            prefersReduced
+              ? undefined
+              : { duration: 5.5, repeat: Infinity, ease: 'easeInOut' }
+          }
           className="z-20 absolute right-4 top-4 rounded-2xl border border-[#C7B5D9]/35 bg-[#30213F]/85 px-3.5 py-2.5 backdrop-blur-md text-right"
         >
           <span className="text-[10px] font-semibold uppercase tracking-wider text-[#C7B5D9]">

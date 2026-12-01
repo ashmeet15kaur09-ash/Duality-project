@@ -1,11 +1,12 @@
-import React, { useMemo, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import React, { useMemo, useRef, useState } from 'react';
+import { AnimatePresence, motion, useInView, useReducedMotion } from 'framer-motion';
 import { Sparkles } from 'lucide-react';
 import {
   ConnectionLocationInput,
   CrossingConfidenceLabel,
   CrossingResult,
 } from '@/types';
+import { DURATION, EASE_EDITORIAL } from '@/lib/motion';
 import { formatDateRange, formatDistance, formatOverlapDuration } from '@/lib/utils';
 import { parseLocationInterval } from '@/utils/crossingAlgorithm';
 import { Badge } from '@/components/ui/Card';
@@ -20,6 +21,7 @@ interface CrossingTimelineProps {
   onSelectCrossing: (crossingId: string) => void;
   activeYear: number | null;
   onSelectYear: (year: number | null) => void;
+  animateReady?: boolean;
 }
 
 function getStartYear(loc: ConnectionLocationInput): number {
@@ -42,7 +44,13 @@ export const CrossingTimeline: React.FC<CrossingTimelineProps> = ({
   onSelectCrossing,
   activeYear,
   onSelectYear,
+  animateReady = true,
 }) => {
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const inView = useInView(sectionRef, { once: true, amount: 0.4 });
+  const prefersReduced = useReducedMotion();
+  const shouldConverge = animateReady && (inView || Boolean(prefersReduced));
+
   const [confidenceFilter, setConfidenceFilter] = useState<
     CrossingConfidenceLabel | 'All'
   >('All');
@@ -78,9 +86,10 @@ export const CrossingTimeline: React.FC<CrossingTimelineProps> = ({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
+      ref={sectionRef}
+      initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 20 }}
+      animate={shouldConverge ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+      transition={{ duration: prefersReduced ? 0.2 : DURATION.base, ease: EASE_EDITORIAL }}
       className="rounded-[2rem] border border-[#C7B5D9] bg-[#FFF9FC] p-6 sm:p-9 shadow-editorial space-y-8"
     >
       {/* Editorial Header & Filters */}
@@ -135,10 +144,20 @@ export const CrossingTimeline: React.FC<CrossingTimelineProps> = ({
                   <motion.button
                     key={loc.id}
                     type="button"
-                    initial={{ opacity: 0, y: -12 }}
-                    whileInView={{ opacity: isLinked || matchingCrossing ? 1 : 0.72, y: isLinked ? 3 : 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.45, delay: idx * 0.06, ease: 'easeOut' }}
+                    initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -14 }}
+                    animate={
+                      shouldConverge
+                        ? {
+                            opacity: isLinked || matchingCrossing ? 1 : 0.72,
+                            y: isLinked ? 3 : 0,
+                          }
+                        : { opacity: 0, y: -14 }
+                    }
+                    transition={{
+                      duration: prefersReduced ? 0.2 : 0.5,
+                      delay: prefersReduced ? 0 : idx * 0.06,
+                      ease: EASE_EDITORIAL,
+                    }}
                     onClick={() => matchingCrossing && onSelectCrossing(matchingCrossing.id)}
                     className={`rounded-2xl border p-4 text-left transition ${
                       isLinked
@@ -170,7 +189,6 @@ export const CrossingTimeline: React.FC<CrossingTimelineProps> = ({
 
           {/* Center Convergence Axis with Curving Heart Intersection & Large Years */}
           <div className="relative py-6">
-            {/* Signature curving-inward intersection SVG */}
             <div className="relative mb-5">
               <AnimatePresence mode="wait">
                 {selectedCrossing && (
@@ -210,10 +228,9 @@ export const CrossingTimeline: React.FC<CrossingTimelineProps> = ({
                   strokeOpacity="0.55"
                   pathLength={1}
                   strokeDasharray="1"
-                  initial={{ strokeDashoffset: 1 }}
-                  whileInView={{ strokeDashoffset: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 1.0, ease: 'easeOut' }}
+                  initial={prefersReduced ? { strokeDashoffset: 0 } : { strokeDashoffset: 1 }}
+                  animate={shouldConverge ? { strokeDashoffset: 0 } : { strokeDashoffset: 1 }}
+                  transition={{ duration: prefersReduced ? 0 : 1.0, ease: EASE_EDITORIAL }}
                 />
                 <motion.path
                   d="M 0 70 L 240 70 C 320 70, 355 42, 400 42 C 445 42, 480 14, 560 14 L 800 14"
@@ -222,18 +239,15 @@ export const CrossingTimeline: React.FC<CrossingTimelineProps> = ({
                   strokeWidth="2.2"
                   pathLength={1}
                   strokeDasharray="1"
-                  initial={{ strokeDashoffset: 1 }}
-                  whileInView={{ strokeDashoffset: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 1.0, ease: 'easeOut', delay: 0.1 }}
+                  initial={prefersReduced ? { strokeDashoffset: 0 } : { strokeDashoffset: 1 }}
+                  animate={shouldConverge ? { strokeDashoffset: 0 } : { strokeDashoffset: 1 }}
+                  transition={{
+                    duration: prefersReduced ? 0 : 1.0,
+                    ease: EASE_EDITORIAL,
+                    delay: prefersReduced ? 0 : 0.1,
+                  }}
                 />
-                <circle
-                  cx="400"
-                  cy="42"
-                  r="14"
-                  fill="#E8BFCB"
-                  opacity="0.45"
-                />
+                <circle cx="400" cy="42" r="14" fill="#E8BFCB" opacity="0.45" />
                 <circle
                   cx="400"
                   cy="42"
@@ -333,10 +347,20 @@ export const CrossingTimeline: React.FC<CrossingTimelineProps> = ({
                   <motion.button
                     key={loc.id}
                     type="button"
-                    initial={{ opacity: 0, y: 12 }}
-                    whileInView={{ opacity: isLinked || matchingCrossing ? 1 : 0.72, y: isLinked ? -3 : 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.45, delay: idx * 0.06, ease: 'easeOut' }}
+                    initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 14 }}
+                    animate={
+                      shouldConverge
+                        ? {
+                            opacity: isLinked || matchingCrossing ? 1 : 0.72,
+                            y: isLinked ? -3 : 0,
+                          }
+                        : { opacity: 0, y: 14 }
+                    }
+                    transition={{
+                      duration: prefersReduced ? 0.2 : 0.5,
+                      delay: prefersReduced ? 0 : idx * 0.06,
+                      ease: EASE_EDITORIAL,
+                    }}
                     onClick={() => matchingCrossing && onSelectCrossing(matchingCrossing.id)}
                     className={`rounded-2xl border p-4 text-left transition ${
                       isLinked
@@ -376,7 +400,7 @@ export const CrossingTimeline: React.FC<CrossingTimelineProps> = ({
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.4, ease: 'easeOut' }}
+            transition={{ duration: 0.4, ease: EASE_EDITORIAL }}
             className="flex flex-col gap-2 rounded-2xl border border-[#C7B5D9] bg-[#F3EAF7] p-5 sm:flex-row sm:items-center sm:justify-between"
           >
             <div>

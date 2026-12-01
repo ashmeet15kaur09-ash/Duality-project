@@ -1,7 +1,9 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import L from 'leaflet';
+import { motion, useReducedMotion } from 'framer-motion';
 import { MapContainer, Marker, Popup, Polyline, TileLayer, useMap } from 'react-leaflet';
 import { LifeLocation } from '@/types';
+import { DURATION, EASE_EDITORIAL } from '@/lib/motion';
 import { formatDateRange } from '@/lib/utils';
 
 function createPinIcon(label: string, color = '#30213F') {
@@ -38,6 +40,16 @@ const FitBounds: React.FC<{ points: [number, number][] }> = ({ points }) => {
   return null;
 };
 
+const MapSizeSync: React.FC<{ trigger: number }> = ({ trigger }) => {
+  const map = useMap();
+  useEffect(() => {
+    if (trigger > 0) {
+      map.invalidateSize();
+    }
+  }, [map, trigger]);
+  return null;
+};
+
 interface LifePathsMapProps {
   locations: LifeLocation[];
   selectedId?: string | null;
@@ -51,11 +63,20 @@ export const LifePathsMap: React.FC<LifePathsMapProps> = ({
   onSelect,
   heightClass = 'h-[380px]',
 }) => {
+  const prefersReduced = useReducedMotion();
+  const [revealTick, setRevealTick] = useState(0);
+
   const points: [number, number][] = locations.map((l) => [l.latitude, l.longitude]);
   const center: [number, number] = points[0] || [28.6139, 77.209];
 
   return (
-    <div
+    /* Opacity-only reveal on map wrapper — never apply CSS transforms to Leaflet or its ancestors */
+    <motion.div
+      initial={{ opacity: 0 }}
+      whileInView={{ opacity: 1 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: prefersReduced ? 0.2 : DURATION.base, ease: EASE_EDITORIAL }}
+      onAnimationComplete={() => setRevealTick((t) => t + 1)}
       className={`map-twilight-tiles relative w-full overflow-hidden rounded-3xl border border-[#C7B5D9] shadow-editorial ${heightClass}`}
     >
       <MapContainer
@@ -69,6 +90,7 @@ export const LifePathsMap: React.FC<LifePathsMapProps> = ({
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
         <FitBounds points={points} />
+        <MapSizeSync trigger={revealTick} />
 
         {points.length > 1 && (
           <Polyline
@@ -113,6 +135,6 @@ export const LifePathsMap: React.FC<LifePathsMapProps> = ({
           </Marker>
         ))}
       </MapContainer>
-    </div>
+    </motion.div>
   );
 };

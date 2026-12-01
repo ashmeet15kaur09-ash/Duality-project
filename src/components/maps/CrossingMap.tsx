@@ -1,6 +1,6 @@
-import React, { useEffect, useMemo } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import L from 'leaflet';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
   Circle,
   MapContainer,
@@ -11,6 +11,7 @@ import {
   useMap,
 } from 'react-leaflet';
 import { ConnectionLocationInput, CrossingResult } from '@/types';
+import { DURATION, EASE_EDITORIAL } from '@/lib/motion';
 import { formatDateRange, formatDistance, formatOverlapDuration } from '@/lib/utils';
 import { parseLocationInterval } from '@/utils/crossingAlgorithm';
 
@@ -63,8 +64,15 @@ function crossingNodeIcon(isSelected: boolean) {
 const MapCameraController: React.FC<{
   allPoints: [number, number][];
   selectedCrossing: CrossingResult | null;
-}> = ({ allPoints, selectedCrossing }) => {
+  revealTick: number;
+}> = ({ allPoints, selectedCrossing, revealTick }) => {
   const map = useMap();
+
+  useEffect(() => {
+    if (revealTick > 0) {
+      map.invalidateSize();
+    }
+  }, [map, revealTick]);
 
   useEffect(() => {
     if (selectedCrossing) {
@@ -111,6 +119,7 @@ interface CrossingMapProps {
   activeYear: number | null;
   onChangeYear: (year: number | null) => void;
   availableYears: number[];
+  revealReady?: boolean;
 }
 
 export const CrossingMap: React.FC<CrossingMapProps> = ({
@@ -124,7 +133,11 @@ export const CrossingMap: React.FC<CrossingMapProps> = ({
   activeYear,
   onChangeYear,
   availableYears,
+  revealReady = true,
 }) => {
+  const prefersReduced = useReducedMotion();
+  const [revealTick, setRevealTick] = useState(0);
+
   const visibleA = useMemo(
     () => locationsA.filter((l) => locationMatchesYear(l, activeYear)),
     [locationsA, activeYear]
@@ -159,7 +172,16 @@ export const CrossingMap: React.FC<CrossingMapProps> = ({
   const center: [number, number] = allPoints[0] || [28.6139, 77.209];
 
   return (
-    <div className="space-y-3 rounded-[2rem] border border-[#C7B5D9] bg-[#F3EAF7]/70 p-3.5 sm:p-4 shadow-editorial">
+    /* Opacity-only reveal on map wrapper — never apply CSS transforms to Leaflet or its ancestors */
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={revealReady ? { opacity: 1 } : { opacity: 0 }}
+      transition={{ duration: prefersReduced ? 0.2 : DURATION.base, ease: EASE_EDITORIAL }}
+      onAnimationComplete={() => {
+        if (revealReady) setRevealTick((t) => t + 1);
+      }}
+      className="space-y-3 rounded-[2rem] border border-[#C7B5D9] bg-[#F3EAF7]/70 p-3.5 sm:p-4 shadow-editorial"
+    >
       {/* Year Scrubber Control */}
       {availableYears.length > 0 && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#C7B5D9]/70 bg-[#FFF9FC] px-4 py-3">
@@ -219,6 +241,7 @@ export const CrossingMap: React.FC<CrossingMapProps> = ({
           <MapCameraController
             allPoints={allPoints}
             selectedCrossing={selectedCrossing}
+            revealTick={revealTick}
           />
 
           {/* Cherry Red Thread Polyline connections */}
@@ -268,10 +291,9 @@ export const CrossingMap: React.FC<CrossingMapProps> = ({
             );
           })}
 
-          {/* Person A markers (Midnight Plum) */}
+          {/* Person A markers */}
           {visibleA.map((loc) => {
-            const isHighlighted =
-              selectedCrossing?.location_a_id === loc.id;
+            const isHighlighted = selectedCrossing?.location_a_id === loc.id;
             return (
               <Marker
                 key={`A-${loc.id}`}
@@ -303,10 +325,9 @@ export const CrossingMap: React.FC<CrossingMapProps> = ({
             );
           })}
 
-          {/* Person B markers (Muted Cherry) */}
+          {/* Person B markers */}
           {visibleB.map((loc) => {
-            const isHighlighted =
-              selectedCrossing?.location_b_id === loc.id;
+            const isHighlighted = selectedCrossing?.location_b_id === loc.id;
             return (
               <Marker
                 key={`B-${loc.id}`}
@@ -338,7 +359,7 @@ export const CrossingMap: React.FC<CrossingMapProps> = ({
             );
           })}
 
-          {/* Crossing Midpoint Markers (Cherry Red) */}
+          {/* Crossing Midpoint Markers */}
           {visibleCrossings.map((c) => (
             <Marker
               key={`cross-${c.id}`}
@@ -394,7 +415,7 @@ export const CrossingMap: React.FC<CrossingMapProps> = ({
             </span>
             <span className="inline-flex items-center gap-1.5 font-medium text-[#A8324A]">
               <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[#A8324A] text-[9px] text-[#FFF9FC]">
-                ✦
+                ♥
               </span>
               Possible Crossing
             </span>
@@ -432,6 +453,6 @@ export const CrossingMap: React.FC<CrossingMapProps> = ({
           </button>
         )}
       </div>
-    </div>
+    </motion.div>
   );
 };

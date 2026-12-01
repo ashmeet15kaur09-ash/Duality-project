@@ -1,18 +1,21 @@
 import React, { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Compass, Lock, Mail, ShieldCheck, Sparkles, User } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { useToast } from '@/context/ToastContext';
 import { isSupabaseConfigured } from '@/lib/supabase';
 import { Button } from '@/components/ui/Button';
 import { Badge, Card } from '@/components/ui/Card';
+import { Parallax } from '@/components/motion';
+import { DURATION, EASE_EDITORIAL } from '@/lib/motion';
 
 export const AuthPage: React.FC = () => {
   const { signIn, signUp, signInWithGoogle, enterDemoMode } = useAuth();
   const { toast } = useToast();
   const navigate = useNavigate();
   const location = useLocation();
+  const prefersReduced = useReducedMotion();
   const redirectTo = (location.state as { from?: string } | null)?.from || '/dashboard';
 
   const [mode, setMode] = useState<'login' | 'signup'>('login');
@@ -91,10 +94,11 @@ export const AuthPage: React.FC = () => {
   return (
     <div className="mx-auto flex min-h-[calc(100vh-4rem)] max-w-6xl items-center px-4 py-12 sm:px-6">
       <div className="grid w-full grid-cols-1 overflow-hidden rounded-[2.25rem] border border-[#C7B5D9] bg-[#FFF9FC] shadow-editorial lg:grid-cols-12">
-        {/* LEFT: Editorial Form */}
+        {/* LEFT: Form fades up gently on mount */}
         <motion.div
-          initial={{ opacity: 0, x: -16 }}
-          animate={{ opacity: 1, x: 0 }}
+          initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: prefersReduced ? 0.2 : DURATION.base, ease: EASE_EDITORIAL }}
           className="lg:col-span-6 p-6 sm:p-10 lg:p-12 space-y-6"
         >
           <div className="space-y-2">
@@ -241,10 +245,11 @@ export const AuthPage: React.FC = () => {
           </div>
         </motion.div>
 
-        {/* RIGHT: Cinematic Midnight Purple Red-String Illustration */}
+        {/* RIGHT: Cinematic Midnight Purple Panel with slow desktop-only parallax */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
+          transition={{ duration: prefersReduced ? 0.2 : DURATION.slow, ease: EASE_EDITORIAL }}
           className="relative lg:col-span-6 flex flex-col justify-between bg-twilight p-8 sm:p-12 text-[#FFF9FC]"
         >
           <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-[#A8324A]/25 blur-3xl" />
@@ -254,7 +259,7 @@ export const AuthPage: React.FC = () => {
             <Sparkles className="h-4 w-4 text-[#E8BFCB]" />
           </div>
 
-          <div className="relative z-10 my-10">
+          <Parallax speed={16} className="relative z-10 my-10">
             <svg viewBox="0 0 420 180" className="w-full overflow-visible">
               <circle cx="30" cy="130" r="6" fill="#E8DDF2" />
               <circle cx="390" cy="48" r="6" fill="#E8BFCB" />
@@ -265,9 +270,9 @@ export const AuthPage: React.FC = () => {
                 strokeWidth="3"
                 pathLength={1}
                 strokeDasharray="1"
-                initial={{ strokeDashoffset: 1 }}
+                initial={prefersReduced ? { strokeDashoffset: 0 } : { strokeDashoffset: 1 }}
                 animate={{ strokeDashoffset: 0 }}
-                transition={{ duration: 2, ease: 'easeInOut' }}
+                transition={{ duration: prefersReduced ? 0 : 2, ease: 'easeInOut' }}
                 style={{ filter: 'drop-shadow(0 0 12px rgba(200,107,126,0.75))' }}
               />
               <circle
@@ -279,7 +284,7 @@ export const AuthPage: React.FC = () => {
                 strokeWidth="2.5"
               />
             </svg>
-          </div>
+          </Parallax>
 
           <div className="relative z-10 space-y-3">
             <blockquote className="font-serif text-2xl sm:text-3xl font-normal leading-snug text-[#FFF9FC]">
